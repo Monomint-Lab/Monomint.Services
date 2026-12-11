@@ -16,6 +16,7 @@ fields, the English mode of the two pages that ship the KO/EN switch, and the
 """
 
 import argparse
+import base64
 import functools
 import json
 import os
@@ -43,6 +44,8 @@ PAGES = (
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.6"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.1.0"},
     {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.1.0"},
+    {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.0.0"},
+    {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -52,6 +55,7 @@ MOBILE = (390, 320)  # where tap targets are measured (1280 is layout + console 
 CALC_PATH = "apps/02-salary-2027/"
 CALC_EXPECT = {"2026": "2,611,530", "2027": "2,604,590"}
 PB_PATH = "apps/05-prompt-builder/"
+EM_PATH = "apps/06-exam-maker/"
 # Every Korean-mode context pins ko-KR: the site answers in the visitor's own
 # language, so an unpinned (en-US) Chromium would check the English page and
 # the Korean regression values would look broken.
@@ -62,6 +66,7 @@ KO_LOCALE = "ko-KR"
 EN_TARGETS = (
     ("", "#cta02", "Calculate now"),
     ("apps/05-prompt-builder/?lang=en", "#dailyBtn", "Fill today's prompt"),
+    ("apps/06-exam-maker/?lang=en", "#makeBtn", "Make the exam"),
 )
 
 JS_TAPS = r"""
@@ -192,6 +197,43 @@ JS_LINKS = r"""
 }
 """
 
+# With no queued card left, the portal's proof that a tool is reachable is the
+# live card itself: it must point at the app folder that answers 200.
+JS_LIVE06 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/06-exam-maker/"]');
+  return a ? a.getAttribute('href') : null;
+}
+"""
+
+# Answers every question from the app's own exam object, so the smoke test never
+# has to guess which option is right.
+JS_ANSWER_ALL = r"""
+() => {
+  const ex = window.currentExam;
+  if (!ex) return false;
+  const lis = document.querySelectorAll('#sheet .q');
+  ex.questions.forEach((q, i) => {
+    const li = lis[i];
+    if (!li) return;
+    if (q.kind === 'blank') {
+      const inp = li.querySelector('.q-blank');
+      inp.value = q.item.answer;
+      inp.dispatchEvent(new Event('input', {bubbles: true}));
+    } else if (q.kind === 'mcq') {
+      const idx = q.choices.indexOf(q.item.answer);
+      const radio = li.querySelectorAll('input[type=radio]')[idx];
+      if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', {bubbles: true})); }
+    } else {
+      const want = q.isTrue ? 'O' : 'X';
+      const btn = li.querySelector('[data-ox="' + want + '"]');
+      if (btn) btn.click();
+    }
+  });
+  return true;
+}
+"""
+
 
 # Portal cards (v1.9.2). The desktop grid used to be 1.15fr 1.15fr .78fr, which
 # squeezed the third card to ~206px and cut its bottom-bar pills (가이드·활용 예시
@@ -306,7 +348,7 @@ def run(live=False):
     failures = []   # P0
     warnings = []   # P1 / advisory
     rows = []
-    detail = {"pages": [], "http": {}, "calc": {}, "promptbuilder": {}}
+    detail = {"pages": [], "http": {}, "calc": {}, "promptbuilder": {}, "exammaker": {}}
 
     mode = "live" if live else "local"
     srv = None
@@ -443,9 +485,11 @@ def run(live=False):
                     "contrast_warnings": rec["contrast"],
                 })
 
-            # 4. Portal — the queued NO.06 card must answer a press with the
-            #    "coming" note (a card that looks pressable and does nothing is
-            #    the defect this checks), and every internal link must resolve.
+            # 4. Portal — every card that looks pressable has to answer. A queued
+            #    card (.card--soon) must reveal its "coming" note; with no queued
+            #    card left (2026-12-11: NO.06-exam-maker went live) the portal must
+            #    instead show that app's live card. And every internal link must
+            #    resolve.
             ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
             page = ctx.new_page()
             portal_errs = []
@@ -453,16 +497,16 @@ def run(live=False):
             page.on("pageerror", lambda e: portal_errs.append(str(e)))
             soon = {}
             links = []
+            live06 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
                 soon = page.evaluate(JS_SOON)
                 links = page.evaluate(JS_LINKS)
+                live06 = page.evaluate(JS_LIVE06)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
-            if soon and not soon.get("present"):
-                failures.append("PORTAL: .card--soon[role=button] / .soon-info missing")
-            elif soon:
+            if soon and soon.get("present"):
                 if not soon.get("before", {}).get("hidden"):
                     failures.append("PORTAL: the coming-next note is open before any press")
                 if soon.get("after", {}).get("hidden"):
@@ -473,6 +517,8 @@ def run(live=False):
                     warnings.append("PORTAL: the coming-next press showed no toast")
                 if (soon.get("h") or 0) < 44:
                     warnings.append("PORTAL: the coming-next card is %spx tall" % soon.get("h"))
+            elif not live06:
+                failures.append("PORTAL: no queued card and no live 06-exam-maker card")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -488,8 +534,8 @@ def run(live=False):
                     broken.append("%s -> %s" % (href, code))
             if broken:
                 failures.append("PORTAL: internal link(s) not 200 - %s" % ", ".join(broken[:4]))
-            detail["portal"] = {"ok": not portal_errs and not broken and bool(soon.get("present")),
-                                "soon": soon, "internal_links": sorted(set(internal)), "broken": broken,
+            detail["portal"] = {"ok": not portal_errs and not broken and (bool(soon.get("present")) or bool(live06)),
+                                "soon": soon, "live_06": live06, "internal_links": sorted(set(internal)), "broken": broken,
                                 "errors": [short_err(e) for e in portal_errs]}
             page.close()
             ctx.close()
@@ -594,6 +640,126 @@ def run(live=False):
             page.close()
             ctx.close()
 
+            # 6b. 06-exam-maker smoke — the paper has to be real: a preset fills
+            #     the settings, the same source makes the same exam twice, grading
+            #     scores a correct paper at 100, the wrong-only filter keeps the
+            #     misses, the print paper carries questions + OMR + answer key,
+            #     a three-item 4지선다 asks before switching to OX, and a #e= link
+            #     restores the same material.
+            em = {}
+            em_detail = {"ok": True}
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+            ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+            page = ctx.new_page()
+            em_errs = []
+            page.on("console", lambda m: em_errs.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: em_errs.append(str(e)))
+            try:
+                page.goto(base + EM_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                em["heads"] = page.evaluate(
+                    "() => ({gtag: !!document.querySelector('script[src*=\"googletagmanager.com/gtag/js?id=G-SLP33NQ8TS\"]'),"
+                    " adsense: !!document.querySelector('meta[name=\"google-adsense-account\"][content=\"ca-pub-4329093663684341\"]'),"
+                    " css: !!document.querySelector('link[href*=\"brand.css\"]')})")
+                page.locator('#presetChips [data-preset="0"]').click()
+                page.wait_for_timeout(150)
+                em["preset_count"] = page.locator('#countChips [data-count="20"]').get_attribute("aria-pressed")
+                em["preset_mode"] = page.locator('#modeChips [data-mode="blank"]').get_attribute("aria-pressed")
+                page.locator("#makeBtn").click()
+                page.wait_for_timeout(250)
+                em["meta"] = page.locator("#sheetMeta").inner_text().strip()
+                em["q1"] = page.evaluate("() => [...document.querySelectorAll('#sheet .q-stem')].map(e => e.innerText)")
+                page.locator("#makeBtn").click()
+                page.wait_for_timeout(200)
+                em["q2"] = page.evaluate("() => [...document.querySelectorAll('#sheet .q-stem')].map(e => e.innerText)")
+                em["seed_same"] = bool(em["q1"]) and em["q1"] == em["q2"]
+                # answer everything correctly, then grade
+                page.evaluate(JS_ANSWER_ALL)
+                page.locator("#gradeBtn").click()
+                page.wait_for_timeout(250)
+                em["score"] = page.locator("#score").inner_text().strip()
+                # one wrong answer → wrong-only keeps that one
+                page.evaluate(
+                    "() => { const i = document.querySelector('#sheet .q-blank');"
+                    " if (!i) return false; i.value = 'zzz-not-an-answer';"
+                    " i.dispatchEvent(new Event('input', {bubbles: true})); return true; }")
+                page.locator("#gradeBtn").click()
+                page.wait_for_timeout(250)
+                em["score_wrong"] = page.locator("#score").inner_text().strip()
+                page.locator("#wrongOnlyBtn").click()
+                page.wait_for_timeout(150)
+                em["visible_after_filter"] = page.evaluate(
+                    "() => [...document.querySelectorAll('#sheet .q')].filter(e => !e.hidden).length")
+                page.locator("#wrongOnlyBtn").click()
+                # print paper: Markup comes from the app's own builder
+                page.evaluate("() => { if (!document.getElementById('printSheet').innerText.trim()) window.buildPrintSheet(); }")
+                em["print_text"] = page.locator("#printSheet").inner_text().strip()
+                # three items + 4지선다 → asks first, then OX in one press
+                page.reload(wait_until="load")
+                page.wait_for_timeout(300)
+                page.locator("#src").fill("가-설명 하나\n나-설명 둘\n다-설명 셋")
+                page.locator('#modeChips [data-mode="mcq"]').click()
+                page.locator("#makeBtn").click()
+                page.wait_for_timeout(200)
+                em["notice_shown"] = page.evaluate("() => !document.getElementById('makeNotice').hidden")
+                page.locator("#switchOxBtn").click()
+                page.wait_for_timeout(200)
+                em["ox_count"] = page.evaluate("() => document.querySelectorAll('#sheet .q').length")
+                em["ox_mode"] = page.evaluate("() => (document.getElementById('sheetMeta').textContent || '').slice(0, 2)")
+            except Exception as e:
+                failures.append("EXAMMAKER: could not observe (%s)" % short_err(str(e)))
+                em_detail["ok"] = False
+            page.close()
+            ctx.close()
+
+            # #e= restore in its own context: a shared link must open the same paper
+            share = {}
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+                page = ctx.new_page()
+                payload = {"v": 1, "t": "가-설명 하나\n나-설명 둘\n다-설명 셋", "m": "blank", "n": "10",
+                           "sh": True, "h": True, "d": True, "ttl": "공유 시험지"}
+                enc = base64.urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+                page.goto(base + EM_PATH + "#e=" + enc, wait_until="load", timeout=30000)
+                page.wait_for_timeout(400)
+                share["src"] = page.locator("#src").input_value()
+                share["questions"] = page.evaluate("() => document.querySelectorAll('#sheet .q').length")
+                share["title"] = page.locator("#sheetTitle").input_value()
+                share["ok"] = share["src"] == payload["t"] and share["questions"] == 3 and share["title"] == "공유 시험지"
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("EXAMMAKER share: could not observe (%s)" % short_err(str(e)))
+                share["ok"] = False
+
+            em_ok = (
+                em.get("heads", {}).get("gtag") and em.get("heads", {}).get("adsense")
+                and em.get("heads", {}).get("css")
+                and em.get("preset_count") == "true" and em.get("preset_mode") == "true"
+                and "문제" in (em.get("meta") or "")
+                and em.get("seed_same")
+                and "100" in (em.get("score") or "")
+                and em.get("visible_after_filter") == 1
+                and "정답지" in (em.get("print_text") or "") and "답안 격자" in (em.get("print_text") or "")
+                and em.get("notice_shown") and em.get("ox_count") == 3
+                and share.get("ok")
+            )
+            if em and not em_ok:
+                failures.append("EXAMMAKER: smoke failed (meta=%r seed_same=%r score=%r filter=%r notice=%r ox=%r share=%r)"
+                                % (em.get("meta"), em.get("seed_same"), em.get("score"),
+                                   em.get("visible_after_filter"), em.get("notice_shown"),
+                                   em.get("ox_count"), share.get("ok")))
+                em_detail["ok"] = False
+            if em_errs:
+                failures.append("EXAMMAKER: %d console/page error(s): %s" % (len(em_errs), short_err(em_errs[0])))
+                em_detail["ok"] = False
+            em["print_text"] = (em.get("print_text") or "")[:200]
+            em["q1"] = (em.get("q1") or [])[:2]
+            em["q2"] = (em.get("q2") or [])[:2]
+            em_detail.update({"got": em, "share": share, "errors": [short_err(e) for e in em_errs]})
+            detail["exammaker"] = em_detail
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -630,6 +796,21 @@ def run(live=False):
                             if "of 5 fields filled" not in (rec.get("count") or ""):
                                 failures.append("EN PROMPTBUILDER: quality count %r is not English"
                                                 % (rec.get("count")))
+                                en_detail["ok"] = False
+                        if path.startswith(EM_PATH) and width == 390:
+                            page.locator('#presetChips [data-preset="1"]').click()
+                            page.wait_for_timeout(150)
+                            page.locator("#makeBtn").click()
+                            page.wait_for_timeout(250)
+                            rec["em_meta"] = page.locator("#sheetMeta").inner_text().strip()
+                            rec["em_msg"] = page.locator("#makeMsg").inner_text().strip()
+                            if "questions" not in (rec.get("em_meta") or ""):
+                                failures.append("EN EXAMMAKER: sheet meta %r is not English"
+                                                % (rec.get("em_meta")))
+                                en_detail["ok"] = False
+                            if "questions" not in (rec.get("em_msg") or ""):
+                                failures.append("EN EXAMMAKER: make message %r is not English"
+                                                % (rec.get("em_msg")))
                                 en_detail["ok"] = False
                     except Exception as e:
                         failures.append("EN %s %dpx: could not observe (%s)" % (path or "/", width, short_err(str(e))))
@@ -725,6 +906,7 @@ def run(live=False):
         "portal": detail.get("portal", {}),
         "calc": detail["calc"],
         "promptbuilder": detail.get("promptbuilder", {}),
+        "exammaker": detail.get("exammaker", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -752,6 +934,8 @@ def print_table(rep):
         lines.append("CALC 2026/2027       - / -  FAIL")
     pb = rep.get("promptbuilder", {})
     lines.append("PROMPTBUILDER preset %s" % ("ok" if pb.get("ok") else "FAIL"))
+    em = rep.get("exammaker", {})
+    lines.append("EXAMMAKER paper      %s" % ("ok" if em.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None
