@@ -3,6 +3,11 @@
 이 프로젝트의 모든 주요 변경 사항을 기록합니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르고,
 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 사용합니다.
 
+## [Unreleased]
+
+### Fixed
+- **포털 카드가 폭을 균등하게 나누고, 하단 알약이 잘리지 않는다 — 공용 `portal.css` 동기화(2026-12-11)** — 게임 사이트(`Monomint.Web-Arcade` v1.9.2)에서 3열 그리드가 `1.15fr 1.15fr .78fr`이라 3번째 카드 하단 알약이 잘리는 결함을 고쳤고, 이 저장소와 **같은 파일**을 쓰므로 그 수정을 그대로 가져왔습니다. ① **그리드** — `.grid`가 모바일 `minmax(0, 1fr)` · 600px 이상 `repeat(2, minmax(0, 1fr))` · 880px 이상 `repeat(3, minmax(0, 1fr))`로 같은 줄 카드를 같은 폭(실측 320 292 / 600 275 / 900·1024·1280 272px, Δ0px)으로 나뉘고, `.card`에 `min-width: 0; width: 100%`를 더했습니다. ② **하단 바** — `.card-aux` 한 줄 고정·좌우 여백 13px·알약 패딩 축소로 3열 최소 폭에서도 `가이드·…` + `바로 계산`/`바로 쓰기`가 한 줄에 들어가고, 알약 글자는 `<span>` + `text-overflow: ellipsis`라 영어 문구가 길어져도 카드 밖으로 나가지 않습니다(44px 탭 높이 유지). ③ **캐시** — `index.html`의 `assets/portal.css?v=`를 `1.9.1` → `1.9.2`로 올렸습니다(포털 pill은 이 저장소 버전 v1.0.0 그대로). ④ **검사 신설** — `tools/qa.py`의 `CARDS portal equal`: 320·390·600·720·900·1024·1280에서 같은 줄 카드 폭 차이 ≤1px, 카드 안 요소가 카드 좌우 경계를 넘지 않을 것, 알약 글자 잘림 0, 한 카드의 두 알약이 같은 줄일 것을 잰다. 로컬 PASS(7페이지 + `CALC`·`PROMPTBUILDER`·`EN`·`PORTAL soon card` 그대로).
+
 ## [1.0.0] — 2026-12-11
 
 ### Added
