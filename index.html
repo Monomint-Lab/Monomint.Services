@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="설치도 회원가입도 없이 링크만 열면 바로 쓰는 MonoMint의 무료 웹 도구. 2026 vs 2027 월급 실수령 비교기와 AI 프롬프트 조립기를 한곳에 모았고, 새 도구가 계속 같은 자리에 추가됩니다. 입력값은 기기에만 저장됩니다.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="MonoMint 도구함 — 필요할 때 꺼내 쓰는 무료 도구">
+<meta property="og:description" content="2027 월급 실수령 비교기와 AI 프롬프트 조립기. 무료, 설치 없음, 회원가입 없음.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MonoMint 도구함 — 필요할 때 꺼내 쓰는 무료 도구">
+<meta name="twitter:description" content="2027 월급 실수령 비교기와 AI 프롬프트 조립기. 무료, 설치 없음, 회원가입 없음.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>MonoMint 도구함 — 2027 월급 계산기 · AI 프롬프트 조립기</title>
+<!-- Absolute URLs (canonical, og:url, og:image, sitemap, robots) all use the same
+     https://monomint-lab.github.io/Monomint.Services/ prefix so a future move to a
+     personal domain is one find-and-replace. Internal links stay relative. -->
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://monomint-lab.github.io/Monomint.Services/#website",
+   "name": "MonoMint 도구함",
+   "alternateName": "MonoMint Services",
+   "url": "https://monomint-lab.github.io/Monomint.Services/",
+   "inLanguage": "ko",
+   "description": "설치도 회원가입도 없이 링크만 열면 바로 쓰는 무료 웹 도구 모음. 2027 월급 실수령 비교기, AI 프롬프트 조립기.",
+   "publisher": { "@id": "https://monomint-lab.github.io/Monomint.Services/#organization" }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://monomint-lab.github.io/Monomint.Services/#organization",
+   "name": "MonoMint",
+   "url": "https://monomint-lab.github.io/Monomint.Services/",
+   "logo": "https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png",
+   "founder": { "@type": "Person", "name": "Carpe.diem" }
+  }
+ ]
+}
+</script>
+<!-- Google Analytics 4 (G-SLP33NQ8TS): anonymous page views and the tool-card
+     click event only. No user id, no personal data. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MonoMint 도구함">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="assets/portal.css?v=1.9.1">
+<link rel="stylesheet" href="assets/brand.css?v=1.9.1">
+<style>
+  /* Tools portal — v1.0.0
+     Only the pieces portal.css does not carry: the language slot, the "coming
+     next" card and the narrow-header rule. Colour and type come from brand.css. */
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  /* Off-screen skip link: 44px tall when it is focused in (QA.md §6.3). */
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 10;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  @media (max-width: 430px) {
+    .mm-brand-txt i { display: none; }
+  }
+  /* A queued tool has nothing to open yet: pressing it shows what is coming.
+     The tile itself (.card--soon, .soon-num, .soon-badge, .soon-info) comes from
+     portal.css, the same parts the game site uses for queued games. */
+  .card--soon .desc { max-width: 46ch; }
+</style>
+<!-- AdSense — site ownership + Auto ads. Do not remove: without this tag Google cannot verify the site. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="./">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>TOOLS</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink" href="https://monomint-lab.github.io/Monomint.Web-Arcade/" data-i18n="nav.arcade">게임</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <section class="hero">
+    <p class="eyebrow mm-cap mm-cap--tint" data-i18n="eyebrow">MONOMINT · TOOLS</p>
+    <h1 class="mm-h1" data-i18n-html="h1">필요할 때,<br><em>꺼내 쓰는 도구.</em></h1>
+    <p class="lede mm-body" data-i18n-html="lede">
+      설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>와 <b>AI 프롬프트 조립기</b>를 한곳에 모았고,
+      새 도구가 계속 같은 자리에 추가됩니다.
+    </p>
+  </section>
+
+  <section class="grid" aria-label="도구 목록" data-i18n-aria-label="grid.aria">
+
+    <!--MM:CARD:02-salary-2027-->
+    <div class="card card--live">
+      <a class="card-main" href="apps/02-salary-2027/" data-app-id="02-salary-2027">
+        <div class="card-art card-art--calc" aria-hidden="true">
+          <span class="calc-col calc-col--old"><i></i><b>2026</b></span>
+          <span class="calc-col calc-col--new"><i></i><b>2027</b></span>
+        </div>
+        <div class="card-body">
+          <p class="kicker"><span class="dot"></span><span data-i18n="card.02.kicker">NO.02 · TOOL</span></p>
+          <h2 data-i18n="card.02.title">2026 vs 2027 월급</h2>
+          <p class="desc" data-i18n="card.02.desc">국민연금 5.0%, 장기요양 13.90% 인상까지 반영. 연봉·부양가족·비과세 식대만 넣으면 2027년 월 실수령액을 2026년과 나란히, 항목별 증감과 연간 차액까지 계산합니다.</p>
+          <div class="tags">
+            <span data-i18n="card.02.tag1">실수령 계산</span><span data-i18n="card.02.tag2">4대보험</span><span data-i18n="card.02.tag3">근로소득세</span><span data-i18n="card.02.tag4">연간 차액</span><span data-i18n="card.02.tag5">결과 공유</span>
+          </div>
+          <div class="card-state" id="salState" hidden>
+            <span class="state"><span class="state-k">최근 계산</span><b id="salStateTxt">—</b></span>
+          </div>
+          <span class="cta"><span id="cta02" data-i18n="card.02.cta">지금 계산</span> <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div class="card-aux">
+        <a class="card-guide mm-btn mm-btn--ghost mm-btn--chip" href="apps/02-salary-2027/guide.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.6-.9 5-.9 7.5.6v13c-2.5-1.5-4.9-1.5-7.5-.6zM19.5 5.2c-2.6-.9-5-.9-7.5.6v13c2.5-1.5 4.9-1.5 7.5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="card.02.guide">가이드·2027 요율</span>
+        </a>
+        <a class="card-daily" href="apps/02-salary-2027/">
+          <span data-i18n="card.02.short">바로 계산</span> <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+    <!--/MM:CARD:02-salary-2027-->
+
+    <!--MM:CARD:05-prompt-builder-->
+    <div class="card card--live">
+      <a class="card-main" href="apps/05-prompt-builder/" data-app-id="05-prompt-builder">
+        <div class="card-body">
+          <p class="kicker"><span class="dot"></span><span data-i18n="card.05.kicker">NO.05 · TOOL</span></p>
+          <h2 data-i18n="card.05.title">AI 프롬프트 조립기</h2>
+          <p class="desc" data-i18n="card.05.desc">주간보고·회의록·업무 메일·블로그 프롬프트를 역할·맥락·할 일·형식·금지 다섯 칸으로 조립해 1탭 복사. 프리셋 6종, 오늘의 프롬프트, 내 템플릿. 로그인 없이 무료.</p>
+          <div class="tags">
+            <span data-i18n="card.05.tag1">주간보고</span><span data-i18n="card.05.tag2">회의록</span><span data-i18n="card.05.tag3">업무 메일</span><span data-i18n="card.05.tag4">프리셋 6종</span><span data-i18n="card.05.tag5">1탭 복사</span>
+          </div>
+          <span class="cta"><span id="cta05" data-i18n="card.05.cta">바로 쓰기</span> <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div class="card-aux">
+        <a class="card-guide mm-btn mm-btn--ghost mm-btn--chip" href="apps/05-prompt-builder/guide.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.6-.9 5-.9 7.5.6v13c-2.5-1.5-4.9-1.5-7.5-.6zM19.5 5.2c-2.6-.9-5-.9-7.5.6v13c2.5-1.5 4.9-1.5 7.5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="card.05.guide">가이드·사용법</span>
+        </a>
+        <a class="card-daily" href="apps/05-prompt-builder/">
+          <span data-i18n="card.05.short">바로 쓰기</span> <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+    <!--/MM:CARD:05-prompt-builder-->
+
+    <!--MM:CARD:06-exam-maker-->
+    <div class="card card--soon" role="button" tabindex="0" aria-expanded="false" aria-label="NO.06 시험지 생성기 — 준비 중">
+      <span class="soon-num" aria-hidden="true">06</span>
+      <span class="soon-badge" data-i18n="card.06.badge">준비 중</span>
+      <h2 class="soon-name" data-i18n="card.06.title">시험지 생성기</h2>
+      <p class="desc" data-i18n="card.06.desc">범위와 문항 수를 정하면 자격증·내신 대비 문제지와 답안지를 만들어 주는 도구가 이 자리에 들어옵니다.</p>
+      <p class="soon-info" hidden data-i18n="card.06.info">아직 만드는 중입니다. 준비되면 이 카드에서 바로 열립니다.</p>
+    </div>
+    <!--/MM:CARD:06-exam-maker-->
+
+  </section>
+
+  <footer class="mm-foot">
+    <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+    <p class="mm-foot-note" data-i18n-html="foot.note">입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.</p>
+    <p class="mm-foot-links">
+      <a href="privacy.html" data-i18n="foot.privacy">개인정보처리방침</a>
+      <span aria-hidden="true">·</span>
+      <a href="terms.html" data-i18n="foot.terms">이용약관</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" data-i18n="foot.arcade">게임 아케이드</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/Monomint-Lab/Monomint.Services/blob/main/LEGAL.md" target="_blank" rel="noopener">LEGAL</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/Monomint-Lab/Monomint.Services/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/Monomint-Lab/Monomint.Services" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="i18n.js?v=1.0.0"></script>
+<script src="assets/i18n.js?v=1.9.1"></script>
+<script>
+/* Tool-card clicks → GA4 'select_app'. Wrapped so an ad blocker or a blocked
+   gtag can never stop the link from opening the tool. */
+(function () {
+  'use strict';
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === 'function') { window.gtag('event', name, params); }
+    } catch (_) {}
+  }
+  var cards = document.querySelectorAll('a.card-main[data-app-id]');
+  for (var i = 0; i < cards.length; i++) {
+    (function (card) {
+      card.addEventListener('click', function () {
+        track('select_app', { app_id: card.getAttribute('data-app-id') });
+      });
+    })(cards[i]);
+  }
+})();
+
+/* 02-salary-2027 — show the last salary the visitor calculated, read from the
+   same-device key the calculator writes. Nothing is sent anywhere; with no
+   stored value the chip simply stays hidden. */
+(function () {
+  'use strict';
+  var chip = document.getElementById('salState');
+  var txt = document.getElementById('salStateTxt');
+  if (!chip || !txt) { return; }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  try {
+    var s = JSON.parse(localStorage.getItem('monomint.salary2027.v1') || 'null');
+    if (!s || typeof s !== 'object') { return; }
+    var amount = parseInt(s.amount, 10);
+    if (!isFinite(amount) || amount <= 0) { return; }
+    var label = (s.mode === 'monthly' ? '월급 ' : '연봉 ') + fmt(amount) + '만';
+    txt.textContent = label;
+    chip.hidden = false;
+    chip.setAttribute('title', '이 기기에서 마지막으로 계산한 ' + label + ' 기준');
+  } catch (e) { /* storage blocked: leave the chip hidden */ }
+})();
+
+/* The queued tool card has nothing to open yet, so pressing it shows what is
+   coming instead of doing nothing. */
+(function () {
+  'use strict';
+  var card = document.querySelector('.card--soon[role="button"]');
+  var toastEl = document.getElementById('toast');
+  if (!card || !toastEl) { return; }
+  var toastTimer = 0;
+
+  function openCard() {
+    var info = card.querySelector('.soon-info');
+    card.classList.add('is-open');
+    card.setAttribute('aria-expanded', 'true');
+    if (info) { info.hidden = false; }
+    var name = card.querySelector('.soon-name');
+    toastEl.textContent = (name ? name.textContent.trim() : '') + ' — 준비 중';
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3600);
+  }
+
+  card.addEventListener('click', openCard);
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      openCard();
+    }
+  });
+})();
+</script>
+</body>
+</html>

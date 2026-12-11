@@ -1,0 +1,47 @@
+# Monomint.Services — MonoMint 도구함
+
+MonoMint의 **도구**만 모은 사이트입니다. 게임은 [Monomint.Web-Arcade](https://github.com/Monomint-Lab/Monomint.Web-Arcade)에 있습니다.
+
+- 라이브: https://monomint-lab.github.io/Monomint.Services/
+- 호스팅: GitHub Pages (`main` 브랜치 루트, `.nojekyll`)
+- 프레임워크·서버·로그인 없음. 정적 HTML/CSS/JS만 씁니다.
+
+## 도구
+
+| 번호 | 도구 | 주소 | 버전 |
+| --- | --- | --- | --- |
+| 02 | 2026 vs 2027 월급 실수령 비교기 | `/apps/02-salary-2027/` | v1.1.6 |
+| 05 | AI 프롬프트 조립기 | `/apps/05-prompt-builder/` | v1.1.0 |
+| 06 | 시험지 생성기 (준비 중) | 포털 카드만 | — |
+
+## 구조
+
+```
+index.html            도구함 포털 (KO/EN, GA4, AdSense)
+i18n.js               포털 KO/EN 사전
+manifest.webmanifest  PWA 매니페스트
+privacy.html          개인정보처리방침 (v1.0)
+terms.html            이용약관 (v1.0)
+sitemap.xml robots.txt
+assets/               brand.css, portal.css, legal.css, i18n.js, 아이콘
+apps/<번호>-<이름>/    index.html · guide.html (+ 앱별 app.js·style.css·i18n.js)
+tools/qa.py           배포 전 검증 (Playwright)
+```
+
+## 검증
+
+```
+python3 tools/qa.py           # 로컬 (http.server 자동 기동)
+python3 tools/qa.py --live    # 라이브 GitHub Pages
+```
+
+통과 조건은 게임 사이트와 같습니다: 모든 페이지 HTTP 200 · 콘솔 에러 0 · 가로 스크롤 0 ·
+44px 미만 탭 0 · 버전 pill 일치 · 계산 회귀(월 300만·비과세 0·부양가족 1 → 2026년 2,611,530원 /
+2027년 2,604,590원) · 프롬프트 조립기 프리셋·복사 동작 · 영어 모드.
+
+## 웹 아케이드에서 옮겨 온 앱
+
+`02-salary-2027`·`05-prompt-builder`는 원래 `Monomint.Web-Arcade`의 `apps/` 아래에 있었습니다.
+이 저장소로 옮기면서 게임 사이트의 옛 주소(`/Monomint.Web-Arcade/apps/02-salary-2027/` 등)는
+`Monomint.Services`의 새 주소로 넘기는 리다이렉트 페이지가 되었습니다. 기존 검색 색인과 공유 링크가
+404가 되지 않도록 옛 주소 페이지는 지우지 않습니다.
