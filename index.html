@@ -87,6 +87,12 @@
      The tile itself (.card--soon, .soon-num, .soon-badge, .soon-info) comes from
      portal.css, the same parts the game site uses for queued games. */
   .card--soon .desc { max-width: 46ch; }
+  /* Partner badge (검은망고) in the footer: the 200x52 badge as shipped, centred
+     and 13px-rounded like its own frame, with a 44px-tall link box around it.
+     max-width keeps it inside a 320px screen. */
+  .mm-foot-badge { display: inline-block; margin-top: 12px; line-height: 0; border-radius: 13px; vertical-align: top; }
+  .mm-foot-badge a { display: block; line-height: 0; }
+  .mm-foot-badge img { display: block; width: 200px; max-width: 100%; height: auto; border: 0; }
 </style>
 <!-- AdSense — site ownership + Auto ads. Do not remove: without this tag Google cannot verify the site. -->
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
@@ -221,6 +227,7 @@
       <span aria-hidden="true">·</span>
       <a href="https://github.com/Monomint-Lab/Monomint.Services" target="_blank" rel="noopener">GitHub</a>
     </p>
+    <div class="mm-foot-badge"><a href="https://www.mangomarket.ai.kr/service/monomint?ref=monomint&src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/badge.svg?v=46" alt="검은망고에서 만나보세요" width="200" height="52" style="display:inline-block;border:0"></a></div>
   </footer>
 
 </main>
