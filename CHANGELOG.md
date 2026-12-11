@@ -38,3 +38,10 @@
   남겼습니다. 옛 주소 `apps/02-salary-2027/`·`apps/02-salary-2027/guide.html`·`apps/05-prompt-builder/`·`apps/05-prompt-builder/guide.html`은
   지우지 않고 `meta refresh` + `canonical` + `noindex,follow` + 자바스크립트 `location.replace`로 새 주소에 넘기는 짧은 페이지로
   바꿨습니다(기존 검색 색인·북마크가 404가 되지 않도록). 게임 사이트 포털과 푸터에는 도구함으로 가는 링크를 넣었습니다.
+
+- **GitHub Pages 활성화·첫 라이브** — `main`(루트) 배포로 `https://monomint-lab.github.io/Monomint.Services/`가 열렸습니다. 포털·02 앱/가이드·05 앱/가이드·privacy·terms·sitemap.xml·robots.txt·manifest 모두 200입니다.
+
+### 검증
+
+- **2026-12-11 라이브** — `python3 tools/qa.py --live` **PASS·WARN 0**: 7페이지 × 390·320·1280에서 콘솔 0·가로 스크롤 0·탭<44 0·pill 일치, `CALC 2,611,530 / 2,604,590`, `PROMPTBUILDER preset`, `EN ?lang=en (6 views)`, `PORTAL soon card`, 사이트맵 7 URL 전부 200, 포털 내부 링크 전부 200.
+- **2026-12-11 로컬** — 같은 검사 `python3 tools/qa.py` **PASS·WARN 0**(27초).
