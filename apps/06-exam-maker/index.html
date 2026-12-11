@@ -1317,10 +1317,25 @@ function retryWrong() {
     if (lis[i].classList.contains('wrong')) wrong.push(currentExam.questions[i].item.raw);
   }
   if (wrong.length === 0) { showToast(t('toast.allCorrect')); return; }
+  /* One or two misses cannot fill a 4지선다 (4 choices) or an OX paper (2
+     items), so the retry falls back to fill-in-the-blank, which always works
+     with what is left, and says that it did. */
+  var wasMode = settings.mode;
+  var retryMode = wasMode;
+  if (retryMode === 'mcq' && wrong.length < 4) retryMode = 'blank';
+  if (retryMode === 'ox' && wrong.length < 2) retryMode = 'blank';
+  if (retryMode !== wasMode) {
+    settings.mode = retryMode;
+    writeSettingsToUI();
+  }
   $('src').value = wrong.join('\n');
   updateLineCount();
   saveDraft();
-  if (generate()) showToast(t('toast.retried', { n: wrong.length }));
+  if (generate()) {
+    showToast(retryMode !== wasMode
+      ? t('toast.retriedSwitched', { n: wrong.length })
+      : t('toast.retried', { n: wrong.length }));
+  }
 }
 
 /* ---------- print: same data, its own paper DOM ---------- */
