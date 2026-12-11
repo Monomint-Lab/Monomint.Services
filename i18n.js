@@ -3,8 +3,8 @@
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
   ko: {
-    'doc.title': 'MonoMint 도구함 — 2027 월급 계산기 · AI 프롬프트 조립기',
-    'doc.description': '설치도 회원가입도 없이 링크만 열면 바로 쓰는 MonoMint의 무료 웹 도구. 2026 vs 2027 월급 실수령 비교기와 AI 프롬프트 조립기를 한곳에 모았습니다.',
+    'doc.title': 'MonoMint 도구함 — 2027 월급 계산기 · AI 프롬프트 조립기 · 시험지 생성기',
+    'doc.description': '2027년 최신 4대보험 요율로 연봉별 월 실수령액을 비교하는 계산기, 업무용 AI 프롬프트를 5칸으로 조립하는 프롬프트 빌더, 개념·단어장을 빈칸·4지선다·OX 시험지로 바꾸는 시험지 생성기. 설치·회원가입 없이 링크만 열면 바로 쓰고, 입력값은 기기에만 저장됩니다.',
     'og.locale': 'ko_KR',
     'meta.inLanguage': 'ko',
 
@@ -62,8 +62,8 @@ window.MM_I18N = {
   },
 
   en: {
-    'doc.title': 'MonoMint Tools — 2027 pay calculator and AI prompt builder',
-    'doc.description': 'Free browser tools from MonoMint: no install, no sign-up. Compare 2026 vs 2027 monthly take-home pay, and assemble prompts for ChatGPT, Claude or Gemini in five fields.',
+    'doc.title': 'MonoMint Tools — pay calculator, AI prompt builder and exam maker',
+    'doc.description': 'Free browser tools from MonoMint: no install, no sign-up. Compare 2026 vs 2027 monthly take-home pay, assemble a five-field prompt for ChatGPT, Claude or Gemini, and turn your notes into a blank, four-choice or true/false exam.',
     'og.locale': 'en_US',
     'meta.inLanguage': 'en',
 
