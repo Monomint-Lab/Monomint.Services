@@ -9,10 +9,10 @@ Exit codes: 0 = pass, 1 = a P0 violation (blocking), 2 = the observation itself 
 Needs only Python 3 and Playwright (sync API, Chromium); no other package.
 
 This is the tools-site sibling of the game site's tools/qa.py. It keeps the same
-P0/P1 rule set (QA.md) but checks the calculator and the prompt builder instead of
-the games: the calculator's regression numbers, a preset that really fills the five
-fields, the English mode of the two pages that ship the KO/EN switch, and the
-"coming next" card that must answer a press.
+P0/P1 rule set (QA.md) but checks the tools instead of the games: the calculator's
+regression numbers, a preset that really fills the five fields, a whole exam paper
+made, graded, filtered, printed and restored from a #e= link, the English mode of
+the pages that ship the KO/EN switch, and the portal card that must lead somewhere.
 """
 
 import argparse
@@ -926,7 +926,7 @@ def print_table(rep):
             r["page"], r["views"].get("390", "-"), r["views"].get("320", "-"), r["views"].get("1280", "-"),
             r["errors"], r["scroll"], r["taps"], r["pill"]))
     po = rep.get("portal", {})
-    lines.append("PORTAL soon card     %s" % ("ok" if po.get("ok") else "FAIL"))
+    lines.append("PORTAL cards         %s" % ("ok" if po.get("ok") else "FAIL"))
     c = rep["calc"]
     if c.get("got"):
         lines.append("CALC 2026/2027       %s / %s  %s" % (c["got"].get("2026"), c["got"].get("2027"), "ok" if c.get("ok") else "FAIL"))
