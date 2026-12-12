@@ -217,11 +217,12 @@
           <li>Q. 설치나 회원가입이 필요한가요? A. 전혀 필요 없으며 링크만 열면 브라우저에서 바로 실행됩니다.</li>
         </ul>
       </div>
-      <div class="card-aux" style="margin-top:10px;">
-        <button type="button" class="mm-btn mm-btn--ghost mm-btn--chip" onclick="navigator.clipboard.writeText(document.querySelector('#app-05-prompt-builder .card-main')?.innerText || '프롬프트 조립기'); alert('결과가 복사되었습니다.');" style="min-height:44px;min-width:44px;">
+      <div class="card-aux" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+        <button type="button" class="mm-btn mm-btn--ghost mm-btn--chip" onclick="navigator.clipboard.writeText(document.querySelector('#app-05-prompt-builder .card-main')?.innerText || '프롬프트 조립기'); alert('프롬프트 조립기 내용이 복사되었습니다.');" style="min-height:44px;min-width:44px;width:100%;justify-content:center;">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;margin-right:6px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <span>계산 결과 복사</span>
+          <span>프롬프트 카드 내용 복사</span>
         </button>
+        <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.6);text-align:center;">버튼을 누르면 조립기 카드 내용이 클립보드에 복사됩니다.</p>
       </div>
     </div>
     <!--/MM:CARD:05-prompt-builder-->
