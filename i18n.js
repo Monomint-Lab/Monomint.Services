@@ -3,7 +3,7 @@
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
   ko: {
-    'doc.title': 'MonoMint 도구함 — 2027 월급 계산기 · AI 프롬프트 조립기 · 시험지 생성기',
+    'doc.title': 'MonoMint 도구함 — 2027 월급 계산기 · AI 프롬프트 제조기 · 시험지 생성기',
     'doc.description': '2027년 최신 4대보험 요율로 연봉별 월 실수령액을 비교하는 계산기, 업무용 AI 프롬프트를 5칸으로 조립하는 프롬프트 빌더, 개념·단어장을 빈칸·4지선다·OX 시험지로 바꾸는 시험지 생성기. 설치·회원가입 없이 링크만 열면 바로 쓰고, 입력값은 기기에만 저장됩니다.',
     'og.locale': 'ko_KR',
     'meta.inLanguage': 'ko',
@@ -12,7 +12,7 @@ window.MM_I18N = {
     'nav.arcade': '게임',
     'eyebrow': 'MONOMINT · TOOLS',
     'h1': '필요할 때,<br><em>꺼내 쓰는 도구.</em>',
-    'lede': '설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>, <b>AI 프롬프트 조립기</b>, <b>빈칸·객관식 시험지 생성기</b>를 한곳에 모았고, 새 도구가 계속 같은 자리에 추가됩니다.',
+    'lede': '설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>, <b>AI 프롬프트 제조기</b>, <b>시험지 생성기</b>를 한곳에 모았고, 새 도구가 계속 같은 자리에 추가됩니다.',
     'grid.aria': '도구 목록',
 
     'card.02.kicker': 'NO.02 · TOOL',
@@ -26,7 +26,7 @@ window.MM_I18N = {
     'card.02.short': '바로 계산',
 
     'card.05.kicker': 'NO.05 · TOOL',
-    'card.05.title': 'AI 프롬프트 조립기',
+    'card.05.title': 'AI 프롬프트 제조기',
     'card.05.desc': '긴 글 요약부터 코드 리뷰까지 프리셋 6종을 고르고 톤·분량만 정하면 붙여넣을 프롬프트가 바로 완성됩니다.',
     'card.05.tag1': '프리셋 6종',
     'card.05.tag2': '톤·분량',
@@ -79,7 +79,7 @@ window.MM_I18N = {
     'card.02.short': 'Calculate',
 
     'card.05.kicker': 'NO.05 · TOOL',
-    'card.05.title': 'AI prompt builder',
+    'card.05.title': 'AI prompt maker',
     'card.05.desc': 'Pick one of six presets, set the tone and length, and the prompt is ready to paste into ChatGPT or Claude.',
     'card.05.tag1': '6 presets',
     'card.05.tag2': 'Tone',
