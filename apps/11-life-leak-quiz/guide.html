@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="내 돈·시간 누수 유형 테스트의 6가지 유형과 점수 계산 방식, ‘새는 돈’을 시급 2만 5천 원으로 환산하는 기준, 결과 카드 저장·공유 방법, 유형별 추천 도구와 자주 묻는 질문 6가지를 정리했습니다.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 돈·시간 누수 유형 테스트 — 6유형과 계산 기준 (2026) · MonoMint">
+<meta property="og:description" content="6가지 유형, 5문항 점수 방식, ‘새는 돈’ 환산 기준, 결과 카드 저장·공유 방법, 유형별 추천 도구, FAQ 6가지.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/guide.html">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="내 돈·시간 누수 유형 테스트 — 6유형과 계산 기준 (2026) · MonoMint">
+<meta name="twitter:description" content="6가지 유형, 점수 방식, ‘새는 돈’ 환산 기준, 결과 카드 저장·공유, 유형별 추천 도구, FAQ 6가지.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>내 돈·시간 누수 유형 테스트 — 6유형과 계산 기준 (2026) | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/guide.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "내 돈·시간 누수 유형 테스트 — 6유형과 계산 기준 (2026)",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "author": { "@type": "Person", "name": "Carpe.diem" },
+      "publisher": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/Monomint.Services/" },
+      "mainEntityOfPage": "https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "내 돈·시간 누수 유형 테스트", "item": "https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/" },
+        { "@type": "ListItem", "position": 3, "name": "가이드", "item": "https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/guide.html" }
+      ]
+    }
+  ]
+}
+</script>
+<!-- FAQPage — the same six questions and answers as the visible FAQ in section 07. -->
+<script type="application/ld+json" id="faqLd">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "결과가 마음에 안 드는데 다시 할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 결과 화면 아래 ‘다시 하기’를 누르면 1번 문항으로 돌아가고, 답은 지워집니다. 같은 답을 고르면 언제나 같은 유형이 나오고, 답을 하나만 바꿔도 유형이 달라질 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "점수는 어떻게 계산되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "다섯 문항의 답 하나가 한 유형에 2점씩 들어갑니다. 가장 높은 점수의 유형이 결과가 되고, 동점이면 앞 문항에서 먼저 점수를 받은 유형이 이깁니다. 그래서 같은 답에는 항상 같은 결과가 나옵니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "‘새는 돈’은 실제로 나간 돈인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 새는 시간에 시급 2만 5천 원을 곱해 한 달(4.345주)로 환산한 어림값입니다. 지출 내역이나 급여명세서를 계산한 값이 아니므로, 재미와 비교용으로만 봐 주세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "고른 답이나 결과가 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전송되지 않습니다. 다섯 답은 이 브라우저의 저장소에만 남고, 공유 링크를 만들면 주소의 # 뒤에 답 번호 다섯 개만 담깁니다. 그 부분은 서버로 보내지지 않지만 링크를 받은 사람은 볼 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "결과 카드 이미지는 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "카드는 이 브라우저 안에서 1080×1080 PNG로 그려져 기기의 다운로드 폴더에 저장됩니다. 사진 앱이나 클라우드로 자동 전송되지 않으며, 사이트는 이미지를 받지도 보관하지도 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "직장인만을 위한 테스트인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 출퇴근·회의·계약서·월급·AI 활용 다섯 가지는 프리랜서와 1인 사업자에게도 그대로 나타납니다. 다만 회의와 월급 문항은 조직 생활을 기준으로 썼기 때문에, 프리랜서는 자기 상황에 가까운 쪽을 고르면 됩니다." }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<style>
+  /* 11-life-leak-quiz · guide — v1.0.0 (layout only; brand.css owns the shell) */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  .glow {
+    position: fixed; inset: -20% -30% auto -30%; height: 46vh;
+    background: radial-gradient(46% 54% at 50% 16%, rgba(56, 242, 199, .09), transparent 74%);
+    filter: blur(34px); pointer-events: none; z-index: 0;
+  }
+  a { color: var(--mm-mint); }
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 40;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  @media (max-width: 400px) { .mm-brand-txt i { display: none; } }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 720px; margin: 0 auto;
+    padding: 24px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 40px calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+  }
+  .eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--mm-mint); }
+  .mm-h1 span { color: var(--mm-mint); }
+  .lede { margin: 12px 0 0; color: var(--mm-soft); }
+
+  .en-note {
+    margin: 18px 0 0; padding: 12px 14px;
+    border: 1px solid rgba(56, 242, 199, .35); border-radius: 14px;
+    background: rgba(56, 242, 199, .07);
+    font-size: 13px; line-height: 1.65; color: #dfe7e4;
+  }
+
+  section { margin-top: 30px; }
+  .guide-sec > h2 { display: flex; align-items: baseline; gap: 10px; }
+  .guide-sec > h2 .no {
+    font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--mm-mint);
+    font-variant-numeric: tabular-nums;
+  }
+  .guide-sec p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.78; color: #c3cdca; }
+  .guide-sec p strong, .guide-sec li strong { color: var(--mm-ink); }
+  .guide-sec ul, .guide-sec ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 7px; }
+  .guide-sec li { font-size: 14px; line-height: 1.72; color: #c3cdca; }
+  .guide-sec h3 { margin: 20px 0 0; font-size: 15px; font-weight: 800; color: var(--mm-ink); }
+
+  .tbl { margin: 14px 0 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.6; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--mm-line); text-align: left; vertical-align: top; }
+  th { font-weight: 800; color: var(--mm-mint); font-size: 11.5px; letter-spacing: .02em; background: rgba(56, 242, 199, .06); }
+  td { color: #c3cdca; }
+  td b { color: var(--mm-ink); }
+  td:first-child { width: 34%; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 14px 0 0; }
+  @media (min-width: 560px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .type-card { padding: 14px 15px; border: 1px solid var(--mm-line); border-radius: 16px; background: rgba(255, 255, 255, .025); }
+  .type-card b { display: block; font-size: 14.5px; color: var(--mm-ink); }
+  .type-card .code { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: #8e9997; }
+  .type-card p { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: #b6c1be; }
+  .type-card .leak { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--mm-mint); }
+
+  .faq { margin: 14px 0 0; display: grid; gap: 8px; }
+  .faq details { border: 1px solid var(--mm-line); border-radius: 14px; background: rgba(255, 255, 255, .022); }
+  .faq summary {
+    display: flex; align-items: center; min-height: var(--mm-tap);
+    padding: 11px 14px; cursor: pointer; list-style: none;
+    font-size: 14px; font-weight: 700; color: var(--mm-ink);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; padding-left: 10px; color: var(--mm-mint); font-weight: 800; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .a { margin: 0; padding: 0 14px 13px; font-size: 13.5px; line-height: 1.75; color: #c3cdca; }
+
+  .cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 22px 0 0; }
+  .cta-row .mm-btn { padding: 0 8px; font-size: 13.5px; min-height: 48px; }
+
+  .note { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--mm-line-2); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .025); font-size: 13px; line-height: 1.7; color: #b6c1be; }
+  footer.mm-foot { margin-top: 32px; }
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 고른 답·유형은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.11 · LEAK QUIZ</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink mm-navlink--mint" href="index.html" data-i18n="guide.nav.app">테스트 하기</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="main">
+
+  <p class="eyebrow">GUIDE · 내 돈·시간 누수 유형</p>
+  <h1 class="mm-h1">6가지 유형과<br><span>계산 기준</span></h1>
+  <p class="lede mm-body">테스트가 무엇을 재고 무엇을 재지 않는지, ‘새는 돈’을 어떤 식으로 환산했는지, 결과 카드를 어떻게 저장하고 공유하는지 정리했습니다. 읽는 데 3분, 테스트는 30초입니다.</p>
+
+  <div class="cta-row">
+    <a class="mm-btn" href="index.html">30초 테스트 시작</a>
+    <a class="mm-btn mm-btn--ghost" href="../../">도구함 전체 보기</a>
+  </div>
+
+  <p class="en-note" id="enNote" hidden>This guide is in Korean for now. The test itself runs in English too — <a href="index.html?lang=en">open the test in English</a>.</p>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">01</span>이 테스트는 무엇인가</h2>
+    <p>계산기는 필요할 때 한 번 쓰고 닫습니다. 반면에 <strong>“나 회의실 지박령 나옴 ㅋㅋ”</strong> 같은 결과는 스레드와 단톡방에 올리고 싶어집니다. 이 테스트는 그 마음에서 시작했습니다. 다섯 문항으로 돈과 시간이 새는 습관을 여섯 가지 유형으로 나누고, 유형마다 <strong>이번 주에 바로 막을 한 곳</strong>과 <strong>무료 도구 세 개</strong>를 붙였습니다.</p>
+    <p>재미를 위해 만든 진단이지 심리검사가 아닙니다. 점수에 정답은 없고, 유형이 좋고 나쁜 것도 아닙니다. 다만 결과에 적힌 ‘이번 주 한 가지’는 실제로 해 볼 수 있는 행동으로 썼습니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">02</span>다섯 문항과 점수 방식</h2>
+    <p>문항은 출퇴근·회의·계약서·월급·AI 활용 다섯 가지이고, 각 문항에 네 개의 답이 있습니다. <strong>답 하나가 한 유형에 2점</strong>씩 들어가고, 가장 높은 점수의 유형이 결과가 됩니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>문항</th><th>그 답을 고르면 점수가 가는 유형</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1 출퇴근</td><td>환승 3회 왕복 선수 · 회의실 지박령 · 연봉 착시 중독자 · 칼퇴 마스터</td></tr>
+          <tr><td class="num">2 회의</td><td>회의실 지박령 · 사인부터 하는 호구 · 칼퇴 마스터 · 도구 수집가</td></tr>
+          <tr><td class="num">3 계약서</td><td>사인부터 하는 호구 · 도구 수집가 · 연봉 착시 중독자 · 환승 3회 왕복 선수</td></tr>
+          <tr><td class="num">4 월급</td><td>연봉 착시 중독자 · 환승 3회 왕복 선수 · 칼퇴 마스터 · 회의실 지박령</td></tr>
+          <tr><td class="num">5 AI 활용</td><td>도구 수집가 · 칼퇴 마스터 · 사인부터 하는 호구 · 환승 3회 왕복 선수</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>동점이면</strong> 앞 문항에서 먼저 점수를 받은 유형이 이깁니다. 같은 다섯 답에는 언제나 같은 결과가 나오고, 공유 링크를 열어도 같은 유형이 복원됩니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">03</span>여섯 가지 유형</h2>
+    <div class="cards">
+      <div class="type-card">
+        <b>회의실 지박령</b><span class="code">LEAK-01 · MEETING GHOST</span>
+        <p>회의는 결론 없이 끝나고, 결론을 정하는 회의가 또 잡힙니다. 캘린더는 다음 주까지 회의로 가득합니다.</p>
+        <span class="leak">주 5.5시간 · 월 60만 원</span>
+      </div>
+      <div class="type-card">
+        <b>사인부터 하는 호구</b><span class="code">LEAK-02 · SIGN-FIRST</span>
+        <p>계약서는 읽는 사람이 아니라 서명하는 사람의 것. 서명은 3초, 해지는 3개월입니다.</p>
+        <span class="leak">주 2.5시간 · 월 27만 원</span>
+      </div>
+      <div class="type-card">
+        <b>연봉 착시 중독자</b><span class="code">LEAK-03 · SALARY MIRAGE</span>
+        <p>연봉은 숫자, 통장은 결과입니다. 실수령에서 고정비를 빼면 남는 돈이 절반도 안 되는 경우가 많습니다.</p>
+        <span class="leak">주 3시간 · 월 33만 원</span>
+      </div>
+      <div class="type-card">
+        <b>도구 수집가</b><span class="code">LEAK-04 · TOOL HOARDER</span>
+        <p>AI 도구 27개 구독, 이번 주에 연 건 2개. 도구를 고르는 시간이 쓰는 시간보다 깁니다.</p>
+        <span class="leak">주 3.5시간 · 월 38만 원</span>
+      </div>
+      <div class="type-card">
+        <b>칼퇴 마스터</b><span class="code">LEAK-05 · CLOCK-OUT PRO</span>
+        <p>6시 땡 치면 일어나지만, 아침 9시에 어제 일이 몰려옵니다. 야근을 아침으로 옮긴 것입니다.</p>
+        <span class="leak">주 4시간 · 월 43만 원</span>
+      </div>
+      <div class="type-card">
+        <b>환승 3회 왕복 선수</b><span class="code">LEAK-06 · COMMUTE ATHLETE</span>
+        <p>하루 3시간 이동. “그 시간에 팟캐스트 들으니까 괜찮아.” 한 주 15시간, 1년이면 780시간입니다.</p>
+        <span class="leak">주 15시간 · 월 163만 원</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">04</span>‘새는 돈’ 계산 기준</h2>
+    <p>결과의 두 숫자는 이렇게 만듭니다.</p>
+    <ul>
+      <li><strong>새는 시간</strong> — 유형마다 정한 1주 기준 시간(5.5·2.5·3·3.5·4·15시간)을 그대로 씁니다.</li>
+      <li><strong>새는 돈</strong> — 시간 × <strong>시급 2만 5천 원</strong> × <strong>4.345주</strong>로 한 달치를 구하고, <strong>만 원 단위로 반올림</strong>합니다. 예: 5.5 × 25,000 × 4.345 = 597,438원 → <b>60만 원</b>.</li>
+    </ul>
+    <p>시급 2만 5천 원은 2026년 최저임금이 아니라 <strong>비교하기 쉬운 기준값</strong>입니다. 내 시급이 다르면 새는 돈도 그만큼 달라집니다. 이 숫자는 지출 내역·급여명세서·세금 계산이 아니라, “이 시간이 돈이라면 얼마인가”를 보여 주는 어림값입니다.</p>
+    <p class="note">카드와 결과 화면의 금액은 모두 같은 식으로 계산되어 서로 어긋나지 않습니다. 계산은 브라우저 안에서만 일어납니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">05</span>결과 카드 저장·공유</h2>
+    <p>결과 화면에는 <strong>1080×1080 결과 카드</strong>가 미리 그려집니다. 카드는 사진 파일이 아니라 브라우저가 그리는 그림이라, 어디에도 업로드되지 않습니다.</p>
+    <ul>
+      <li><strong>결과 카드 저장</strong> — PNG 파일로 기기의 다운로드 폴더에 저장됩니다. 스레드·인스타·단톡방에 그대로 올릴 수 있습니다.</li>
+      <li><strong>텍스트 복사</strong> — 유형 이름, 새는 시간·돈, 링크를 한 번에 복사합니다.</li>
+      <li><strong>링크 복사</strong> — 주소 끝 <code>#a=…</code>에 답 번호 다섯 개가 담깁니다. 받은 사람은 같은 결과 화면을 열게 되고, 그 링크로 자기 결과를 덮어쓰지는 않습니다.</li>
+    </ul>
+    <p>공유 링크에는 답 번호만 들어가고 이름·연락처 같은 개인정보는 담기지 않습니다. 다만 링크를 받은 사람은 답 다섯 개를 볼 수 있으니, 숨기고 싶으면 링크 대신 카드 이미지만 보내면 됩니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">06</span>유형별로 먼저 쓸 도구</h2>
+    <p>결과 화면에는 유형마다 도구 세 개가 붙습니다. 모두 무료이고, 로그인 없이 열립니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>유형</th><th>먼저 쓸 도구 → 그다음 두 개</th></tr></thead>
+        <tbody>
+          <tr><td><b>회의실 지박령</b></td><td>회의 비용 타이머 → AI 프롬프트 제조기 · 1초 결정기</td></tr>
+          <tr><td><b>사인부터 하는 호구</b></td><td>계약서 독소조항 체크기 → 퇴직금·연차수당 계산기 · AI 프롬프트 제조기</td></tr>
+          <tr><td><b>연봉 착시 중독자</b></td><td>2026 vs 2027 월급 실수령 → 퇴직금·연차수당 계산기 · 고정비 누수 진단</td></tr>
+          <tr><td><b>도구 수집가</b></td><td>AI 프롬프트 제조기 → 빈칸·객관식 시험지 · MonoMint 도구함</td></tr>
+          <tr><td><b>칼퇴 마스터</b></td><td>회의 비용 타이머 → 2026 vs 2027 월급 실수령 · 고정비 누수 진단</td></tr>
+          <tr><td><b>환승 3회 왕복 선수</b></td><td>AI 프롬프트 제조기 → 빈칸·객관식 시험지 · MonoMint 도구함</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">07</span>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>결과가 마음에 안 드는데 다시 할 수 있나요?</summary>
+        <p class="a">네. 결과 화면 아래 ‘다시 하기’를 누르면 1번 문항으로 돌아가고, 답은 지워집니다. 같은 답을 고르면 언제나 같은 유형이 나오고, 답을 하나만 바꿔도 유형이 달라질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>점수는 어떻게 계산되나요?</summary>
+        <p class="a">다섯 문항의 답 하나가 한 유형에 2점씩 들어갑니다. 가장 높은 점수의 유형이 결과가 되고, 동점이면 앞 문항에서 먼저 점수를 받은 유형이 이깁니다. 그래서 같은 답에는 항상 같은 결과가 나옵니다.</p>
+      </details>
+      <details>
+        <summary>‘새는 돈’은 실제로 나간 돈인가요?</summary>
+        <p class="a">아닙니다. 새는 시간에 시급 2만 5천 원을 곱해 한 달(4.345주)로 환산한 어림값입니다. 지출 내역이나 급여명세서를 계산한 값이 아니므로, 재미와 비교용으로만 봐 주세요.</p>
+      </details>
+      <details>
+        <summary>고른 답이나 결과가 서버로 전송되나요?</summary>
+        <p class="a">전송되지 않습니다. 다섯 답은 이 브라우저의 저장소에만 남고, 공유 링크를 만들면 주소의 # 뒤에 답 번호 다섯 개만 담깁니다. 그 부분은 서버로 보내지지 않지만 링크를 받은 사람은 볼 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>결과 카드 이미지는 어디에 저장되나요?</summary>
+        <p class="a">카드는 이 브라우저 안에서 1080×1080 PNG로 그려져 기기의 다운로드 폴더에 저장됩니다. 사진 앱이나 클라우드로 자동 전송되지 않으며, 사이트는 이미지를 받지도 보관하지도 않습니다.</p>
+      </details>
+      <details>
+        <summary>직장인만을 위한 테스트인가요?</summary>
+        <p class="a">아닙니다. 출퇴근·회의·계약서·월급·AI 활용 다섯 가지는 프리랜서와 1인 사업자에게도 그대로 나타납니다. 다만 회의와 월급 문항은 조직 생활을 기준으로 썼기 때문에, 프리랜서는 자기 상황에 가까운 쪽을 고르면 됩니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="cta-row">
+    <a class="mm-btn" href="index.html">30초 테스트 시작</a>
+    <a class="mm-btn mm-btn--ghost" href="../../apps/02-salary-2027/">월급 실수령 계산</a>
+  </div>
+
+</main>
+
+<footer class="mm-foot">
+  <p class="mm-foot-line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note">MonoMint by Carpe.diem · 내 돈·시간 누수 유형 테스트 가이드 v1.0.0 · 재미로 보는 진단입니다.</p>
+  <p class="mm-foot-links">
+    <a href="index.html">테스트</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../">포털</a>
+  </p>
+</footer>
+
+</div>
+<script src="i18n.js?v=1.0.0"></script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script>
+/* The guide stays Korean; when the shared switch is on English (a visitor who
+   came from the English test), show the banner that points back at ?lang=en. */
+(function () {
+  'use strict';
+  function reflect() {
+    var en = window.MonoMintI18n && window.MonoMintI18n.lang === 'en';
+    var note = document.getElementById('enNote');
+    if (note) note.hidden = !en;
+    var app = document.querySelector('[data-i18n="guide.nav.app"]');
+    if (app && en) app.textContent = 'Open the test';
+    if (!en && app) app.textContent = '테스트 하기';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reflect);
+  document.addEventListener('monomint:langchange', reflect);
+  reflect();
+})();
+</script>
+</body>
+</html>

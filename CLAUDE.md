@@ -80,6 +80,8 @@ i18n.js                        포털 KO/EN 사전
 apps/02-salary-2027/           2026 vs 2027 월급 실수령 비교기 (index·guide·style·app)
 apps/05-prompt-builder/        AI 프롬프트 조립기 (index·guide·i18n)
 apps/06-exam-maker/            시험지 생성기 (index·guide·i18n)
+apps/10-severance-leave/       퇴직금·연차수당 계산기 (index·guide·i18n)
+apps/11-life-leak-quiz/        누수 유형 30초 테스트 (index·guide·i18n)
 assets/                        brand.css · portal.css · legal.css · i18n.js · 아이콘
 tools/qa.py                    배포 전 검증 (Playwright)
 privacy.html · terms.html      개인정보처리방침·이용약관
