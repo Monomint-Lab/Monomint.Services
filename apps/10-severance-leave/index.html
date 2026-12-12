@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="입사일·퇴사일·월급만 넣으면 퇴직금(평균임금·통상임금 비교, 퇴직소득세·실수령 추정)과 미사용 연차수당(입사일 기준 발생·잔여 일수)을 한 화면에서 계산합니다. 계산 근거를 단계별로 보여 주고, 로그인·서버 없이 무료.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금·연차수당 계산기 — 입사일과 월급만으로 · MonoMint">
+<meta property="og:description" content="퇴직금 세전·실수령 추정과 남은 연차수당을 한 화면에서. 평균임금·통상임금 비교와 계산 근거까지, 무료·로그인 없음.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="퇴직금·연차수당 계산기 — 입사일과 월급만으로 · MonoMint">
+<meta name="twitter:description" content="퇴직금 세전·실수령 추정과 남은 연차수당을 한 화면에서. 계산 근거까지, 무료.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>퇴직금·연차수당 계산기 — 입사일과 월급만으로 (무료) | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/#app",
+      "name": "퇴직금·연차수당 계산기",
+      "url": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/",
+      "description": "입사일과 월급으로 퇴직금(평균임금·통상임금 비교, 퇴직소득세·실수령 추정)과 입사일 기준 미사용 연차수당을 계산하는 무료 도구. 계산은 브라우저 안에서만 일어납니다.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any web browser (mobile or desktop)",
+      "softwareVersion": "1.0.0",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoMint",
+        "url": "https://monomint-lab.github.io/Monomint.Services/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "퇴직금·연차수당 계산기", "item": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<style>
+  /* 10-severance-leave — v1.0.0
+     Layout only; colour, type and the shell come from assets/brand.css (--mm-*). */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  .glow {
+    position: fixed;
+    inset: -20% -30% auto -30%;
+    height: 52vh;
+    background: radial-gradient(46% 54% at 50% 18%, rgba(56, 242, 199, .09), transparent 74%);
+    filter: blur(34px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  a { color: var(--mm-mint); }
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 40;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  @media (max-width: 400px) { .mm-brand-txt i { display: none; } }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 40px calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+  }
+  .eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--mm-mint); }
+  .mm-h1 span { color: var(--mm-mint); }
+  .lede { margin: 12px 0 0; color: var(--mm-soft); }
+  .lede b { color: var(--mm-ink); }
+
+  .card {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid var(--mm-line);
+    border-radius: 20px;
+    background: var(--mm-card);
+  }
+
+  /* ---------- tabs (segment, 44px) ---------- */
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--mm-line-2);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .03);
+  }
+  .seg button {
+    min-height: var(--mm-tap);
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #b6c1be;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .seg button[aria-pressed="true"] { background: var(--mm-mint); color: var(--mm-mint-ink); }
+
+  /* ---------- preset chips (one row, scrolls sideways) ---------- */
+  .pre-label { display: block; margin: 16px 0 8px; font-size: 12.5px; font-weight: 800; color: #dfe7e4; }
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin: 0 -4px;
+    padding-left: 4px;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chip {
+    flex: 0 0 auto;
+    min-height: var(--mm-tap);
+    padding: 0 15px;
+    border: 1px solid var(--mm-line-2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .04);
+    color: #dfe7e4;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:hover { border-color: rgba(255, 255, 255, .3); color: #fff; }
+  .chip[aria-pressed="true"] { border-color: rgba(56, 242, 199, .55); background: rgba(56, 242, 199, .12); color: var(--mm-mint); }
+
+  /* ---------- fields ---------- */
+  .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
+  @media (min-width: 640px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .field { min-width: 0; }
+  .f-label { display: flex; align-items: baseline; gap: 6px; margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: #e6ecea; }
+  .f-label small { font-size: 11px; font-weight: 700; color: var(--mm-dim); }
+  .f-row { position: relative; display: flex; align-items: stretch; gap: 6px; }
+  .f-box { position: relative; flex: 1 1 auto; min-width: 0; }
+  .f-in {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--mm-line-2);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .28);
+    color: var(--mm-ink);
+    font: inherit;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .f-in.has-unit { padding-right: 52px; text-align: right; }
+  .f-in:focus { outline: 2px solid rgba(56, 242, 199, .7); outline-offset: 1px; border-color: transparent; }
+  .f-in[aria-invalid="true"] { border-color: var(--mm-coral); }
+  .f-unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--mm-dim); pointer-events: none; }
+  .cal-btn {
+    flex: 0 0 auto;
+    width: 48px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--mm-line-2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .04);
+    color: var(--mm-mint);
+    cursor: pointer;
+  }
+  .cal-btn svg { width: 20px; height: 20px; }
+  .pick { position: absolute; right: 0; bottom: 0; width: 48px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+  .f-help { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: #98a3a0; }
+  .err { margin: 14px 0 0; padding: 10px 12px; border: 1px solid rgba(255, 122, 107, .45); border-radius: 12px; background: rgba(255, 122, 107, .08); color: var(--mm-coral-ink); font-size: 13.5px; }
+
+  .calc-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 12;
+    margin: 18px -18px -18px;
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--mm-line);
+    border-radius: 0 0 20px 20px;
+    background: rgba(6, 8, 9, .94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .calc-dock .mm-btn { width: 100%; font-size: 15.5px; min-height: 50px; }
+  @media (min-width: 720px) {
+    .calc-dock { position: static; margin: 18px 0 0; padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .calc-dock .mm-btn { width: auto; min-width: 220px; }
+  }
+
+  /* ---------- result ---------- */
+  .res-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .res-head h2 { margin: 0; }
+  .res-period { margin: 0; font-size: 12.5px; color: #98a3a0; font-variant-numeric: tabular-nums; }
+  .sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
+  @media (min-width: 640px) { .sum { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat {
+    min-width: 0;
+    padding: 12px 12px 13px;
+    border: 1px solid var(--mm-line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .025);
+  }
+  .stat dt { margin: 0; font-size: 12px; font-weight: 700; color: #a7b2af; }
+  .stat dd { margin: 4px 0 0; font-size: clamp(16px, 4.6vw, 19px); font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .stat--key { border-color: rgba(56, 242, 199, .5); background: rgba(56, 242, 199, .08); }
+  .stat--key dd { color: var(--mm-mint); }
+  .notes { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .notes li { position: relative; padding-left: 16px; font-size: 13.5px; line-height: 1.6; color: #c3cdca; }
+  .notes li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--mm-mint); }
+
+  .basis { margin-top: 16px; padding: 14px 14px 12px; border: 1px dashed var(--mm-line-2); border-radius: 14px; }
+  .basis h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+  .basis ol { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+  .basis li { font-size: 13px; line-height: 1.6; color: #b6c1be; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+  .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .actions .mm-btn { padding: 0 8px; font-size: 13px; }
+
+  .disclaimer { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--mm-mint); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .03); font-size: 13px; line-height: 1.65; color: #b6c1be; }
+
+  /* ---------- more tools ---------- */
+  .tools { margin-top: 30px; }
+  .tool-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  @media (min-width: 560px) {
+    .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tool-grid .wide { grid-column: 1 / -1; }
+  }
+  .tool-card { display: block; min-height: var(--mm-tap); padding: 16px 18px; text-decoration: none; color: inherit; }
+  .tool-card b { display: block; font-size: 15px; color: var(--mm-ink); }
+  .tool-card span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.6; color: #98a3a0; }
+  .tool-card:hover { border-color: var(--mm-line-2); }
+
+  footer.mm-foot { margin-top: 26px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 50;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--mm-mint);
+    color: var(--mm-mint-ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .7);
+  }
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 입력값·금액은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로" data-i18n-aria-label="brand.aria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.10 · SEVERANCE</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="main">
+
+  <section>
+    <p class="eyebrow" data-i18n="eyebrow">SEVERANCE · 퇴직금 · 연차수당</p>
+    <h1 class="mm-h1" data-i18n-html="h1">퇴직금도 연차수당도,<br><span>한 화면에</span></h1>
+    <p class="lede mm-body" data-i18n-html="lede">입사일과 월급만 넣으면 <b>퇴직금 세전·세후 추정</b>과 <b>남은 연차의 수당</b>을 바로 확인합니다. 무료 · 로그인 없음 · 서버 없음 — 계산은 이 브라우저 안에서만 일어납니다.</p>
+  </section>
+
+  <section class="card" aria-label="입력" data-i18n-aria-label="form.aria">
+    <div class="seg" role="group" aria-label="계산 종류" data-i18n-aria-label="tabs.aria">
+      <button type="button" id="tabSev" data-tab="sev" aria-pressed="true" data-i18n="tab.sev">퇴직금</button>
+      <button type="button" id="tabLeave" data-tab="leave" aria-pressed="false" data-i18n="tab.leave">연차수당</button>
+    </div>
+
+    <span class="pre-label" id="preLabel" data-i18n="presets.label">예시로 채우기</span>
+    <div class="chips" id="presetChips" role="group" aria-labelledby="preLabel">
+      <button class="chip" type="button" data-preset="y1" aria-pressed="false" data-i18n="preset.y1">1년차 퇴사</button>
+      <button class="chip" type="button" data-preset="y5" aria-pressed="false" data-i18n="preset.y5">5년 근속</button>
+      <button class="chip" type="button" data-preset="y10" aria-pressed="false" data-i18n="preset.y10">10년 근속 관리자</button>
+      <button class="chip" type="button" data-preset="contract" aria-pressed="false" data-i18n="preset.contract">계약직 만료</button>
+      <button class="chip" type="button" data-preset="leave" aria-pressed="false" data-i18n="preset.leave">연차만 정산</button>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="fields">
+        <div class="field" data-for="sev leave">
+          <label class="f-label" for="hire"><span data-i18n="f.hire">입사일</span></label>
+          <div class="f-row">
+            <div class="f-box"><input class="f-in" id="hire" name="hire" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2025-03-04" data-i18n-placeholder="date.ph" aria-describedby="hireHelp"></div>
+            <button class="cal-btn" type="button" data-pick="hire" aria-label="달력에서 고르기" data-i18n-aria-label="cal.open"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+            <input class="pick" id="hirePick" type="date" tabindex="-1" aria-hidden="true">
+          </div>
+          <p class="f-help" id="hireHelp" data-i18n="f.hire.help">첫 출근일. 2025-03-04, 2025.3.4, 20250304 모두 됩니다.</p>
+        </div>
+
+        <div class="field" data-for="sev leave">
+          <label class="f-label" for="end"><span data-show="sev" data-i18n="f.end.sev">퇴사일 (마지막 근무일)</span><span data-show="leave" data-i18n="f.end.leave" hidden>정산 기준일</span></label>
+          <div class="f-row">
+            <div class="f-box"><input class="f-in" id="end" name="end" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2025-03-04" data-i18n-placeholder="date.ph" aria-describedby="endHelp"></div>
+            <button class="cal-btn" type="button" data-pick="end" aria-label="달력에서 고르기" data-i18n-aria-label="cal.open"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+            <input class="pick" id="endPick" type="date" tabindex="-1" aria-hidden="true">
+          </div>
+          <p class="f-help" id="endHelp"><span data-show="sev" data-i18n="f.end.help.sev">마지막으로 일한 날. 입사일과 이 날 모두 재직일수에 넣습니다.</span><span data-show="leave" data-i18n="f.end.help.leave" hidden>연차를 따질 날(퇴사일 또는 오늘). 이 날까지 생긴 연차만 셉니다.</span></p>
+        </div>
+
+        <div class="field" data-for="sev">
+          <label class="f-label" for="monthly"><span data-i18n="f.monthly">월 급여 (세전)</span></label>
+          <div class="f-box"><input class="f-in has-unit money" id="monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" placeholder="3,000,000" aria-describedby="monthlyHelp"><span class="f-unit" data-i18n="unit.won">원</span></div>
+          <p class="f-help" id="monthlyHelp" data-i18n="f.monthly.help">최근 3개월의 한 달 평균 세전 급여. 기본급·고정수당·연장수당을 모두 더한 금액.</p>
+        </div>
+
+        <div class="field" data-for="sev leave">
+          <label class="f-label" for="ordinary"><span data-i18n="f.ordinary">월 통상임금</span> <small data-show="sev" data-i18n="f.optional">선택</small></label>
+          <div class="f-box"><input class="f-in has-unit money" id="ordinary" name="ordinary" type="text" inputmode="numeric" autocomplete="off" placeholder="2,500,000" aria-describedby="ordinaryHelp"><span class="f-unit" data-i18n="unit.won">원</span></div>
+          <p class="f-help" id="ordinaryHelp"><span data-show="sev" data-i18n="f.ordinary.help.sev">기본급 + 매달 고정으로 받는 수당. 넣으면 평균임금과 비교해 큰 쪽으로 계산합니다.</span><span data-show="leave" data-i18n="f.ordinary.help.leave" hidden>기본급 + 매달 고정으로 받는 수당. 연차수당의 1일 단가가 됩니다.</span></p>
+        </div>
+
+        <div class="field" data-for="sev">
+          <label class="f-label" for="bonus"><span data-i18n="f.bonus">연간 상여금</span> <small data-i18n="f.optional">선택</small></label>
+          <div class="f-box"><input class="f-in has-unit money" id="bonus" name="bonus" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="bonusHelp"><span class="f-unit" data-i18n="unit.won">원</span></div>
+          <p class="f-help" id="bonusHelp" data-i18n="f.bonus.help">최근 1년 상여금 합계. 3/12만 평균임금에 들어갑니다.</p>
+        </div>
+
+        <div class="field" data-for="sev">
+          <label class="f-label" for="leavePay"><span data-i18n="f.leavePay">작년 받은 연차수당</span> <small data-i18n="f.optional">선택</small></label>
+          <div class="f-box"><input class="f-in has-unit money" id="leavePay" name="leavePay" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="leavePayHelp"><span class="f-unit" data-i18n="unit.won">원</span></div>
+          <p class="f-help" id="leavePayHelp" data-i18n="f.leavePay.help">최근 1년 안에 받은 연차수당. 3/12만 평균임금에 들어갑니다.</p>
+        </div>
+
+        <div class="field" data-for="leave" hidden>
+          <label class="f-label" for="used"><span data-i18n="f.used">올해 쓴 연차</span></label>
+          <div class="f-box"><input class="f-in has-unit" id="used" name="used" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="usedHelp"><span class="f-unit" data-i18n="unit.day">일</span></div>
+          <p class="f-help" id="usedHelp" data-i18n="f.used.help">지금 연차 연도(입사 기념일부터)에 이미 쓴 일수. 반차는 0.5.</p>
+        </div>
+
+        <div class="field" data-for="sev leave">
+          <label class="f-label" for="hours"><span data-i18n="f.hours">1일 소정근로시간</span></label>
+          <div class="f-box"><input class="f-in has-unit" id="hours" name="hours" type="text" inputmode="decimal" autocomplete="off" placeholder="8" value="8" aria-describedby="hoursHelp"><span class="f-unit" data-i18n="unit.hour">시간</span></div>
+          <p class="f-help" id="hoursHelp" data-i18n="f.hours.help">보통 8시간. 단시간 근로자면 계약서의 하루 시간을 넣으세요.</p>
+        </div>
+      </div>
+
+      <p class="err" id="err" role="alert" hidden></p>
+
+      <div class="calc-dock">
+        <button class="mm-btn" id="calcBtn" type="submit" data-i18n="btn.calc">계산</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" id="result" aria-label="계산 결과" data-i18n-aria-label="res.aria" tabindex="-1" hidden>
+    <div class="res-head">
+      <h2 class="mm-h2" id="resTitle">퇴직금 결과</h2>
+      <p class="res-period" id="resPeriod"></p>
+    </div>
+    <dl class="sum" id="sum"></dl>
+    <ul class="notes" id="notes"></ul>
+    <div class="basis">
+      <h3 data-i18n="basis.title">계산 근거</h3>
+      <ol id="basis"></ol>
+    </div>
+    <div class="actions" role="group" aria-label="결과 도구" data-i18n-aria-label="actions.aria">
+      <button class="mm-btn mm-btn--ghost mm-btn--mint" id="copyBtn" type="button" data-i18n="btn.copy">결과 복사</button>
+      <button class="mm-btn mm-btn--ghost" id="shareBtn" type="button" data-i18n="btn.share">공유</button>
+      <button class="mm-btn mm-btn--ghost" id="resetBtn" type="button" data-i18n="btn.reset">다시 계산</button>
+    </div>
+  </section>
+
+  <p class="disclaimer" id="disclaimer" data-i18n="disclaimer">참고용 추정이며 취업규칙·단체협약·근로계약에 따라 달라질 수 있습니다. 5인 이상 사업장 기준, 다툼이 있으면 고용노동부(1350)나 공인노무사에게 확인하세요.</p>
+
+  <section class="tools" aria-label="함께 쓰는 도구" data-i18n-aria-label="tools.aria">
+    <h2 class="mm-h2" data-i18n="tools.title">함께 쓰는 도구</h2>
+    <div class="tool-grid">
+      <a class="tool-card mm-card" href="../../apps/02-salary-2027/">
+        <b data-i18n="tools.salary">2026 vs 2027 실수령 비교기</b>
+        <span data-i18n="tools.salaryDesc">이직할 회사의 연봉을 넣고 월 실수령액이 어떻게 바뀌는지 봅니다.</span>
+      </a>
+      <a class="tool-card mm-card" href="../../apps/05-prompt-builder/">
+        <b data-i18n="tools.pb">AI 프롬프트 제조기</b>
+        <span data-i18n="tools.pbDesc">퇴사 인사·인수인계 메일 초안을 AI에게 맡길 프롬프트를 조립합니다.</span>
+      </a>
+      <a class="tool-card mm-card wide" href="guide.html">
+        <b data-i18n="tools.guide">퇴직금·연차수당 가이드</b>
+        <span data-i18n="tools.guideDesc">평균임금과 통상임금 차이, 연차 발생 규칙, 퇴직소득세, 자주 묻는 질문 8가지를 정리했습니다.</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mm-foot">
+  <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 퇴직금·연차수당 계산기 v1.0.0 · 입력값은 이 브라우저에만 저장됩니다.</p>
+  <p class="mm-foot-links">
+    <a href="guide.html" data-i18n="foot.guide">가이드</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html" data-i18n="foot.privacy">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html" data-i18n="foot.terms">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../" data-i18n="foot.portal">포털</a>
+  </p>
+</footer>
+
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="i18n.js?v=1.0.0"></script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script>
+'use strict';
+
+/* 10-severance-leave v1.0.0 — no server, no login, no external API.
+   Saved: localStorage 'monomint.severance.v1' (last inputs, tab, language).
+   Shared: location.hash '#s=' (base64url JSON of the inputs) only.
+   GA4 events carry names only — never an input value or an amount. */
+
+/* ---------- calculation engine (pure, no DOM) ---------- */
+var SevCalc = (function () {
+  'use strict';
+  var DAY = 86400000;
+  var TAX_YEAR = 2026;
+
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    if (y < 1950 || y > 2100) return null;
+    return t;
+  }
+  /* add months with end-of-month clamping (Jan 31 + 1 month = Feb 28/29) */
+  function addMonths(t, n) {
+    var d = new Date(t);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
+    var ty = y + Math.floor(m / 12), tm = ((m % 12) + 12) % 12;
+    var last = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
+    return Date.UTC(ty, tm, Math.min(day, last));
+  }
+  function daysIncl(a, b) { return Math.round((b - a) / DAY) + 1; }
+  function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+
+  /* whole months m with hire + m months <= limit */
+  function wholeMonths(hire, limit) {
+    var m = 0;
+    while (m < 1200 && addMonths(hire, m + 1) <= limit) m++;
+    return m;
+  }
+
+  /* 근속연수공제 (소득세법 §48, 2023.1.1 이후 퇴직분) */
+  function serviceDeduction(n) {
+    if (n <= 5) return 1000000 * n;
+    if (n <= 10) return 5000000 + 2000000 * (n - 5);
+    if (n <= 20) return 15000000 + 2500000 * (n - 10);
+    return 40000000 + 3000000 * (n - 20);
+  }
+  /* 환산급여공제 */
+  function convDeduction(x) {
+    if (x <= 8000000) return x;
+    if (x <= 70000000) return 8000000 + (x - 8000000) * 0.6;
+    if (x <= 100000000) return 45200000 + (x - 70000000) * 0.55;
+    if (x <= 300000000) return 61700000 + (x - 100000000) * 0.45;
+    return 151700000 + (x - 300000000) * 0.35;
+  }
+  /* 종합소득세 기본세율 (소득세법 §55, 2023년 이후) */
+  function basicTax(x) {
+    var B = [[14000000, .06, 0], [50000000, .15, 1260000], [88000000, .24, 5760000],
+             [150000000, .35, 15440000], [300000000, .38, 19940000], [500000000, .40, 25940000],
+             [1000000000, .42, 35940000], [Infinity, .45, 65940000]];
+    for (var i = 0; i < B.length; i++) if (x <= B[i][0]) return Math.max(0, x * B[i][1] - B[i][2]);
+    return 0;
+  }
+  function floor10(x) { return Math.max(0, Math.floor(x / 10) * 10); }
+
+  function dailyOrdinary(monthlyOrdinary, dailyHours) {
+    var h = dailyHours > 0 ? Math.min(dailyHours, 8) : 8;
+    /* 월 소정근로시간 = (주 소정 + 주휴) × 365/7/12 — 8시간이면 209시간 */
+    var monthHours = Math.round((h * 5 + h) * 365 / 7 / 12);
+    return { hourly: monthlyOrdinary / monthHours, daily: Math.round(monthlyOrdinary / monthHours * h), monthHours: monthHours, hours: h };
+  }
+
+  function retirementTax(pay, years) {
+    var sd = Math.min(serviceDeduction(years), pay);
+    var conv = (pay - sd) * 12 / years;
+    var cd = convDeduction(conv);
+    var base = Math.max(0, conv - cd);
+    var convTax = basicTax(base);
+    var tax = floor10(convTax * years / 12);
+    var local = floor10(tax * 0.1);
+    return { serviceDeduction: sd, converted: Math.floor(conv), convDeduction: Math.floor(cd),
+             base: Math.floor(base), convTax: Math.floor(convTax), tax: tax, local: local };
+  }
+
+  /* severance: in = {hire, end, monthly, bonus, leavePay, ordinary, hours} (won, strings ok) */
+  function severance(inp) {
+    var hire = parseDate(inp.hire), end = parseDate(inp.end);
+    if (hire === null || end === null) return { error: 'date' };
+    if (end < hire) return { error: 'order' };
+    var monthly = +inp.monthly || 0;
+    if (monthly <= 0) return { error: 'monthly' };
+    var next = end + DAY;                          /* 퇴직일(마지막 근무일 다음 날) */
+    var days = daysIncl(hire, end);
+    var eligible = addMonths(hire, 12) <= next;    /* 계속근로 1년 이상 */
+    var fullYears = Math.floor(wholeMonths(hire, next) / 12);
+    var years = addMonths(hire, fullYears * 12) < next ? fullYears + 1 : fullYears;
+    if (years < 1) years = 1;
+
+    var pStart = addMonths(next, -3);
+    var pDays = Math.round((next - pStart) / DAY);
+    var bonus = +inp.bonus || 0, leavePay = +inp.leavePay || 0;
+    var wage3 = monthly * 3 + Math.round(bonus * 3 / 12) + Math.round(leavePay * 3 / 12);
+    var avgDaily = Math.round(wage3 / pDays);
+    var ordMonthly = +inp.ordinary || 0;
+    var ord = ordMonthly > 0 ? dailyOrdinary(ordMonthly, +inp.hours || 8) : null;
+    var useOrdinary = !!(ord && ord.daily > avgDaily);
+    var baseDaily = useOrdinary ? ord.daily : avgDaily;
+
+    var res = { ok: true, eligible: eligible, days: days, years: years, periodStart: iso(pStart),
+                periodEnd: iso(end), periodDays: pDays, wage3: wage3, avgDaily: avgDaily,
+                ordDaily: ord ? ord.daily : null, monthHours: ord ? ord.monthHours : null,
+                useOrdinary: useOrdinary, baseDaily: baseDaily, taxYear: TAX_YEAR };
+    if (!eligible) {
+      res.gross = 0; res.tax = 0; res.local = 0; res.net = 0; res.taxDetail = null;
+      return res;
+    }
+    var gross = Math.floor(baseDaily * 30 * days / 365);
+    var t = retirementTax(gross, years);
+    res.gross = gross; res.tax = t.tax; res.local = t.local; res.net = gross - t.tax - t.local; res.taxDetail = t;
+    return res;
+  }
+
+  /* annual leave (입사일 기준): in = {hire, end, used, ordinary, hours} */
+  function leave(inp) {
+    var hire = parseDate(inp.hire), end = parseDate(inp.end);
+    if (hire === null || end === null) return { error: 'date' };
+    if (end < hire) return { error: 'order' };
+    var ordMonthly = +inp.ordinary || 0;
+    if (ordMonthly <= 0) return { error: 'ordinary' };
+    /* 연차는 발생일(입사 기념일·매월 같은 날)에 재직 중이어야 생깁니다 */
+    var months = wholeMonths(hire, end);
+    var years = Math.floor(months / 12);
+    var accrued, rule;
+    if (years < 1) { accrued = Math.min(11, months); rule = 'monthly'; }
+    else { accrued = Math.min(25, 15 + Math.floor((years - 1) / 2)); rule = years >= 3 ? 'bonus' : 'base'; }
+    var used = Math.max(0, +inp.used || 0);
+    var remain = Math.max(0, accrued - used);
+    var ord = dailyOrdinary(ordMonthly, +inp.hours || 8);
+    return { ok: true, years: years, months: months, rule: rule, accrued: accrued, used: used,
+             remain: remain, ordDaily: ord.daily, monthHours: ord.monthHours, hours: ord.hours,
+             pay: remain * ord.daily, days: daysIncl(hire, end) };
+  }
+
+  return { severance: severance, leave: leave, parseDate: parseDate, addMonths: addMonths,
+           retirementTax: retirementTax, TAX_YEAR: TAX_YEAR };
+})();
+
+(function () {
+  var STORE_KEY = 'monomint.severance.v1';
+  var APP_ID = '10-severance-leave';
+  var FIELDS = ['hire', 'end', 'monthly', 'ordinary', 'bonus', 'leavePay', 'used', 'hours'];
+  var MONEY = ['monthly', 'ordinary', 'bonus', 'leavePay'];
+  var PRESETS = {
+    y1:       { tab: 'sev',   hire: '2025-11-03', end: '2026-11-30', monthly: 2800000, ordinary: 2300000, bonus: 0,       leavePay: 0,      used: 8,  hours: 8 },
+    y5:       { tab: 'sev',   hire: '2021-12-01', end: '2026-11-30', monthly: 3500000, ordinary: 2800000, bonus: 3500000, leavePay: 0,      used: 10, hours: 8 },
+    y10:      { tab: 'sev',   hire: '2016-01-04', end: '2026-01-04', monthly: 6000000, ordinary: 4800000, bonus: 6000000, leavePay: 900000, used: 12, hours: 8 },
+    contract: { tab: 'sev',   hire: '2024-12-16', end: '2026-12-15', monthly: 3000000, ordinary: 2600000, bonus: 0,       leavePay: 0,      used: 10, hours: 8 },
+    leave:    { tab: 'leave', hire: '2026-03-02', end: '2026-12-31', monthly: 2500000, ordinary: 2500000, bonus: 0,       leavePay: 0,      used: 3,  hours: 8 }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var I = window.MonoMintI18n || { lang: 'ko', t: function (k) { return k; }, onChange: function () {} };
+  function t(k, v) { return I.t(k, v); }
+  function lang() { return I.lang === 'en' ? 'en' : 'ko'; }
+
+  var state = { tab: 'sev', last: null };
+
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ app_id: APP_ID }, params || {})); } catch (e) {}
+  }
+
+  /* ---------- formatting ---------- */
+  function num(n) { try { return Math.round(n).toLocaleString(lang() === 'en' ? 'en-US' : 'ko-KR'); } catch (e) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); } }
+  function won(n) { return lang() === 'en' ? '₩' + num(n) : num(n) + '원'; }
+  function days(n) {
+    var s = (Math.round(n * 10) / 10).toString();
+    return lang() === 'en' ? s + (n === 1 ? ' day' : ' days') : s + '일';
+  }
+  function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
+  function moneyVal(id) { return +digits($(id).value) || 0; }
+  function decVal(id) { var v = parseFloat(String($(id).value || '').replace(/[^\d.]/g, '')); return isFinite(v) ? v : 0; }
+  function comma(s) { var d = digits(s).replace(/^0+(?=\d)/, ''); return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : ''; }
+
+  /* 2025-3-4 · 2025.03.04 · 2025/3/4 · 20250304 → 2025-03-04 (or the text as typed) */
+  function normDate(s) {
+    s = String(s || '').trim();
+    var m = /^(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*$/.exec(s) || /^(\d{4})(\d{2})(\d{2})$/.exec(s);
+    if (!m) return s;
+    var out = m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+    return SevCalc.parseDate(out) === null ? s : out;
+  }
+
+  /* money boxes: thousand separators while typing, caret kept after the same digit */
+  function formatMoneyBox(el) {
+    var pos = el.selectionStart == null ? el.value.length : el.selectionStart;
+    var before = digits(el.value.slice(0, pos)).length;
+    var next = comma(el.value);
+    if (next === el.value) return;
+    el.value = next;
+    var i = 0, seen = 0;
+    while (i < next.length && seen < before) { if (/\d/.test(next[i])) seen++; i++; }
+    try { el.setSelectionRange(i, i); } catch (e) {}
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(tab) {
+    state.tab = tab === 'leave' ? 'leave' : 'sev';
+    var btns = document.querySelectorAll('[data-tab]');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-tab') === state.tab ? 'true' : 'false');
+    var fields = document.querySelectorAll('[data-for]');
+    for (i = 0; i < fields.length; i++) fields[i].hidden = fields[i].getAttribute('data-for').split(' ').indexOf(state.tab) < 0;
+    var shows = document.querySelectorAll('[data-show]');
+    for (i = 0; i < shows.length; i++) shows[i].hidden = shows[i].getAttribute('data-show') !== state.tab;
+    hideError();
+  }
+
+  /* ---------- storage / share ---------- */
+  function readForm() {
+    var f = {};
+    for (var i = 0; i < FIELDS.length; i++) f[FIELDS[i]] = $(FIELDS[i]).value;
+    return f;
+  }
+  function fillForm(f) {
+    for (var i = 0; i < FIELDS.length; i++) {
+      var k = FIELDS[i];
+      if (f[k] === undefined || f[k] === null) continue;
+      var v = String(f[k]);
+      $(k).value = MONEY.indexOf(k) >= 0 ? comma(v) : v;
+    }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, tab: state.tab, lang: lang(), f: readForm() })); } catch (e) {}
+  }
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); return s && s.v === 1 ? s : null; } catch (e) { return null; }
+  }
+  function b64e(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function b64d(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
+  function shareUrl() {
+    var f = readForm(), p = { v: 1, t: state.tab };
+    for (var i = 0; i < FIELDS.length; i++) {
+      var k = FIELDS[i], v = MONEY.indexOf(k) >= 0 ? digits(f[k]) : String(f[k] || '').trim();
+      if (v) p[k] = v;
+    }
+    var url = new URL(window.location.href);
+    url.hash = 's=' + b64e(JSON.stringify(p));
+    return url.toString();
+  }
+  function fromHash() {
+    var m = /^#s=([A-Za-z0-9_-]+)$/.exec(window.location.hash || '');
+    if (!m) return null;
+    try { var p = JSON.parse(b64d(m[1])); return p && p.v === 1 ? p : null; } catch (e) { return null; }
+  }
+
+  /* ---------- errors / toast ---------- */
+  function showError(key, fieldId) {
+    var e = $('err');
+    state.lastErr = key;
+    e.textContent = t(key);
+    e.hidden = false;
+    var ins = document.querySelectorAll('.f-in');
+    for (var i = 0; i < ins.length; i++) ins[i].removeAttribute('aria-invalid');
+    if (fieldId) { $(fieldId).setAttribute('aria-invalid', 'true'); }
+  }
+  function hideError() {
+    state.lastErr = null;
+    $('err').hidden = true;
+    var ins = document.querySelectorAll('.f-in');
+    for (var i = 0; i < ins.length; i++) ins[i].removeAttribute('aria-invalid');
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
+  }
+
+  /* ---------- calculate + render ---------- */
+  function inputs() {
+    return { hire: normDate($('hire').value), end: normDate($('end').value), monthly: moneyVal('monthly'),
+             ordinary: moneyVal('ordinary'), bonus: moneyVal('bonus'), leavePay: moneyVal('leavePay'),
+             used: decVal('used'), hours: decVal('hours') || 8 };
+  }
+  var ERR_FIELD = { date: 'hire', order: 'end', monthly: 'monthly', ordinary: 'ordinary' };
+
+  function stat(label, value, key) {
+    return '<div class="stat' + (key ? ' stat--key' : '') + '"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function li(s) { return '<li>' + esc(s) + '</li>'; }
+
+  function build(tab, inp) {
+    var r = tab === 'leave' ? SevCalc.leave(inp) : SevCalc.severance(inp);
+    return { tab: tab, inp: inp, r: r };
+  }
+
+  function render(run) {
+    var r = run.r, inp = run.inp, out = { title: '', stats: [], notes: [], basis: [] };
+    if (run.tab === 'sev') {
+      out.title = t('res.sev.title');
+      out.stats = [[t('res.gross'), won(r.gross), false], [t('res.tax'), won(r.tax), false],
+                   [t('res.local'), won(r.local), false], [t('res.net'), won(r.net), true]];
+      out.basis.push(t('b.days', { hire: inp.hire, end: inp.end, days: num(r.days) }));
+      out.basis.push(t(r.eligible ? 'b.eligible' : 'b.notEligible'));
+      if (!r.eligible) {
+        out.notes.push(t('res.noSev', { days: num(r.days) }));
+      } else {
+        out.notes.push(t(r.useOrdinary ? 'res.ordUsed' : 'res.avgUsed'));
+        out.basis.push(t('b.wage3', { wage3: won(r.wage3) }));
+        out.basis.push(t('b.avg', { wage3: won(r.wage3), pdays: r.periodDays, pstart: r.periodStart, pend: r.periodEnd, avg: won(r.avgDaily) }));
+        if (r.ordDaily !== null) out.basis.push(t('b.ord', { om: won(inp.ordinary), mh: r.monthHours, h: Math.min(inp.hours || 8, 8), ord: won(r.ordDaily) }));
+        else out.basis.push(t('b.ordNone'));
+        out.basis.push(t('b.base', { base: won(r.baseDaily), which: t(r.useOrdinary ? 'which.ord' : 'which.avg') }));
+        out.basis.push(t('b.gross', { base: won(r.baseDaily), days: num(r.days), gross: won(r.gross) }));
+        var d = r.taxDetail;
+        out.basis.push(t('b.years', { years: r.years }));
+        out.basis.push(t('b.sd', { sd: won(d.serviceDeduction) }));
+        out.basis.push(t('b.conv', { gross: won(r.gross), sd: won(d.serviceDeduction), years: r.years, conv: won(d.converted) }));
+        out.basis.push(t('b.cd', { cd: won(d.convDeduction), tb: won(d.base) }));
+        out.basis.push(t('b.tax', { ct: won(d.convTax), years: r.years, tax: won(r.tax), local: won(r.local) }));
+        out.notes.push(t('res.taxYear', { year: r.taxYear }));
+      }
+    } else {
+      out.title = t('res.leave.title');
+      out.stats = [[t('res.accrued'), days(r.accrued), false], [t('res.used'), days(r.used), false],
+                   [t('res.remain'), days(r.remain), false], [t('res.leavePay'), won(r.pay), true]];
+      out.basis.push(t('l.tenure', { years: r.years, months: r.months % 12, end: inp.end }));
+      out.basis.push(r.rule === 'monthly' ? t('l.rule.monthly', { n: r.accrued }) : r.rule === 'bonus' ? t('l.rule.bonus', { n: r.accrued }) : t('l.rule.base'));
+      out.basis.push(t('l.remain', { a: r.accrued, u: r.used, r: r.remain }));
+      out.basis.push(t('b.ord', { om: won(inp.ordinary), mh: r.monthHours, h: r.hours, ord: won(r.ordDaily) }));
+      out.basis.push(t('l.pay', { r: r.remain, ord: won(r.ordDaily), pay: won(r.pay) }));
+      out.notes.push(t('res.leaveTax'));
+      if (r.years >= 1 && r.years < 2) out.notes.push(t('res.leaveFirst'));
+    }
+    $('resTitle').textContent = out.title;
+    $('resPeriod').textContent = t('copy.period', { hire: inp.hire, end: inp.end });
+    $('sum').innerHTML = out.stats.map(function (s) { return stat(s[0], s[1], s[2]); }).join('');
+    $('notes').innerHTML = out.notes.map(li).join('');
+    $('basis').innerHTML = out.basis.map(li).join('');
+    $('result').hidden = false;
+    return out;
+  }
+
+  function calculate(opts) {
+    opts = opts || {};
+    var inp = inputs();
+    $('hire').value = inp.hire;
+    $('end').value = inp.end;
+    var run = build(state.tab, inp);
+    if (run.r.error) {
+      showError('err.' + run.r.error, ERR_FIELD[run.r.error]);
+      $('result').hidden = true;
+      state.last = null;
+      return false;
+    }
+    hideError();
+    state.last = run;
+    render(run);
+    save();
+    if (!opts.silent) {
+      track(state.tab === 'leave' ? 'calc_leave' : 'calc_severance');
+      try { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
+    return true;
+  }
+
+  function resultText() {
+    if (!state.last) return '';
+    var out = render(state.last), lines = [t('copy.head'), out.title + ' · ' + $('resPeriod').textContent, ''];
+    out.stats.forEach(function (s) { lines.push(s[0] + ': ' + s[1]); });
+    lines.push('');
+    out.notes.forEach(function (n) { lines.push('· ' + n); });
+    lines.push('', t('basis.title'));
+    out.basis.forEach(function (b, i) { lines.push((i + 1) + '. ' + b); });
+    lines.push('', t('disclaimer'), shareUrl());
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy'));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  /* ---------- wiring ---------- */
+  function wire() {
+    var tabs = document.querySelectorAll('[data-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () {
+        setTab(this.getAttribute('data-tab'));
+        $('result').hidden = true;
+        state.last = null;
+        save();
+      });
+    }
+
+    var chips = document.querySelectorAll('[data-preset]');
+    for (i = 0; i < chips.length; i++) {
+      chips[i].addEventListener('click', function () {
+        var id = this.getAttribute('data-preset'), p = PRESETS[id];
+        if (!p) return;
+        for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', chips[j] === this ? 'true' : 'false');
+        setTab(p.tab);
+        fillForm(p);
+        $('result').hidden = true;   /* 프리셋은 값만 채웁니다 — 결과는 '계산'을 눌러야 나옵니다 */
+        state.last = null;
+        save();
+        toast(t('preset.toast'));
+        track('preset_select', { preset_id: id });
+      });
+    }
+
+    var moneyEls = document.querySelectorAll('.money');
+    for (i = 0; i < moneyEls.length; i++) moneyEls[i].addEventListener('input', function () { formatMoneyBox(this); });
+    ['hire', 'end'].forEach(function (id) {
+      $(id).addEventListener('blur', function () { this.value = normDate(this.value); });
+      var pick = $(id + 'Pick');
+      pick.addEventListener('change', function () { if (this.value) { $(id).value = this.value; save(); } });
+    });
+    var cals = document.querySelectorAll('[data-pick]');
+    for (i = 0; i < cals.length; i++) {
+      cals[i].addEventListener('click', function () {
+        var id = this.getAttribute('data-pick'), pick = $(id + 'Pick'), cur = normDate($(id).value);
+        if (SevCalc.parseDate(cur) !== null) pick.value = cur;
+        try { if (pick.showPicker) { pick.showPicker(); return; } } catch (e) {}
+        try { pick.focus(); pick.click(); } catch (e2) {}
+      });
+    }
+    $('form').addEventListener('input', function () {
+      for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', 'false');
+      save();
+    });
+    $('form').addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
+
+    $('copyBtn').addEventListener('click', function () {
+      copyText(resultText()).then(function () { toast(t('toast.copied')); track('copy_result'); },
+                                  function () { toast(t('toast.copyFail')); });
+    });
+    $('shareBtn').addEventListener('click', function () {
+      var url = shareUrl();
+      try { history.replaceState(history.state, '', url); } catch (e) {}
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: $('resTitle').textContent, url: url })
+          .then(function () { track('share_result', { method: 'os' }); }, function () {});
+        return;
+      }
+      copyText(url).then(function () { toast(t('toast.linkCopied')); track('share_result', { method: 'clipboard' }); },
+                         function () { toast(t('toast.copyFail')); });
+    });
+    $('resetBtn').addEventListener('click', function () {
+      for (var j = 0; j < FIELDS.length; j++) $(FIELDS[j]).value = '';
+      $('hours').value = '8';
+      for (j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', 'false');
+      $('result').hidden = true;
+      state.last = null;
+      hideError();
+      try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) {}
+      save();
+      toast(t('toast.reset'));
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      $('hire').focus({ preventScroll: true });
+    });
+
+    I.onChange(function () {
+      if (state.last) render(state.last);
+      if (!$('err').hidden && state.lastErr) $('err').textContent = t(state.lastErr);
+      save();
+    });
+  }
+
+  function boot() {
+    wire();
+    var shared = fromHash();
+    if (shared) {
+      setTab(shared.t);
+      fillForm(shared);
+      calculate({ silent: true });   /* a shared link opens on the result it carries */
+    } else {
+      var saved = load();
+      if (saved) { setTab(saved.tab); fillForm(saved.f || {}); }
+      else setTab('sev');
+    }
+    track('app_start');
+  }
+
+  window.SevApp = { calculate: calculate, setTab: setTab, presets: PRESETS };
+  boot();
+})();
+</script>
+</body>
+</html>

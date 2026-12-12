@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="퇴직금 계산 방법, 평균임금과 통상임금 차이, 입사일 기준 연차 발생 일수, 미사용 연차수당, 퇴직소득세와 실수령까지 표와 예시로 정리했습니다. 자주 묻는 질문 8가지 포함.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금 계산 방법·연차수당 계산 가이드 (2026) · MonoMint">
+<meta property="og:description" content="퇴직금 계산 방법, 평균임금과 통상임금 차이, 입사일 기준 연차 발생 일수, 미사용 연차수당, 퇴직소득세와 실수령까지 표와 예시로 정리했습니다. 자주 묻는 질문 8가지 포함.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/guide.html">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="퇴직금 계산 방법·연차수당 계산 가이드 (2026) · MonoMint">
+<meta name="twitter:description" content="퇴직금 계산 방법, 평균임금과 통상임금 차이, 입사일 기준 연차 발생 일수, 미사용 연차수당, 퇴직소득세와 실수령까지 표와 예시로 정리했습니다. 자주 묻는 질문 8가지 포함.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>퇴직금 계산 방법·연차수당 계산 가이드 (2026) | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/guide.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "퇴직금 계산 방법·연차수당 계산 가이드 (2026)",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "author": { "@type": "Person", "name": "Carpe.diem" },
+      "publisher": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/Monomint.Services/" },
+      "mainEntityOfPage": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "퇴직금·연차수당 계산기", "item": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/" },
+        { "@type": "ListItem", "position": 3, "name": "가이드", "item": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/guide.html" }
+      ]
+    }
+  ]
+}
+</script>
+<!-- FAQPage — built from the on-screen FAQ below (same questions, same answers).
+     When the page switches to English, the script at the bottom rebuilds it from
+     the English FAQ so the structured data always matches what is on screen. -->
+<script type="application/ld+json" id="faqLd">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1년을 못 채우고 퇴사하면 퇴직금이 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 법정 퇴직금은 계속근로기간이 1년 이상이고 4주 평균 주 15시간 이상 일한 사람에게 생깁니다. 다만 회사 규정이나 근로계약에 1년 미만 지급이 적혀 있다면 그 약속에 따릅니다. 남은 연차는 근속과 상관없이 수당으로 정산받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직금은 언제까지, 어디로 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "퇴직일로부터 14일 안에 받아야 합니다. 당사자가 합의하면 기한을 늦출 수 있습니다. 2022년 4월부터는 원칙적으로 본인 명의 개인형 퇴직연금(IRP) 계좌로 들어오고, 만 55세 이상이거나 퇴직금이 300만 원 이하인 경우 등은 일반 계좌로 받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "평균임금과 통상임금 중 어느 것으로 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "퇴직금은 평균임금으로 계산하는 것이 원칙입니다. 그런데 평균임금이 통상임금보다 적으면 통상임금으로 계산해야 합니다. 계산기에 월 통상임금을 넣으면 두 금액을 비교해 큰 쪽을 쓰고, 통상임금이 적용됐을 때는 결과에 그 사실을 한 줄로 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1년 계약직이 딱 1년 일하면 연차는 며칠인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "첫해의 월 단위 연차 최대 11일입니다. 1년을 채운 뒤 생기는 15일은 그 다음 날에도 재직하고 있어야 생기기 때문에, 1년 근로로 계약이 끝나면 15일은 생기지 않습니다. 퇴직금은 1년을 채웠으므로 받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "남은 연차를 모두 돈으로 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "퇴사할 때 쓰지 못한 연차는 수당으로 정산하는 것이 원칙입니다. 다만 재직 중에 회사가 법에 정한 연차 사용 촉진 절차를 제대로 거쳤다면 그 기간의 미사용 연차에 대한 수당 지급 의무가 사라질 수 있습니다. 회사의 촉진 통보 기록을 확인해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5인 미만 사업장도 똑같이 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "퇴직금은 1인 이상 모든 사업장에 적용되므로 5인 미만 사업장에서도 받을 수 있습니다. 연차유급휴가는 상시 5인 이상 사업장에만 적용되어 5인 미만이면 법정 연차와 연차수당이 없을 수 있습니다. 이 계산기의 연차 결과는 5인 이상 사업장 기준입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실수령 추정 금액은 얼마나 정확한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법의 근속연수공제·환산급여공제·기본세율을 그대로 적용한 근사치입니다. 중간정산 이력, 퇴직연금 적립금과 운용 수익, IRP 연금 수령, 비과세 항목, 회사의 별도 퇴직 위로금이 있으면 실제 금액이 달라집니다. 최종 금액은 회사의 퇴직소득 원천징수영수증으로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 급여 정보가 저장되거나 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전송되지 않습니다. 계산은 이 브라우저 안에서만 일어나고, 마지막 입력값·탭·언어만 이 기기의 브라우저 저장소에 남습니다. 공유 링크를 만들면 입력값이 주소의 # 뒤에 담기는데, 이 부분은 서버로 보내지지 않습니다. 접속 통계에는 버튼 이름만 익명으로 집계됩니다."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<style>
+  /* 10-severance-leave guide — v1.0.0. Colour and type from assets/brand.css. */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  .glow {
+    position: fixed;
+    inset: -20% -30% auto -30%;
+    height: 52vh;
+    background: radial-gradient(46% 54% at 50% 18%, rgba(56, 242, 199, .09), transparent 74%);
+    filter: blur(34px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  a { color: var(--mm-mint); }
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 40;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  @media (max-width: 400px) { .mm-brand-txt i { display: none; } }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 40px calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+  }
+  .g-eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .18em; color: var(--mm-mint); }
+  .mm-h1 span { color: var(--mm-mint); }
+  .lede { margin: 12px 0 0; color: var(--mm-soft); }
+  .lede b { color: var(--mm-ink); }
+  section { margin-top: 30px; }
+  section > h2 { margin: 0 0 8px; }
+  section > h2 .no { color: var(--mm-mint); }
+  section p { margin: 0 0 10px; color: #a3aeab; font-size: var(--mm-fs-body); }
+  section p:last-child { margin-bottom: 0; }
+  section p b { color: var(--mm-ink); }
+  ol.steps, ul.dots { margin: 0 0 10px; padding-left: 22px; color: #a3aeab; font-size: var(--mm-fs-body); }
+  ol.steps li, ul.dots li { margin: 6px 0; }
+  ol.steps b, ul.dots b { color: var(--mm-ink); }
+  .formula {
+    margin: 12px 0 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--mm-line);
+    border-radius: 14px;
+    background: var(--mm-bg-2);
+    font-size: 14px;
+    line-height: 1.8;
+    color: #dfe7e4;
+    font-variant-numeric: tabular-nums;
+  }
+  .formula b { color: var(--mm-mint); }
+  .tbl-wrap { margin: 12px 0 14px; overflow-x: auto; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--mm-bg-2); border: 1px solid var(--mm-line); }
+  table.tbl th, table.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--mm-line); text-align: left; vertical-align: top; color: #b3bebb; font-variant-numeric: tabular-nums; }
+  table.tbl th { color: var(--mm-ink); font-weight: 800; }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  .faq { display: grid; gap: 10px; margin-top: 12px; }
+  .faq-item { border: 1px solid var(--mm-line); border-radius: 14px; background: var(--mm-card); padding: 14px 16px; }
+  .faq-item h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
+  .faq-item p { margin: 0; font-size: 14.5px; }
+  .note { padding: 12px 14px; border-left: 3px solid var(--mm-mint); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .03); }
+  .more { display: grid; gap: 10px; margin-top: 12px; }
+  .more a { display: block; padding: 14px 16px; border: 1px solid var(--mm-line); border-radius: 14px; background: var(--mm-card); text-decoration: none; color: inherit; }
+  .more a b { display: block; color: var(--mm-ink); font-size: 15px; }
+  .more a span { display: block; margin-top: 4px; font-size: 13.5px; color: #98a3a0; }
+  .cta { margin-top: 16px; }
+  footer.mm-foot { margin-top: 26px; }
+  html[data-lang="en"] [data-lang-block="ko"] { display: none; }
+  html[data-lang="en"] [data-lang-block="en"] { display: block !important; }
+</style>
+<!-- GA4 — 페이지뷰만 셉니다. 개인정보 없음. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로" data-i18n-aria-label="brand.aria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.10 · SEVERANCE</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink mm-navlink--mint" href="index.html" data-i18n="guide.nav.app">계산하기</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="main">
+
+<!-- ===================================================== 한국어 ===================================================== -->
+<div data-lang-block="ko" lang="ko">
+
+  <section>
+    <p class="g-eyebrow">SEVERANCE · GUIDE</p>
+    <h1 class="mm-h1">퇴직금·연차수당 계산 가이드<br><span>입사일과 월급으로 끝내기</span></h1>
+    <p class="lede mm-body">퇴사를 앞두고 가장 먼저 궁금한 두 가지, <b>“퇴직금은 얼마인가”</b>와 <b>“못 쓴 연차는 얼마로 바뀌나”</b>를 법 조문 순서대로 풀었습니다. 계산식마다 실제 숫자 예시를 붙였고, 마지막에 자주 묻는 질문 8가지를 모았습니다. 이 글의 숫자는 모두 <a href="index.html">계산기</a>의 프리셋으로 그대로 다시 확인할 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">01</span> 계산기 소개</h2>
+    <p>MonoMint 퇴직금·연차수당 계산기는 <b>입사일·퇴사일·월 급여</b> 세 가지만 넣으면 퇴직금의 세전 금액, 퇴직소득세와 지방소득세, 실수령 추정액을 한 화면에 보여 줍니다. 탭을 ‘연차수당’으로 바꾸면 입사일 기준으로 지금까지 생긴 연차, 이미 쓴 연차, 남은 연차와 그 수당을 계산합니다.</p>
+    <p>결과 아래에는 <b>계산 근거</b>가 단계별로 붙습니다. 재직일수, 최근 3개월 임금총액, 1일 평균임금과 1일 통상임금, 어느 쪽을 적용했는지, 근속연수공제와 환산급여까지 회사 인사팀이 쓰는 순서 그대로입니다. 회사에서 받은 정산서와 줄 단위로 맞춰 볼 수 있도록 만들었습니다.</p>
+    <p>계산은 모두 이 브라우저 안에서 일어납니다. 로그인도 서버도 없고, 입력값은 이 기기의 브라우저 저장소에만 남습니다. 결과는 ‘결과 복사’로 메신저에 붙이거나, ‘공유’로 같은 입력이 담긴 링크를 보낼 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">02</span> 퇴직금 계산법</h2>
+    <p>근로자퇴직급여 보장법은 <b>계속근로기간 1년에 대해 30일분 이상의 평균임금</b>을 퇴직금으로 주도록 정합니다. 1년이 안 되면 법정 퇴직금은 없고, 1년을 넘긴 뒤에는 날짜 단위로 비례해서 늘어납니다. 그래서 공식은 하나입니다.</p>
+    <div class="formula"><b>퇴직금</b> = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</div>
+    <ol class="steps">
+      <li><b>재직일수를 셉니다.</b> 입사일과 마지막 근무일을 모두 넣어 셉니다. 2021-12-01 입사, 2026-11-30 마지막 근무라면 1,826일입니다.</li>
+      <li><b>1년 이상인지 봅니다.</b> 입사일로부터 1년이 되는 날의 전날까지 일했다면 1년을 채운 것입니다. 2025-01-01에 들어와 2025-12-31까지 일한 1년 계약직은 퇴직금 대상입니다.</li>
+      <li><b>1일 평균임금을 구합니다.</b> 마지막 근무일 다음 날을 기준으로 직전 3개월 동안 받은 임금총액을 그 기간의 달력 일수(89~92일)로 나눕니다.</li>
+      <li><b>30일과 재직 비율을 곱합니다.</b> 원 단위 아래는 버립니다.</li>
+    </ol>
+    <p>예를 들어 5년 근속, 월 350만 원, 연간 상여 350만 원이면 3개월 임금총액은 350만 × 3 + 350만 × 3/12 = 11,375,000원이고, 2026-09-01부터 11-30까지 91일로 나누면 1일 평균임금은 125,000원입니다. 퇴직금은 125,000 × 30 × 1,826 ÷ 365 = <b>18,760,273원</b>입니다. 계산기의 ‘5년 근속’ 프리셋이 바로 이 숫자입니다.</p>
+    <p>퇴직금은 퇴직일로부터 14일 안에 지급해야 하고, 2022년 4월부터는 원칙적으로 개인형 퇴직연금(IRP) 계좌로 받습니다. 회사가 퇴직연금(DB·DC)에 가입해 있다면 DB형은 이 공식과 같은 금액, DC형은 적립금과 운용 수익이 기준이 됩니다.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">03</span> 평균임금과 통상임금 차이</h2>
+    <p>두 임금은 이름이 비슷하지만 쓰임이 다릅니다. <b>평균임금</b>은 “최근 실제로 얼마를 받았나”를 보는 금액이라 연장·야간 수당과 상여금이 들어갑니다. <b>통상임금</b>은 “일하기로 약속한 시간에 정기적으로 주는 돈”이라 기본급과 매달 고정으로 나오는 수당이 중심입니다.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>구분</th><th>평균임금</th><th>통상임금</th></tr></thead>
+        <tbody>
+          <tr><td><b>뜻</b></td><td>최근 3개월 임금총액 ÷ 그 기간 총일수</td><td>소정근로에 대해 정기적·일률적으로 주기로 한 임금</td></tr>
+          <tr><td><b>들어가는 것</b></td><td>기본급, 각종 수당, 연장·야간·휴일 수당, 상여금·연차수당의 3/12</td><td>기본급, 직책·자격·근속 수당처럼 매달 정해진 수당</td></tr>
+          <tr><td><b>1일 금액</b></td><td>3개월 임금총액 ÷ 89~92일</td><td>월 통상임금 ÷ 209시간 × 8시간</td></tr>
+          <tr><td><b>쓰는 곳</b></td><td>퇴직금, 휴업수당, 산재 보상</td><td>연차수당, 연장·야간·휴일 수당, 해고예고수당</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>근로기준법은 <b>평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 본다</b>고 정합니다. 그래서 계산기는 월 통상임금을 넣으면 1일 평균임금과 1일 통상임금을 나란히 계산하고 큰 쪽을 씁니다. 통상임금이 적용되면 결과에 한 줄로 알려 줍니다. 퇴직 직전 3개월에 무급 휴직·병가가 있어 평균임금이 크게 낮아졌다면 이 비교가 특히 중요합니다.</p>
+    <p>2024년 12월 대법원 전원합의체 판결 이후에는 ‘재직 중인 사람에게만 준다’는 조건이 붙은 정기상여금도 통상임금에 들어갈 수 있습니다. 내 통상임금이 얼마인지 애매하면 급여명세서의 기본급과 고정수당을 더해 넣고, 정확한 범위는 회사 취업규칙에서 확인하세요.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">04</span> 연차 발생 규칙</h2>
+    <p>연차유급휴가는 근로기준법 제60조가 정합니다. 이 계산기는 <b>입사일 기준</b>으로 셉니다(회사 전체가 1월 1일에 맞춰 주는 회계연도 기준은 다음 버전 후보입니다).</p>
+    <ul class="dots">
+      <li><b>입사 후 1년 미만</b> — 한 달을 개근할 때마다 1일, 최대 11일.</li>
+      <li><b>1년 이상</b> — 1년 동안 80% 이상 출근하면 15일.</li>
+      <li><b>3년 이상</b> — 최초 1년을 넘는 근속 2년마다 1일씩 더해 최대 25일.</li>
+    </ul>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>채운 근속</th><th>그해 생기는 연차</th></tr></thead>
+        <tbody>
+          <tr><td>1개월 ~ 11개월</td><td>매달 1일 (최대 11일)</td></tr>
+          <tr><td>1년 · 2년</td><td>15일</td></tr>
+          <tr><td>3년 · 4년</td><td>16일</td></tr>
+          <tr><td>5년 · 6년</td><td>17일</td></tr>
+          <tr><td>10년</td><td>19일</td></tr>
+          <tr><td>15년</td><td>22일</td></tr>
+          <tr><td>21년 이상</td><td>25일 (상한)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>연차는 <b>그 날짜에 재직하고 있어야</b> 생깁니다. 2021년 대법원 판결과 고용노동부 해석에 따라, 딱 1년 일하고 끝나는 계약직은 1년이 되는 다음 날의 15일을 받지 못하고 첫해의 월 단위 연차 11일만 생깁니다. 계산기도 같은 규칙이라 2025-01-01부터 2025-12-31까지 넣으면 11일, 기준일을 2026-01-01로 넣으면 15일이 나옵니다.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">05</span> 연차수당 계산</h2>
+    <p>쓰지 못한 연차는 연차 사용 기간이 끝나거나 퇴사할 때 돈으로 정산됩니다. 하루치 단가는 보통 <b>1일 통상임금</b>입니다.</p>
+    <div class="formula"><b>연차수당</b> = 잔여 연차 × 1일 통상임금<br>잔여 연차 = 발생 연차 − 사용 연차 (0보다 작으면 0)<br>1일 통상임금 = 월 통상임금 ÷ 209시간 × 1일 소정근로시간</div>
+    <p>예를 들어 2026-03-02에 입사해 2026-12-31을 기준으로 따지면 9개월을 채워 연차가 9일 생깁니다. 3일을 썼다면 6일이 남고, 월 통상임금 250만 원의 1일 통상임금은 2,500,000 ÷ 209 × 8 = 95,694원이므로 연차수당은 <b>574,164원</b>입니다. 계산기의 ‘연차만 정산’ 프리셋과 같습니다.</p>
+    <p>단시간 근로자는 1일 소정근로시간을 계약서대로 바꿔 넣으세요. 하루 6시간이면 월 소정근로시간도 157시간으로 함께 줄어듭니다. 회사가 법에 정한 절차(사용 촉진)를 거쳐 연차 사용을 권했는데도 쓰지 않은 연차는 수당이 나오지 않을 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">06</span> 세금과 실수령</h2>
+    <p>퇴직금은 근로소득이 아니라 <b>퇴직소득</b>으로 따로 과세됩니다. 오래 일할수록 세금이 크게 줄도록 설계되어 있어서, 같은 금액이라도 월급에 붙는 세금보다 훨씬 적습니다. 계산기는 2026년 귀속 소득세법 기준으로 아래 순서를 그대로 따라 근사치를 냅니다.</p>
+    <ol class="steps">
+      <li><b>근속연수</b> — 1년 미만 끝수는 1년으로 올립니다.</li>
+      <li><b>근속연수공제</b> — 5년 이하 연 100만 원, 10년 이하 500만 원 + 초과 연 200만 원, 20년 이하 1,500만 원 + 초과 연 250만 원, 20년 초과 4,000만 원 + 초과 연 300만 원.</li>
+      <li><b>환산급여</b> — (퇴직금 − 근속연수공제) × 12 ÷ 근속연수.</li>
+      <li><b>환산급여공제</b> — 800만 원 이하 전액, 7,000만 원 이하 800만 원 + 초과분 60%, 1억 원 이하 4,520만 원 + 55%, 3억 원 이하 6,170만 원 + 45%, 그 위는 1억 5,170만 원 + 35%.</li>
+      <li><b>세액</b> — (환산급여 − 환산급여공제)에 종합소득세 기본세율(6~45%)을 적용한 뒤 × 근속연수 ÷ 12. 지방소득세는 그 10%입니다.</li>
+    </ol>
+    <p>위 5년 근속 예시는 퇴직금 18,760,273원에 퇴직소득세 250,240원, 지방소득세 25,020원으로 실수령 추정이 <b>18,485,013원</b>입니다. IRP로 받아 연금으로 나눠 받으면 퇴직소득세의 30~40%가 줄고, 중간정산·DC형 적립금이 있으면 실제 세액은 달라집니다.</p>
+    <p>연차수당은 퇴직소득이 아니라 근로소득입니다. 받는 달의 급여와 합산해 간이세액표로 원천징수되므로 계산기는 세전 금액만 보여 줍니다.</p>
+  </section>
+
+  <section id="faq">
+    <h2 class="mm-h2"><span class="no">07</span> 자주 묻는 질문</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <h3>1년을 못 채우고 퇴사하면 퇴직금이 없나요?</h3>
+        <p>네. 법정 퇴직금은 계속근로기간이 1년 이상이고 4주 평균 주 15시간 이상 일한 사람에게 생깁니다. 다만 회사 규정이나 근로계약에 1년 미만 지급이 적혀 있다면 그 약속에 따릅니다. 남은 연차는 근속과 상관없이 수당으로 정산받을 수 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>퇴직금은 언제까지, 어디로 받나요?</h3>
+        <p>퇴직일로부터 14일 안에 받아야 합니다. 당사자가 합의하면 기한을 늦출 수 있습니다. 2022년 4월부터는 원칙적으로 본인 명의 개인형 퇴직연금(IRP) 계좌로 들어오고, 만 55세 이상이거나 퇴직금이 300만 원 이하인 경우 등은 일반 계좌로 받을 수 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>평균임금과 통상임금 중 어느 것으로 계산하나요?</h3>
+        <p>퇴직금은 평균임금으로 계산하는 것이 원칙입니다. 그런데 평균임금이 통상임금보다 적으면 통상임금으로 계산해야 합니다. 계산기에 월 통상임금을 넣으면 두 금액을 비교해 큰 쪽을 쓰고, 통상임금이 적용됐을 때는 결과에 그 사실을 한 줄로 표시합니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>1년 계약직이 딱 1년 일하면 연차는 며칠인가요?</h3>
+        <p>첫해의 월 단위 연차 최대 11일입니다. 1년을 채운 뒤 생기는 15일은 그 다음 날에도 재직하고 있어야 생기기 때문에, 1년 근로로 계약이 끝나면 15일은 생기지 않습니다. 퇴직금은 1년을 채웠으므로 받을 수 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>남은 연차를 모두 돈으로 받을 수 있나요?</h3>
+        <p>퇴사할 때 쓰지 못한 연차는 수당으로 정산하는 것이 원칙입니다. 다만 재직 중에 회사가 법에 정한 연차 사용 촉진 절차를 제대로 거쳤다면 그 기간의 미사용 연차에 대한 수당 지급 의무가 사라질 수 있습니다. 회사의 촉진 통보 기록을 확인해 보세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3>5인 미만 사업장도 똑같이 적용되나요?</h3>
+        <p>퇴직금은 1인 이상 모든 사업장에 적용되므로 5인 미만 사업장에서도 받을 수 있습니다. 연차유급휴가는 상시 5인 이상 사업장에만 적용되어 5인 미만이면 법정 연차와 연차수당이 없을 수 있습니다. 이 계산기의 연차 결과는 5인 이상 사업장 기준입니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>실수령 추정 금액은 얼마나 정확한가요?</h3>
+        <p>소득세법의 근속연수공제·환산급여공제·기본세율을 그대로 적용한 근사치입니다. 중간정산 이력, 퇴직연금 적립금과 운용 수익, IRP 연금 수령, 비과세 항목, 회사의 별도 퇴직 위로금이 있으면 실제 금액이 달라집니다. 최종 금액은 회사의 퇴직소득 원천징수영수증으로 확인하세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3>입력한 급여 정보가 저장되거나 전송되나요?</h3>
+        <p>전송되지 않습니다. 계산은 이 브라우저 안에서만 일어나고, 마지막 입력값·탭·언어만 이 기기의 브라우저 저장소에 남습니다. 공유 링크를 만들면 입력값이 주소의 # 뒤에 담기는데, 이 부분은 서버로 보내지지 않습니다. 접속 통계에는 버튼 이름만 익명으로 집계됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3 class="mm-h3">함께 쓰는 도구</h3>
+    <div class="more">
+      <a href="../../apps/02-salary-2027/">
+        <b>2026 vs 2027 실수령 비교기</b>
+        <span>이직할 회사의 연봉을 넣고 월 실수령액이 어떻게 바뀌는지 봅니다.</span>
+      </a>
+      <a href="../../apps/05-prompt-builder/">
+        <b>AI 프롬프트 제조기</b>
+        <span>퇴사 인사·인수인계 메일 초안을 AI에게 맡길 프롬프트를 조립합니다.</span>
+      </a>
+    </div>
+    <p class="note" style="margin-top:14px">참고용 추정이며 취업규칙·단체협약·근로계약에 따라 달라질 수 있습니다. 5인 이상 사업장 기준, 다툼이 있으면 고용노동부(1350)나 공인노무사에게 확인하세요.</p>
+    <div class="cta"><a class="mm-btn" href="index.html">계산기 열기</a></div>
+  </section>
+
+</div>
+
+<!-- ===================================================== English ===================================================== -->
+<div data-lang-block="en" lang="en" hidden>
+
+  <section>
+    <p class="g-eyebrow">SEVERANCE · GUIDE</p>
+    <h1 class="mm-h1">Korean severance and leave pay<br><span>from your start date and salary</span></h1>
+    <p class="lede mm-body">Leaving a job in Korea raises two questions first: <b>how much severance will I get</b>, and <b>what is my unused annual leave worth</b>? This guide walks through both in the order the law sets them out, with a worked example for every formula and eight common questions at the end. Every number here can be reproduced with the presets in the <a href="index.html?lang=en">calculator</a>.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">01</span> About the calculator</h2>
+    <p>The MonoMint severance and leave pay calculator needs just three things — <b>your start date, your last working day and your monthly pay</b> — to show gross severance, retirement income tax, local income tax and an estimated take-home figure on one screen. Switch the tab to “Leave pay” and it counts the annual leave you have earned from your start date, the days you have used, the days left and what they are worth.</p>
+    <p>Under every result sits a step-by-step <b>“How it was worked out”</b> panel: days employed, pay over the last three months, the daily average wage and daily ordinary wage, which of the two was used, the service-year deduction and converted pay. It follows the same order a Korean payroll team uses, so you can check your employer’s settlement statement line by line.</p>
+    <p>Everything is calculated inside this browser. There is no sign-in and no server, and your inputs stay in this device’s browser storage. Use “Copy result” to paste the summary into a chat, or “Share” to send a link that carries the same inputs.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">02</span> How severance is calculated</h2>
+    <p>The Employee Retirement Benefit Security Act requires employers to pay <b>at least 30 days of average wages for every year of continuous service</b>. Below one year there is no statutory severance; past one year it grows day by day. That gives a single formula:</p>
+    <div class="formula"><b>Severance</b> = daily average wage × 30 days × (days employed ÷ 365)</div>
+    <ol class="steps">
+      <li><b>Count the days employed.</b> Both the start date and the last working day count. Starting on 2021-12-01 and leaving after 2026-11-30 makes 1,826 days.</li>
+      <li><b>Check for one full year.</b> Working through the day before your first anniversary completes the year, so a one-year contract from 2025-01-01 to 2025-12-31 qualifies.</li>
+      <li><b>Work out the daily average wage.</b> Take everything you were paid in the three calendar months before the day after your last working day, and divide by the number of calendar days in that period (89 to 92).</li>
+      <li><b>Multiply by 30 days and your share of a year.</b> Anything below one won is dropped.</li>
+    </ol>
+    <p>Say you have five years of service, ₩3,500,000 a month and a yearly bonus of ₩3,500,000. Pay over the last three months is ₩3,500,000 × 3 + ₩3,500,000 × 3/12 = ₩11,375,000. Divided by the 91 days from 2026-09-01 to 11-30, the daily average wage is ₩125,000, so severance is 125,000 × 30 × 1,826 ÷ 365 = <b>₩18,760,273</b>. The “5 years in” preset gives exactly this figure.</p>
+    <p>Severance is due within 14 days of leaving, and since April 2022 it is normally paid into an Individual Retirement Pension (IRP) account in your name. If your employer runs a defined-benefit (DB) pension plan you get the same amount as this formula; under a defined-contribution (DC) plan you receive the contributions plus investment returns instead.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">03</span> Average wage vs ordinary wage</h2>
+    <p>The two terms sound alike but do different jobs. The <b>average wage</b> looks at what you were actually paid recently, so overtime, night-work pay and bonuses all count. The <b>ordinary wage</b> is the pay promised for your contracted hours on a regular basis — mostly base pay plus allowances fixed every month.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>&nbsp;</th><th>Average wage</th><th>Ordinary wage</th></tr></thead>
+        <tbody>
+          <tr><td><b>Meaning</b></td><td>Pay over the last 3 months ÷ calendar days in that period</td><td>Pay promised regularly and uniformly for contracted work</td></tr>
+          <tr><td><b>Includes</b></td><td>Base pay, allowances, overtime, night and holiday pay, 3/12 of bonuses and leave pay</td><td>Base pay and fixed monthly allowances such as position, licence or seniority pay</td></tr>
+          <tr><td><b>Per day</b></td><td>3-month pay ÷ 89–92 days</td><td>Monthly ordinary wage ÷ 209 hrs × 8 hrs</td></tr>
+          <tr><td><b>Used for</b></td><td>Severance, shutdown allowance, industrial accident compensation</td><td>Leave pay, overtime premiums, pay in lieu of dismissal notice</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The Labor Standards Act says that <b>if the average wage is lower than the ordinary wage, the ordinary wage is treated as the average wage</b>. So when you enter a monthly ordinary wage, the calculator works out both daily figures, uses the higher one and tells you in one line when the ordinary wage was applied. This matters most when unpaid leave or sick leave in your last three months dragged the average down.</p>
+    <p>Since the Supreme Court’s en banc ruling of December 2024, regular bonuses paid only to people still employed on the payment date can also count as ordinary wage. If you are unsure of your figure, add the base pay and fixed allowances on your payslip and check the exact scope in your company’s work rules.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">04</span> How annual leave is earned</h2>
+    <p>Paid annual leave is set by Article 60 of the Labor Standards Act. This calculator counts it <b>from your own start date</b> (the calendar-year method some companies use, where everyone resets on 1 January, is planned for a later version).</p>
+    <ul class="dots">
+      <li><b>First year</b> — 1 day for each full month worked without absence, up to 11 days.</li>
+      <li><b>One year or more</b> — 15 days a year if you attended at least 80% of working days.</li>
+      <li><b>Three years or more</b> — 1 extra day for every two years beyond the first, up to a maximum of 25 days.</li>
+    </ul>
+    <p>Leave only arises <b>if you are still employed on the day it is earned</b>. Following a 2021 Supreme Court ruling and the Ministry of Employment and Labor’s guidance, a worker on a contract that ends after exactly one year does not get the 15 days that would arrive the next day — only the 11 monthly days from the first year. The calculator follows the same rule: 2025-01-01 to 2025-12-31 gives 11 days, while counting up to 2026-01-01 gives 15. As a quick reference, 3 or 4 completed years bring 16 days, 5 or 6 bring 17, 10 years bring 19, 15 years bring 22 and 21 years or more reach the 25-day cap.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">05</span> Calculating unused leave pay</h2>
+    <p>Leave you could not take is paid out when the leave year closes or when you leave the company. The day rate is normally your <b>daily ordinary wage</b>.</p>
+    <div class="formula"><b>Leave pay</b> = days left × daily ordinary wage<br>Days left = days earned − days used (never below 0)<br>Daily ordinary wage = monthly ordinary wage ÷ 209 hrs × contracted hours per day</div>
+    <p>For example, someone who started on 2026-03-02 and settles on 2026-12-31 has completed nine months, so nine days have been earned. With three days used, six are left. A monthly ordinary wage of ₩2,500,000 gives a daily rate of 2,500,000 ÷ 209 × 8 = ₩95,694, so leave pay comes to <b>₩574,164</b> — the same as the “Leave pay only” preset.</p>
+    <p>Part-time workers should change the contracted hours per day to match their contract. At six hours a day the monthly contracted hours drop to 157 as well. If your employer formally urged you to use your leave through the legal “leave promotion” procedure and you still did not take it, those days may not be paid out.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">06</span> Tax and take-home pay</h2>
+    <p>Severance is taxed separately as <b>retirement income</b>, not as employment income. The rules are designed so the tax falls sharply the longer you have worked, which is why it is far lower than the tax on the same amount of salary. The calculator follows these steps under the Income Tax Act for tax year 2026 to produce an estimate:</p>
+    <ol class="steps">
+      <li><b>Years of service</b> — any part year is rounded up to a full year.</li>
+      <li><b>Service-year deduction</b> — ₩1 million a year up to 5 years; ₩5 million plus ₩2 million a year up to 10; ₩15 million plus ₩2.5 million a year up to 20; ₩40 million plus ₩3 million a year beyond 20.</li>
+      <li><b>Converted pay</b> — (severance − service-year deduction) × 12 ÷ years of service.</li>
+      <li><b>Converted-pay deduction</b> — all of it up to ₩8 million; ₩8 million plus 60% of the excess up to ₩70 million; ₩45.2 million plus 55% up to ₩100 million; ₩61.7 million plus 45% up to ₩300 million; ₩151.7 million plus 35% above that.</li>
+      <li><b>Tax</b> — apply the basic income tax rates (6% to 45%) to converted pay minus its deduction, then multiply by years of service ÷ 12. Local income tax is a further 10% of that.</li>
+    </ol>
+    <p>In the five-year example, severance of ₩18,760,273 carries ₩250,240 of retirement income tax and ₩25,020 of local income tax, for an estimated take-home of <b>₩18,485,013</b>. Taking it as a pension from an IRP cuts the retirement income tax by 30–40%, and an earlier interim settlement or DC pension balance will change the real figure.</p>
+    <p>Leave pay is employment income, not retirement income. It is added to that month’s salary and withheld under the simplified tax table, so the calculator only shows the gross amount.</p>
+  </section>
+
+  <section>
+    <h2 class="mm-h2"><span class="no">07</span> Frequently asked questions</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <h3>Do I get severance if I leave before one year?</h3>
+        <p>No. Statutory severance is due only after at least one year of continuous service, working 15 hours or more a week on a four-week average. If your work rules or contract promise severance for shorter service, that promise applies. Unused leave is paid out regardless of how long you worked.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When and where is severance paid?</h3>
+        <p>Within 14 days of leaving, unless both sides agree to extend it. Since April 2022 it normally goes into an Individual Retirement Pension (IRP) account in your name; people aged 55 or over, or whose severance is ₩3 million or less, among others, can take it into an ordinary bank account.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is severance based on the average wage or the ordinary wage?</h3>
+        <p>The average wage, as a rule. But if the average wage is lower than the ordinary wage, the ordinary wage must be used. Enter a monthly ordinary wage and the calculator compares both, uses the higher one and adds a line to the result when the ordinary wage was applied.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much leave does a one-year contract worker get?</h3>
+        <p>Up to 11 days of monthly leave from the first year. The 15 days that follow a full year only arise if you are still employed the next day, so a contract that ends after exactly one year does not earn them. Severance is still due, because the full year was completed.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can all my unused leave be paid out in cash?</h3>
+        <p>When you leave, unused leave is normally paid out. However, if your employer properly followed the legal leave promotion procedure while you were employed, it may no longer have to pay for the leave from that period. Check whether you received written notices urging you to use it.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do the same rules apply to workplaces with fewer than five employees?</h3>
+        <p>Severance applies to every workplace with at least one employee, so you can receive it from a small business too. Paid annual leave applies only to workplaces that regularly employ five or more people, so in a smaller one there may be no statutory leave or leave pay. The leave results here assume five or more employees.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How accurate is the take-home estimate?</h3>
+        <p>It applies the Income Tax Act’s service-year deduction, converted-pay deduction and basic rates as written, so it is a close approximation. An interim settlement, pension contributions and returns, taking an IRP pension, tax-free items or an extra retirement bonus will change the real figure. Your employer’s retirement income withholding receipt has the final number.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is my salary information saved or sent anywhere?</h3>
+        <p>It is not sent anywhere. The math runs in this browser, and only your last inputs, tab and language are kept in this device’s browser storage. A share link carries the inputs after the # in the address, a part that is never sent to a server. Site statistics count button names only, anonymously.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3 class="mm-h3">More tools</h3>
+    <div class="more">
+      <a href="../../apps/02-salary-2027/?lang=en">
+        <b>2026 vs 2027 take-home pay</b>
+        <span>Enter the salary at your next job and see how your monthly take-home changes.</span>
+      </a>
+      <a href="../../apps/05-prompt-builder/?lang=en">
+        <b>AI prompt maker</b>
+        <span>Build a prompt that drafts your goodbye note or handover email for you.</span>
+      </a>
+    </div>
+    <p class="note" style="margin-top:14px">An estimate for reference only; your work rules, collective agreement or contract may change it. Based on workplaces with five or more employees. If there is a dispute, check with the Ministry of Employment and Labor (1350) or a certified labor attorney.</p>
+    <div class="cta"><a class="mm-btn" href="index.html?lang=en">Open the calculator</a></div>
+  </section>
+
+</div>
+
+</main>
+
+<footer class="mm-foot">
+  <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 퇴직금·연차수당 계산기 v1.0.0 · 입력값은 이 브라우저에만 저장됩니다.</p>
+  <p class="mm-foot-links">
+    <a href="index.html" data-i18n="guide.nav.app">계산하기</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html" data-i18n="foot.privacy">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html" data-i18n="foot.terms">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../" data-i18n="foot.portal">포털</a>
+  </p>
+</footer>
+
+</div>
+
+<script src="i18n.js?v=1.0.0"></script>
+<script>
+  /* The guide shares the app dictionary; its own title and description replace
+     the app's before the shared KO/EN switch reads them. */
+  (function () {
+    var D = window.MM_I18N;
+    if (!D) return;
+    ['ko', 'en'].forEach(function (l) {
+      if (!D[l]) return;
+      D[l]['doc.title'] = D[l]['guide.doc.title'];
+      D[l]['doc.description'] = D[l]['guide.doc.description'];
+    });
+  })();
+</script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script>
+  /* FAQPage JSON-LD follows the FAQ that is on screen: rebuilt from the visible
+     language block, so the structured data and the page never disagree. */
+  (function () {
+    function rebuild() {
+      try {
+        var lang = (window.MonoMintI18n && window.MonoMintI18n.lang) === 'en' ? 'en' : 'ko';
+        var block = document.querySelector('[data-lang-block="' + lang + '"]');
+        var items = block ? block.querySelectorAll('.faq-item') : [];
+        var list = [];
+        for (var i = 0; i < items.length; i++) {
+          list.push({ '@type': 'Question', name: items[i].querySelector('h3').textContent.trim(),
+                      acceptedAnswer: { '@type': 'Answer', text: items[i].querySelector('p').textContent.trim() } });
+        }
+        var ld = document.getElementById('faqLd');
+        if (ld && list.length) ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: list }, null, 2);
+      } catch (e) { /* structured data is for crawlers, never for the screen */ }
+    }
+    rebuild();
+    if (window.MonoMintI18n) window.MonoMintI18n.onChange(rebuild);
+  })();
+</script>
+</body>
+</html>

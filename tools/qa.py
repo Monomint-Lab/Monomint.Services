@@ -13,6 +13,9 @@ P0/P1 rule set (QA.md) but checks the tools instead of the games: the calculator
 regression numbers, a preset that really fills the five fields, a whole exam paper
 made, graded, filtered, printed and restored from a #e= link, the English mode of
 the pages that ship the KO/EN switch, and the portal card that must lead somewhere.
+NO.10 (severance & leave pay) adds its own regression numbers: a preset only fills
+the form, Calculate gives the fixed severance / leave-pay figures, a <1-year stay
+gives 0 with the reason, a swapped date pair is refused, and a #s= link restores.
 """
 
 import argparse
@@ -39,13 +42,15 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.1.0"},
+    {"path": "", "label": "/", "pill": "v1.2.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.2.0"},
     {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.2.0"},
     {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.0"},
     {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.1.0"},
+    {"path": "apps/10-severance-leave/", "label": "/apps/10-severance-leave/", "pill": "v1.0.0"},
+    {"path": "apps/10-severance-leave/guide.html", "label": "/apps/10-severance-leave/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -56,6 +61,12 @@ CALC_PATH = "apps/02-salary-2027/"
 CALC_EXPECT = {"2026": "2,611,530", "2027": "2,604,590"}
 PB_PATH = "apps/05-prompt-builder/"
 EM_PATH = "apps/06-exam-maker/"
+SEV_PATH = "apps/10-severance-leave/"
+# NO.10 regression (P0). Preset "5년 근속": 2021-12-01 ~ 2026-11-30, 월 350만,
+# 상여 350만, 통상 280만 → 1일 평균임금 125,000원 (11,375,000 ÷ 91일).
+# Preset "연차만 정산": 9일 발생 − 3일 사용 = 6일 × 95,694원.
+SEV_EXPECT = {"gross": "18,760,273원", "tax": "250,240원", "local": "25,020원",
+              "net": "18,485,013원", "leave_pay": "574,164원", "leave_left": "6일"}
 # Every Korean-mode context pins ko-KR: the site answers in the visitor's own
 # language, so an unpinned (en-US) Chromium would check the English page and
 # the Korean regression values would look broken.
@@ -67,6 +78,8 @@ EN_TARGETS = (
     ("", "#cta02", "Calculate now"),
     ("apps/05-prompt-builder/?lang=en", "#dailyBtn", "Fill today's prompt"),
     ("apps/06-exam-maker/?lang=en", "#makeBtn", "Make the exam"),
+    ("apps/10-severance-leave/?lang=en", "#calcBtn", "Calculate"),
+    ("apps/10-severance-leave/guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
 )
 
 JS_TAPS = r"""
@@ -203,6 +216,28 @@ JS_LIVE06 = r"""
 () => {
   const a = document.querySelector('a.card-main[href="apps/06-exam-maker/"]');
   return a ? a.getAttribute('href') : null;
+}
+"""
+JS_LIVE10 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/10-severance-leave/"]');
+  const g = document.querySelector('a.card-guide[href="apps/10-severance-leave/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# Reads the NO.10 result: the four summary stats in order, the notes and the
+# basis steps, so a broken render shows up as text, not as a silent pass.
+JS_SEV_RESULT = r"""
+() => {
+  const r = document.getElementById('result');
+  return {
+    hidden: !r || r.hidden,
+    stats: [...document.querySelectorAll('#sum .stat dd')].map(e => e.textContent.trim()),
+    notes: (document.getElementById('notes') || {}).innerText || '',
+    basis: document.querySelectorAll('#basis li').length,
+    err: (() => { const e = document.getElementById('err'); return e && !e.hidden ? e.textContent.trim() : ''; })()
+  };
 }
 """
 
@@ -516,12 +551,14 @@ def run(live=False):
             soon = {}
             links = []
             live06 = None
+            live10 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
                 soon = page.evaluate(JS_SOON)
                 links = page.evaluate(JS_LINKS)
                 live06 = page.evaluate(JS_LIVE06)
+                live10 = page.evaluate(JS_LIVE10)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -537,6 +574,8 @@ def run(live=False):
                     warnings.append("PORTAL: the coming-next card is %spx tall" % soon.get("h"))
             elif not live06:
                 failures.append("PORTAL: no queued card and no live 06-exam-maker card")
+            if not live10:
+                failures.append("PORTAL: no live 10-severance-leave card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -552,8 +591,8 @@ def run(live=False):
                     broken.append("%s -> %s" % (href, code))
             if broken:
                 failures.append("PORTAL: internal link(s) not 200 - %s" % ", ".join(broken[:4]))
-            detail["portal"] = {"ok": not portal_errs and not broken and (bool(soon.get("present")) or bool(live06)),
-                                "soon": soon, "live_06": live06, "internal_links": sorted(set(internal)), "broken": broken,
+            detail["portal"] = {"ok": not portal_errs and not broken and (bool(soon.get("present")) or bool(live06)) and bool(live10),
+                                "soon": soon, "live_06": live06, "live_10": live10, "internal_links": sorted(set(internal)), "broken": broken,
                                 "errors": [short_err(e) for e in portal_errs]}
             page.close()
             ctx.close()
@@ -825,6 +864,85 @@ def run(live=False):
             em_detail.update({"got": em, "share": share, "errors": [short_err(e) for e in em_errs]})
             detail["exammaker"] = em_detail
 
+            # 6c. 10-severance-leave regression — a preset only fills the form
+            #     (no result until 계산), the fixed severance and leave-pay
+            #     figures, a <1-year stay gives 0 with its reason, a swapped
+            #     date pair is refused, and a #s= link opens on the same result.
+            sev = {}
+            sev_errs = []
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+            ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+            page = ctx.new_page()
+            page.on("console", lambda m: sev_errs.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: sev_errs.append(str(e)))
+            try:
+                page.goto(base + SEV_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                sev["heads"] = page.evaluate(
+                    "() => ({gtag: !!document.querySelector('script[src*=\"googletagmanager.com/gtag/js?id=G-SLP33NQ8TS\"]'),"
+                    " adsense: !!document.querySelector('meta[name=\"google-adsense-account\"][content=\"ca-pub-4329093663684341\"]')})")
+                sev["presets"] = page.evaluate("() => document.querySelectorAll('[data-preset]').length")
+                page.locator('[data-preset="y5"]').click()
+                page.wait_for_timeout(150)
+                sev["after_preset"] = page.evaluate(JS_SEV_RESULT)
+                page.locator("#calcBtn").click()
+                page.wait_for_timeout(250)
+                sev["y5"] = page.evaluate(JS_SEV_RESULT)
+                page.locator('[data-preset="leave"]').click()
+                page.locator("#calcBtn").click()
+                page.wait_for_timeout(250)
+                sev["leave"] = page.evaluate(JS_SEV_RESULT)
+                page.locator("#tabSev").click()
+                page.locator("#hire").fill("2026-01-02")
+                page.locator("#end").fill("2026-12-31")
+                page.locator("#monthly").fill("3000000")
+                page.locator("#calcBtn").click()
+                page.wait_for_timeout(200)
+                sev["under1y"] = page.evaluate(JS_SEV_RESULT)
+                sev["comma"] = page.locator("#monthly").input_value()
+                page.locator("#hire").fill("2026-12-31")
+                page.locator("#end").fill("20260102")
+                page.locator("#calcBtn").click()
+                page.wait_for_timeout(200)
+                sev["swapped"] = page.evaluate(JS_SEV_RESULT)
+                payload = {"v": 1, "t": "sev", "hire": "2021-12-01", "end": "2026-11-30", "monthly": "3500000",
+                           "ordinary": "2800000", "bonus": "3500000", "hours": "8"}
+                enc = base64.urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+                page.goto(base + SEV_PATH + "#s=" + enc, wait_until="load", timeout=30000)
+                page.reload(wait_until="load")
+                page.wait_for_timeout(350)
+                sev["shared"] = page.evaluate(JS_SEV_RESULT)
+            except Exception as e:
+                failures.append("SEVERANCE: could not observe (%s)" % short_err(str(e)))
+            y5 = (sev.get("y5") or {}).get("stats") or []
+            lv = (sev.get("leave") or {}).get("stats") or []
+            u1 = sev.get("under1y") or {}
+            sw = sev.get("swapped") or {}
+            sh = (sev.get("shared") or {}).get("stats") or []
+            want = [SEV_EXPECT["gross"], SEV_EXPECT["tax"], SEV_EXPECT["local"], SEV_EXPECT["net"]]
+            sev_ok = (
+                (sev.get("heads") or {}).get("gtag") and (sev.get("heads") or {}).get("adsense")
+                and sev.get("presets") == 5
+                and (sev.get("after_preset") or {}).get("hidden") is True
+                and y5 == want and (sev.get("y5") or {}).get("basis", 0) >= 10
+                and len(lv) == 4 and lv[2] == SEV_EXPECT["leave_left"] and lv[3] == SEV_EXPECT["leave_pay"]
+                and u1.get("stats", [None])[0] == "0원" and "1년 미만" in (u1.get("notes") or "")
+                and sev.get("comma") == "3,000,000"
+                and sw.get("hidden") is True and "입사일보다 빠릅니다" in (sw.get("err") or "")
+                and sh == want
+            )
+            if sev and not sev_ok:
+                failures.append("SEVERANCE: regression failed (preset_hidden=%r y5=%r leave=%r under1y=%r swapped_err=%r shared=%r)"
+                                % ((sev.get("after_preset") or {}).get("hidden"), y5, lv,
+                                   u1.get("stats"), sw.get("err"), sh))
+            if sev_errs:
+                failures.append("SEVERANCE: %d console/page error(s): %s" % (len(sev_errs), short_err(sev_errs[0])))
+                sev_ok = False
+            detail["severance"] = {"ok": bool(sev_ok), "got": sev, "expected": SEV_EXPECT,
+                                   "errors": [short_err(e) for e in sev_errs]}
+            page.close()
+            ctx.close()
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -862,6 +980,15 @@ def run(live=False):
                             if (rec.get("count") or "") not in ("Draft", "Ready to copy"):
                                 failures.append("EN PROMPTBUILDER: quality count %r is not English"
                                                 % (rec.get("count")))
+                                en_detail["ok"] = False
+                        if path.startswith(SEV_PATH + "?") and width == 390:
+                            page.locator('[data-preset="y5"]').click()
+                            page.locator("#calcBtn").click()
+                            page.wait_for_timeout(250)
+                            rec["sev"] = page.evaluate(JS_SEV_RESULT)
+                            if (rec["sev"].get("stats") or [None])[0] != "\u20a918,760,273":
+                                failures.append("EN SEVERANCE: gross reads %r, expected '\u20a918,760,273'"
+                                                % ((rec["sev"].get("stats") or [None])[0]))
                                 en_detail["ok"] = False
                         if path.startswith(EM_PATH) and width == 390:
                             page.evaluate("() => { const d = document.getElementById('advSettings'); if (d) d.open = true; }")
@@ -932,8 +1059,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 3:
-                    failures.append("CARDS %dpx: found %s cards, expected 3" % (width, rec.get("count")))
+                if rec.get("count", 0) < 4:
+                    failures.append("CARDS %dpx: found %s cards, expected 4" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
@@ -995,6 +1122,7 @@ def run(live=False):
         "calc": detail["calc"],
         "promptbuilder": detail.get("promptbuilder", {}),
         "exammaker": detail.get("exammaker", {}),
+        "severance": detail.get("severance", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -1024,6 +1152,8 @@ def print_table(rep):
     lines.append("PROMPTBUILDER preset %s" % ("ok" if pb.get("ok") else "FAIL"))
     em = rep.get("exammaker", {})
     lines.append("EXAMMAKER paper      %s" % ("ok" if em.get("ok") else "FAIL"))
+    sv = rep.get("severance", {})
+    lines.append("SEVERANCE 10         %s" % ("ok" if sv.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None

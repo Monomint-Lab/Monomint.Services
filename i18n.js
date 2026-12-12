@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.0.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.2.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -12,7 +12,7 @@ window.MM_I18N = {
     'nav.arcade': '게임',
     'eyebrow': 'MONOMINT · TOOLS',
     'h1': '필요할 때,<br><em>꺼내 쓰는 도구.</em>',
-    'lede': '설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>, <b>AI 프롬프트 제조기</b>, <b>시험지 생성기</b>를 한곳에 모았고, 새 도구가 계속 같은 자리에 추가됩니다.',
+    'lede': '설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>, <b>AI 프롬프트 제조기</b>, <b>시험지 생성기</b>, <b>퇴직금·연차수당 계산기</b>를 한곳에 모았고, 새 도구가 계속 같은 자리에 추가됩니다.',
     'grid.aria': '도구 목록',
 
     'card.02.kicker': 'NO.02 · TOOL',
@@ -45,6 +45,16 @@ window.MM_I18N = {
     'card.06.guide': '가이드·사용법',
     'card.06.short': '바로 만들기',
 
+    'card.10.kicker': 'NO.10 · TOOL',
+    'card.10.title': '퇴직금·연차수당',
+    'card.10.desc': '입사일·퇴사일·월급만 넣으면 퇴직금 세전·실수령 추정과 남은 연차수당이 바로 나옵니다. 계산 근거까지.',
+    'card.10.tag1': '퇴직금',
+    'card.10.tag2': '연차수당',
+    'card.10.tag3': '계산 근거',
+    'card.10.cta': '바로 계산',
+    'card.10.guide': '가이드·계산법',
+    'card.10.short': '바로 계산',
+
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
     'foot.privacy': '개인정보처리방침',
@@ -65,7 +75,7 @@ window.MM_I18N = {
     'nav.arcade': 'Games',
     'eyebrow': 'MONOMINT · TOOLS',
     'h1': 'When you need it,<br><em>the tool you reach for.</em>',
-    'lede': 'Open a link and start — no install, no sign-up. The <b>pay calculator</b>, the <b>AI prompt builder</b> and the <b>exam maker</b> live here, and new tools join them in the same place.',
+    'lede': 'Open a link and start — no install, no sign-up. The <b>pay calculator</b>, the <b>AI prompt builder</b>, the <b>exam maker</b> and the <b>severance calculator</b> live here, and new tools join them in the same place.',
     'grid.aria': 'List of tools',
 
     'card.02.kicker': 'NO.02 · TOOL',
@@ -97,6 +107,16 @@ window.MM_I18N = {
     'card.06.cta': 'Make an exam',
     'card.06.guide': 'Guide · how to use',
     'card.06.short': 'Make one',
+
+    'card.10.kicker': 'NO.10 · TOOL',
+    'card.10.title': 'Severance & leave pay',
+    'card.10.desc': 'Add your start date, last day and monthly pay to estimate Korean severance, its tax and unused leave pay.',
+    'card.10.tag1': 'Severance',
+    'card.10.tag2': 'Leave pay',
+    'card.10.tag3': 'The math',
+    'card.10.cta': 'Work it out',
+    'card.10.guide': 'Guide · formulas',
+    'card.10.short': 'Calculate',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',
