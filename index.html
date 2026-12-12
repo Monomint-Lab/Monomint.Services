@@ -93,6 +93,14 @@
   .mm-foot-badge { display: inline-block; margin-top: 12px; line-height: 0; border-radius: 13px; vertical-align: top; }
   .mm-foot-badge a { display: block; line-height: 0; }
   .mm-foot-badge img { display: block; width: 200px; max-width: 100%; height: auto; border: 0; }
+  /* v1.2.0 — NO.10 severance artwork: twelve month cells, the last four mint
+     (leave still to settle), over one mint bar (the payout). Pure CSS. */
+  .card-art--sev { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 24px; }
+  .sv-cal { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; max-width: 228px; }
+  .sv-cal i { display: block; height: 12px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, .22); }
+  .sv-cal i.is-on { border-color: var(--mint); background: rgba(56, 242, 199, .55); box-shadow: 0 0 10px rgba(56, 242, 199, .35); }
+  .sv-bar { display: block; height: 6px; max-width: 228px; border-radius: 3px; background: rgba(255, 255, 255, .12); }
+  .sv-bar b { display: block; width: 72%; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #9dffe9, #17a184); box-shadow: 0 0 14px rgba(56, 242, 199, .45); }
 </style>
 <!-- AdSense — site ownership + Auto ads. Do not remove: without this tag Google cannot verify the site. -->
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
@@ -118,7 +126,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.1.0</span>
+      <span class="mm-pill">v1.2.0</span>
       <a class="mm-navlink" href="https://monomint-lab.github.io/Monomint.Web-Arcade/" data-i18n="nav.arcade">게임</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -131,7 +139,7 @@
     <p class="eyebrow mm-cap mm-cap--tint" data-i18n="eyebrow">MONOMINT · TOOLS</p>
     <h1 class="mm-h1" data-i18n-html="h1">필요할 때,<br><em>꺼내 쓰는 도구.</em></h1>
     <p class="lede mm-body" data-i18n-html="lede">
-      설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>, <b>AI 프롬프트 제조기</b>, <b>시험지 생성기</b>를 한곳에 모았고,
+      설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>, <b>AI 프롬프트 제조기</b>, <b>시험지 생성기</b>, <b>퇴직금·연차수당 계산기</b>를 한곳에 모았고,
       새 도구가 계속 같은 자리에 추가됩니다.
     </p>
   </section>
@@ -230,6 +238,37 @@
     </div>
     <!--/MM:CARD:06-exam-maker-->
 
+    <!--MM:CARD:10-severance-leave-->
+    <div class="card card--live">
+      <a class="card-main" href="apps/10-severance-leave/" data-app-id="10-severance-leave">
+        <div class="card-art card-art--sev" aria-hidden="true">
+          <span class="sv-cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>
+          <span class="sv-bar"><b></b></span>
+        </div>
+        <div class="card-body">
+          <p class="kicker"><span class="dot"></span><span data-i18n="card.10.kicker">NO.10 · TOOL</span></p>
+          <h2 data-i18n="card.10.title">퇴직금·연차수당</h2>
+          <p class="desc" data-i18n="card.10.desc">입사일·퇴사일·월급만 넣으면 퇴직금 세전·실수령 추정과 남은 연차수당이 바로 나옵니다. 계산 근거까지.</p>
+          <div class="tags">
+            <span data-i18n="card.10.tag1">퇴직금</span><span data-i18n="card.10.tag2">연차수당</span><span data-i18n="card.10.tag3">계산 근거</span>
+          </div>
+          <span class="cta"><span id="cta10" data-i18n="card.10.cta">바로 계산</span> <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div class="card-aux">
+        <a class="card-guide mm-btn mm-btn--ghost mm-btn--chip" href="apps/10-severance-leave/guide.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.6-.9 5-.9 7.5.6v13c-2.5-1.5-4.9-1.5-7.5-.6zM19.5 5.2c-2.6-.9-5-.9-7.5.6v13c2.5-1.5 4.9-1.5 7.5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="card.10.guide">가이드·계산법</span>
+        </a>
+        <a class="card-daily" href="apps/10-severance-leave/">
+          <span data-i18n="card.10.short">바로 계산</span> <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+    <!--/MM:CARD:10-severance-leave-->
+
   </section>
 
   <footer class="mm-foot">
@@ -255,7 +294,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=1.1.0"></script>
+<script src="i18n.js?v=1.2.0"></script>
 <script src="assets/i18n.js?v=1.9.1"></script>
 <script>
 /* Tool-card clicks → GA4 'select_app'. Wrapped so an ad blocker or a blocked
