@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
-<meta name="description" content="역할·맥락·할 일·형식·금지 다섯 칸으로 ChatGPT·클로드·제미나이 프롬프트를 조립합니다. 주간보고·회의록·메일·블로그 프리셋 6종, 예시가 채워진 빈칸만 고치고 1탭 복사. 로그인 없이 무료.">
+<meta name="description" content="긴 글 요약·정중한 메일·코드 리뷰·블로그·영문 번역·기획 아이디어 프리셋 6종을 고르고 톤·분량만 정하면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 바로 완성됩니다. 로그인 없이 무료, 입력은 기기에만 저장됩니다.">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="AI 프롬프트 조립기 — 5칸 프롬프트 빌더 · MonoMint">
-<meta property="og:description" content="역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다.">
+<meta property="og:title" content="AI 프롬프트 제조기 — 프리셋 6종·1탭 복사 · MonoMint">
+<meta property="og:description" content="프리셋 6종을 고르고 톤·분량만 정하면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 바로 완성됩니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AI 프롬프트 조립기 — 5칸 프롬프트 빌더 · MonoMint">
-<meta name="twitter:description" content="다섯 칸을 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다.">
+<meta name="twitter:title" content="AI 프롬프트 제조기 — 프리셋 6종·1탭 복사 · MonoMint">
+<meta name="twitter:description" content="프리셋 6종을 고르고 톤·분량만 정하면 붙여넣을 프롬프트가 바로 완성됩니다.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
-<title>AI 프롬프트 조립기 — 5칸 프롬프트 빌더 (무료) | MonoMint</title>
+<title>AI 프롬프트 제조기 — 프리셋 6종·1탭 복사 (무료) | MonoMint</title>
 <link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/">
 <script type="application/ld+json">
 {
@@ -27,12 +27,12 @@
     {
       "@type": "WebApplication",
       "@id": "https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/#app",
-      "name": "AI 프롬프트 조립기",
+      "name": "AI 프롬프트 제조기",
       "url": "https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/",
-      "description": "역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 ChatGPT·클로드·제미나이에서 쓸 프롬프트가 완성되는 무료 조립 도구. 입력은 기기에만 저장됩니다.",
+      "description": "프리셋 6종을 고르고 톤·분량만 정하면 ChatGPT·클로드·제미나이에서 쓸 프롬프트가 바로 완성되는 무료 도구. 입력은 기기에만 저장됩니다.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any web browser (mobile or desktop)",
-      "softwareVersion": "1.1.0",
+      "softwareVersion": "1.2.0",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -46,7 +46,7 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
-        { "@type": "ListItem", "position": 2, "name": "프롬프트 조립기", "item": "https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/" }
+        { "@type": "ListItem", "position": 2, "name": "프롬프트 제조기", "item": "https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/" }
       ]
     }
   ]
@@ -298,7 +298,7 @@
     word-break: keep-all;
     overflow-wrap: break-word;
   }
-  .preview:empty::before { content: "다섯 칸을 채우면 여기에 프롬프트가 보입니다."; color: #5d6865; }
+  .preview:empty::before { content: "프리셋을 고르면 여기에 프롬프트가 보입니다."; color: #5d6865; }
   /* v1.1.0 — KO/EN: the placeholder inside an empty <pre> is CSS text, so it
      switches on the <html data-lang> the shared switch sets. */
   html[data-lang="en"] .preview:empty::before { content: "Your prompt appears here once you fill the fields."; }
@@ -311,6 +311,134 @@
   }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
   .btn-row .mm-btn { flex: 1 1 auto; }
+
+  /* ---------- v1.2.0 — preset cards, chip rows, big copy ---------- */
+  .step-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: rgba(56, 242, 199, .14);
+    color: var(--mint);
+    font-size: 11.5px;
+    font-weight: 800;
+    vertical-align: 1px;
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 0;
+  }
+  @media (min-width: 560px) {
+    .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .pcard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-height: 98px;
+    padding: 13px 13px 12px;
+    text-align: left;
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .035);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .pcard:hover { border-color: rgba(255, 255, 255, .3); }
+  .pcard[aria-pressed="true"] {
+    border-color: rgba(56, 242, 199, .6);
+    background: rgba(56, 242, 199, .1);
+  }
+  .pcard b {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #eef5f2;
+  }
+  .pcard[aria-pressed="true"] b { color: var(--mint); }
+  .pcard-sub { font-size: 10.5px; line-height: 1.45; color: #8b9693; }
+  .pcard-ico { display: inline-flex; margin-bottom: 3px; }
+  .pcard-ico svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--mint);
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin: 12px 0 0;
+  }
+  .chip-k {
+    display: inline-flex;
+    align-items: center;
+    min-width: 30px;
+    min-height: var(--mm-tap);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: var(--dim);
+  }
+  .preview-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .qcount {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: var(--mint);
+    white-space: nowrap;
+  }
+  .qcount.is-draft { color: #f0c4be; }
+  .copy-btn {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  details.adv {
+    margin: 18px 0 0;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .02);
+  }
+  details.adv > summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--mm-tap);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #c8d2cf;
+    cursor: pointer;
+    list-style: none;
+  }
+  details.adv > summary::-webkit-details-marker { display: none; }
+  details.adv > summary::before {
+    content: "▸";
+    margin-right: 8px;
+    color: var(--mint);
+  }
+  details.adv[open] > summary::before { content: "▾"; }
+  details.adv .field:last-of-type { margin-bottom: 16px; }
 
   /* ---------- toast ---------- */
   .toast {
@@ -439,7 +567,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.1.0</span>
+      <span class="mm-pill">v1.2.0</span>
       <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -450,36 +578,100 @@
 <main id="main">
 
   <section class="pb-head">
-    <p class="pb-eyebrow" data-i18n="eyebrow">AI PROMPT BUILDER · 5칸</p>
-    <h1 class="mm-h1" data-i18n-html="h1">다섯 칸이면,<br><span>AI가 알아듣습니다</span></h1>
-    <p class="lede mm-body" data-i18n-html="lede"><b>AI 프롬프트 조립기</b>는 역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 <b>ChatGPT·클로드·제미나이</b>에 그대로 붙여넣을 프롬프트를 만듭니다. 로그인도 서버도 없이 30초.</p>
+    <p class="pb-eyebrow" data-i18n="eyebrow">AI PROMPT BUILDER · 프리셋 6종</p>
+    <h1 class="mm-h1" data-i18n-html="h1">고르고, <span>한 칸 쓰고,</span><br>복사하면 끝</h1>
+    <p class="lede mm-body" data-i18n-html="lede"><b>AI 프롬프트 제조기</b>는 어려운 칸 채우기 대신 <b>쓰고 싶은 일</b>을 고르는 데서 시작합니다. 프리셋 6종 중 하나를 누르고, 톤·분량만 정하면 <b>ChatGPT·클로드·제미나이</b>에 그대로 붙여넣을 프롬프트가 아래에 바로 완성됩니다. 로그인도 서버도 없이 30초.</p>
     <p class="pb-warn" data-i18n-html="warn.privacy"><b>회사 기밀·개인정보는 붙여넣지 마세요.</b> 입력은 이 기기에만 저장되고 서버로 보내지 않습니다.</p>
   </section>
 
-  <section class="card mm-card" aria-label="프리셋" data-i18n-aria-label="presets.title">
-    <h2 class="mm-h2" data-i18n="presets.title">프리셋</h2>
-    <p data-i18n="presets.desc">골라서 시작하세요. 고르면 다섯 칸에 기본값이 들어갑니다. 내용은 그대로 고쳐 쓸 수 있습니다.</p>
-    <div class="chips" role="group" aria-label="프리셋 선택" data-i18n-aria-label="presets.aria">
-      <button class="chip chip--on" type="button" data-preset="weekly" aria-pressed="true" data-i18n="preset.weekly">주간보고</button>
-      <button class="chip" type="button" data-preset="meeting" aria-pressed="false" data-i18n="preset.meeting">회의록</button>
-      <button class="chip" type="button" data-preset="mail" aria-pressed="false" data-i18n="preset.mail">업무 메일</button>
-      <button class="chip" type="button" data-preset="blog" aria-pressed="false" data-i18n="preset.blog">블로그·SNS</button>
-      <button class="chip" type="button" data-preset="summary" aria-pressed="false" data-i18n="preset.summary">문서 요약</button>
-      <button class="chip" type="button" data-preset="interview" aria-pressed="false" data-i18n="preset.interview">면접·자기소개</button>
-    </div>
-    <div class="chips chips--sub" id="mailSubs" role="group" aria-label="업무 메일 종류" data-i18n-aria-label="mail.subsAria" hidden>
-      <span class="chips-k" data-i18n="mail.kind">메일 종류</span>
-      <button class="chip" type="button" data-sub="refuse" aria-pressed="false" data-i18n="sub.refuse">거절</button>
-      <button class="chip" type="button" data-sub="urge" aria-pressed="false" data-i18n="sub.urge">독촉</button>
-      <button class="chip" type="button" data-sub="apology" aria-pressed="false" data-i18n="sub.apology">사과</button>
-      <button class="chip" type="button" data-sub="schedule" aria-pressed="false" data-i18n="sub.schedule">일정 조율</button>
+  <section class="card mm-card" aria-label="프리셋 6종" data-i18n-aria-label="presets.aria">
+    <h2 class="mm-h2"><span class="step-n" aria-hidden="true">1</span><span data-i18n="presets.title">무엇을 할까요?</span></h2>
+    <p data-i18n="presets.desc">자주 쓰는 일 6가지입니다. 하나를 누르면 아래 프롬프트가 바로 그 일에 맞게 바뀝니다.</p>
+    <div class="preset-grid" id="presetGrid" role="group" aria-label="인기 프리셋" data-i18n-aria-label="presets.aria">
+      <button class="pcard" type="button" data-preset="summary" aria-pressed="true">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5zM8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg></span>
+        <b data-i18n="preset.summary">긴 글 요약</b>
+        <span class="pcard-sub" data-i18n="preset.summary.sub">회의록·기사·논문 3줄 요약</span>
+      </button>
+      <button class="pcard" type="button" data-preset="mail" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17zM3.5 7l8.5 6 8.5-6"/></svg></span>
+        <b data-i18n="preset.mail">정중한 거절·요청 메일</b>
+        <span class="pcard-sub" data-i18n="preset.mail.sub">관계 지키며 거절·요청</span>
+      </button>
+      <button class="pcard" type="button" data-preset="code" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5 4.5 12 9 16.5M15 7.5 19.5 12 15 16.5"/></svg></span>
+        <b data-i18n="preset.code">코드 리뷰</b>
+        <span class="pcard-sub" data-i18n="preset.code.sub">버그·보안·가독성 점검</span>
+      </button>
+      <button class="pcard" type="button" data-preset="blog" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 4.5 19.5 8.5 9 19H5v-4zM13.5 6.5l4 4"/></svg></span>
+        <b data-i18n="preset.blog">블로그·스레드 글</b>
+        <span class="pcard-sub" data-i18n="preset.blog.sub">검색어에 맞는 초안</span>
+      </button>
+      <button class="pcard" type="button" data-preset="translate" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h9M8.5 4.5v2M11 6.5c-.6 4-2.6 7-5.5 9M6 10.5c1.6 2.6 4 4.4 6.5 5M13.5 19.5l3.5-9 3.5 9M15 16.5h4"/></svg></span>
+        <b data-i18n="preset.translate">영문 번역</b>
+        <span class="pcard-sub" data-i18n="preset.translate.sub">자연스러운 영어로</span>
+      </button>
+      <button class="pcard" type="button" data-preset="idea" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5h6M10 20h4M12 3.5a5.5 5.5 0 0 0-3 10.1V17h6v-3.4a5.5 5.5 0 0 0-3-10.1z"/></svg></span>
+        <b data-i18n="preset.idea">기획 아이디어</b>
+        <span class="pcard-sub" data-i18n="preset.idea.sub">각도를 바꿔 10개 발상</span>
+      </button>
     </div>
   </section>
 
-  <section class="card mm-card" aria-label="다섯 칸 입력" data-i18n-aria-label="fields.aria">
-    <h2 class="mm-h2" data-i18n="fields.title">다섯 칸 채우기</h2>
-    <p data-i18n="fields.desc">빈 칸은 결과에서 통째로 빠집니다. 역할과 할 일만 채워도 쓸 만한 프롬프트가 나옵니다.</p>
+  <section class="card mm-card" aria-label="내용과 분위기" data-i18n-aria-label="content.aria">
+    <h2 class="mm-h2"><span class="step-n" aria-hidden="true">2</span><span data-i18n="content.title">내 내용과 분위기</span></h2>
+    <div class="field">
+      <div class="field-head">
+        <label for="f-context" id="contentLabel" data-i18n="content.label">요약할 글을 붙여넣으세요</label>
+        <button class="mini" type="button" data-example="context" data-i18n="example.fill">예시 채우기</button>
+      </div>
+      <textarea id="f-context" rows="5" placeholder="여기에 내용을 붙여넣으면 프롬프트의 ‘자료’ 자리에 들어갑니다." data-i18n-placeholder="content.ph" autocomplete="off"></textarea>
+      <p class="field-hint" data-i18n="content.hint">비워 두어도 됩니다. 그때는 AI가 물어보도록 프롬프트에 [ ] 자리가 남습니다.</p>
+    </div>
 
+    <div class="chip-row" role="group" aria-label="톤" data-i18n-aria-label="tone.aria">
+      <span class="chip-k" data-i18n="tone.k">톤</span>
+      <button class="chip chip--on" type="button" data-tone="polite" aria-pressed="true" data-i18n="tone.polite">정중하게</button>
+      <button class="chip" type="button" data-tone="friendly" aria-pressed="false" data-i18n="tone.friendly">친근하게</button>
+      <button class="chip" type="button" data-tone="firm" aria-pressed="false" data-i18n="tone.firm">단호하게</button>
+      <button class="chip" type="button" data-tone="pro" aria-pressed="false" data-i18n="tone.pro">전문가답게</button>
+      <button class="chip" type="button" data-tone="fun" aria-pressed="false" data-i18n="tone.fun">가볍게</button>
+    </div>
+    <div class="chip-row" role="group" aria-label="길이" data-i18n-aria-label="length.aria">
+      <span class="chip-k" data-i18n="length.k">길이</span>
+      <button class="chip" type="button" data-length="short" aria-pressed="false" data-i18n="length.short">아주 짧게</button>
+      <button class="chip chip--on" type="button" data-length="normal" aria-pressed="true" data-i18n="length.normal">보통</button>
+      <button class="chip" type="button" data-length="long" aria-pressed="false" data-i18n="length.long">자세히</button>
+    </div>
+    <div class="chip-row" role="group" aria-label="형식" data-i18n-aria-label="format.aria">
+      <span class="chip-k" data-i18n="format.k">형식</span>
+      <button class="chip" type="button" data-format="para" aria-pressed="false" data-i18n="format.para">문단</button>
+      <button class="chip chip--on" type="button" data-format="bullet" aria-pressed="true" data-i18n="format.bullet">불릿</button>
+      <button class="chip" type="button" data-format="table" aria-pressed="false" data-i18n="format.table">표</button>
+      <button class="chip" type="button" data-format="step" aria-pressed="false" data-i18n="format.step">단계별</button>
+    </div>
+  </section>
+
+  <section class="card mm-card preview-card" aria-label="완성된 프롬프트" data-i18n-aria-label="preview.aria">
+    <div class="preview-head">
+      <h2 class="mm-h2" data-i18n="preview.title">이렇게 나옵니다</h2>
+      <span class="qcount" id="qualityCount">초안</span>
+    </div>
+    <p data-i18n="preview.desc">아래 상자 그대로 복사해서 AI에게 붙여넣으면 됩니다. [ ] 자리만 내 내용으로 바꾸세요.</p>
+    <pre class="preview" id="preview" tabindex="0" aria-label="완성된 프롬프트 미리보기" data-i18n-aria-label="preview.outAria"></pre>
+    <button class="mm-btn copy-btn" id="copyBtn" type="button" data-i18n="btn.copy">이 프롬프트 복사</button>
+    <div class="btn-row">
+      <button class="mm-btn mm-btn--ghost" id="linkBtn" type="button" data-i18n="btn.link">링크 복사</button>
+      <button class="mm-btn mm-btn--ghost" id="saveTplBtn" type="button" data-i18n="btn.save">내 템플릿 저장</button>
+    </div>
+    <p class="quality-warn" id="qualityWarn" aria-live="polite"></p>
+  </section>
+
+  <details class="adv" id="adv">
+    <summary data-i18n="adv.summary">세부 조정 — 역할·할 일·지킬 것 직접 고치기 (선택)</summary>
     <div class="field">
       <div class="field-head">
         <label for="f-role" data-i18n="field.role">역할</label>
@@ -488,16 +680,6 @@
       <textarea id="f-role" rows="2" placeholder="예: 주간보고 초안을 정리하는 비서" data-i18n-placeholder="field.rolePh" autocomplete="off"></textarea>
       <p class="field-hint" data-i18n="field.roleHint">AI에게 맡길 역할을 한 줄로 적습니다.</p>
     </div>
-
-    <div class="field">
-      <div class="field-head">
-        <label for="f-context" data-i18n="field.context">맥락</label>
-        <button class="mini" type="button" data-example="context" data-i18n="example.fill">예시 채우기</button>
-      </div>
-      <textarea id="f-context" rows="2" placeholder="예: 마케팅팀 주간보고. 이번 주 캠페인 2건, 다음 주 예정 1건." data-i18n-placeholder="field.contextPh" autocomplete="off"></textarea>
-      <p class="field-hint" data-i18n="field.contextHint">누구를 위한, 어떤 상황인지 한두 줄로 적습니다.</p>
-    </div>
-
     <div class="field">
       <div class="field-head">
         <label for="f-task" data-i18n="field.task">할 일</label>
@@ -506,16 +688,14 @@
       <textarea id="f-task" rows="3" placeholder="예: 이번 주 한 일과 다음 주 할 일을 정리해 초안을 만든다" data-i18n-placeholder="field.taskPh" autocomplete="off"></textarea>
       <p class="field-hint" data-i18n="field.taskHint">AI가 할 일을 구체적으로 적습니다.</p>
     </div>
-
     <div class="field">
       <div class="field-head">
         <label for="f-format" data-i18n="field.format">출력 형식</label>
         <button class="mini" type="button" data-example="format" data-i18n="example.fill">예시 채우기</button>
       </div>
-      <textarea id="f-format" rows="2" placeholder="예: 제목, 이번 주 한 일, 다음 주 할 일, 공유할 점 순서로" data-i18n-placeholder="field.formatPh" autocomplete="off"></textarea>
-      <p class="field-hint" data-i18n="field.formatHint">받고 싶은 모양을 적습니다. 표, 불릿, 문단 수를 정하면 됩니다.</p>
+      <textarea id="f-format" rows="2" placeholder="예: 제목, 이번 주 한 일, 다음 주 할 일 순서로" data-i18n-placeholder="field.formatPh" autocomplete="off"></textarea>
+      <p class="field-hint" data-i18n="field.formatHint">위의 ‘형식’ 칩이 이 칸을 채웁니다. 직접 고쳐도 됩니다.</p>
     </div>
-
     <div class="field">
       <div class="field-head">
         <label for="f-rules" data-i18n="field.rules">지킬 것</label>
@@ -524,30 +704,7 @@
       <textarea id="f-rules" rows="2" placeholder="예: 사실만 쓴다. 숫자는 내가 적은 그대로 쓴다" data-i18n-placeholder="field.rulesPh" autocomplete="off"></textarea>
       <p class="field-hint" data-i18n="field.rulesHint">하지 말았으면 하는 것을 적습니다.</p>
     </div>
-  </section>
-
-  <section class="card mm-card" aria-label="품질 신호" data-i18n-aria-label="quality.aria">
-    <div class="quality" id="quality" aria-live="polite">
-      <div class="quality-top">
-        <span class="quality-count" id="qualityCount">5칸 중 0칸 채움</span>
-        <span class="quality-note" id="qualityNote">빈 칸은 결과에서 빠집니다</span>
-      </div>
-      <div class="quality-bar" aria-hidden="true"><span id="qualityFill"></span></div>
-      <p class="quality-warn" id="qualityWarn"></p>
-    </div>
-  </section>
-
-  <section class="card mm-card" aria-label="미리보기" data-i18n-aria-label="preview.aria">
-    <h2 class="mm-h2" data-i18n="preview.title">미리보기</h2>
-    <p data-i18n="preview.desc">결과는 ## 역할 / ## 맥락 / ## 할 일 / ## 출력 형식 / ## 지킬 것 순서로 나옵니다.</p>
-    <pre class="preview" id="preview" tabindex="0" aria-label="완성된 프롬프트 미리보기" data-i18n-aria-label="preview.outAria"></pre>
-    <!-- AD_SLOT:result — 광고 승인 전에는 비워 둡니다(Auto ads가 붙으면 이 자리에 들어옵니다). -->
-    <div class="btn-row">
-      <button class="mm-btn" id="copyBtn" type="button" data-i18n="btn.copy">복사하기</button>
-      <button class="mm-btn mm-btn--ghost" id="linkBtn" type="button" data-i18n="btn.link">링크 복사</button>
-      <button class="mm-btn mm-btn--ghost" id="saveTplBtn" type="button" data-i18n="btn.save">내 템플릿 저장</button>
-    </div>
-  </section>
+  </details>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -584,7 +741,7 @@
         <span data-i18n="tools.arcadeDesc">설치 없이 바로 하는 합성 퍼즐·5초 챌린지·1초 결정기. 게임과 결정 도구는 아케이드에 있습니다.</span>
       </a>
       <a class="tool-card mm-card" href="guide.html">
-        <b data-i18n="tools.guide">프롬프트 조립기 가이드</b>
+        <b data-i18n="tools.guide">프롬프트 제조기 가이드</b>
         <span data-i18n="tools.guideDesc">다섯 칸 작성법과 프리셋 6종 예시, 실전 3장면, 자주 묻는 질문을 모았습니다.</span>
       </a>
     </div>
@@ -594,7 +751,7 @@
 
 <footer class="mm-foot">
   <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음</p>
-  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 프롬프트 조립기 v1.1.0 · 입력은 이 기기에만 저장됩니다.</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 프롬프트 제조기 v1.2.0 · 입력은 이 기기에만 저장됩니다.</p>
   <p class="mm-foot-links">
     <a href="guide.html" data-i18n="foot.guide">가이드·활용 예시</a>
     <span aria-hidden="true">·</span>
@@ -607,7 +764,7 @@
 </footer>
 
 </div>
-<script src="i18n.js?v=1.1.0"></script>
+<script src="i18n.js?v=1.2.0"></script>
 <script src="../../assets/i18n.js?v=1.9.1"></script>
 <script>
 'use strict';
@@ -651,59 +808,77 @@ var EXAMPLE_KO = {
 };
 
 var PRESETS_KO = {
-  weekly: {
-    label: '주간보고',
-    role: '팀장에게 30초 안에 보고하는 대리',
-    context: '이번 주 한 일 메모:\n[이번 주 한 일을 적어 주세요]',
-    task: '완료·진행·이슈·다음 주 네 가지로 나눠 주간보고서를 쓴다',
-    format: 'A4 반 장, 불릿 8개 이내',
-    rules: '메모에 없는 성과·숫자는 만들지 않는다'
-  },
-  meeting: {
-    label: '회의록',
-    role: '회의를 정리하는 기록자',
-    context: '회의 메모:\n[회의에서 오간 말을 붙여넣으세요]',
-    task: '결정사항·담당자·기한을 표로 정리하고, 미결 안건은 따로 모은다',
-    format: '표 1개 + 불릿',
-    rules: '원문에 없는 발언·날짜는 쓰지 않는다'
+  summary: {
+    label: '긴 글 요약', sub: '회의록·기사·논문 3줄 요약',
+    contentLabel: '요약할 글을 붙여넣으세요',
+    ph: '회의록·기사·논문을 그대로 붙여넣으세요',
+    role: '긴 글을 읽고 핵심만 남기는 실무자',
+    context: '[요약할 글을 여기에 붙여넣으세요]',
+    task: '자료의 결론을 한 문장으로 쓰고, 근거가 되는 문장 3개를 원문에서 그대로 인용한다',
+    format: '결론 1문장 → 근거 3개(불릿) → 내가 할 일 1줄',
+    rules: '자료에 없는 내용은 쓰지 않는다. 확실하지 않으면 "원문에 언급 없음"이라고 쓴다',
+    tone: 'polite', length: 'short', formatChip: 'bullet',
+    sample: '9월 캠페인은 14일간 진행해 1,240명이 신청했고 8월보다 18% 늘었습니다. 신청 1건당 광고비는 4,100원에서 3,300원으로 줄었습니다. 5개 채널 중 2개가 신청의 80%를 만들었고 나머지 3개는 비용만 나갔습니다. 팀은 잘 된 2개를 유지하고 10월에 새 채널 1개를 시험한 뒤 나머지 2개는 정리하자고 제안했습니다.'
   },
   mail: {
-    label: '업무 메일',
-    role: '업무 메일을 쓰는 대리',
-    context: '받는 사람과 상황:\n[받는 사람·관계·용건을 적어 주세요]',
-    task: '용건을 정중한 업무 메일로 쓴다',
-    format: '제목 1줄 + 본문 5문장 이내',
-    rules: '약속할 수 없는 보상·확정 일정은 쓰지 않는다',
-    subs: {
-      refuse: { label: '거절', task: '요청을 정중하게 거절하고, 대안 1개를 제시한다', format: '이유 1줄 + 대안 1개, 5문장 이내', rules: '약속할 수 없는 보상·확정 일정은 쓰지 않는다' },
-      urge: { label: '독촉', task: '진행 상황과 기한을 정중하게 다시 확인한다', format: '확인 1줄 + 기한 재요청 1줄, 5문장 이내', rules: '상대를 탓하는 표현은 쓰지 않는다' },
-      apology: { label: '사과', task: '지연·실수에 대해 사과하고 앞으로의 조치와 기한을 알린다', format: '사과 1줄 + 조치와 기한, 5문장 이내', rules: '변명하거나 책임을 미루는 표현은 쓰지 않는다' },
-      schedule: { label: '일정 조율', task: '가능한 일정 후보 2~3개를 제시하고 확정을 요청한다', format: '후보 일정 불릿 + 확정 요청 1줄, 5문장 이내', rules: '확정되지 않은 일정을 확정처럼 쓰지 않는다' }
-    }
+    label: '정중한 거절·요청 메일', sub: '관계 지키며 거절·요청',
+    contentLabel: '어떤 상황인지 적어 주세요',
+    ph: '예) 다음 주까지 자료를 달라는 요청을 일정 때문에 거절해야 합니다',
+    role: '상사·협력사에 보내는 업무 메일을 쓰는 대리',
+    context: '[받는 사람, 관계, 무슨 일로 메일을 쓰는지]',
+    task: '정중하게 거절하거나 요청하는 메일을 쓰고, 상대가 바로 움직일 수 있는 대안을 한 가지 붙인다',
+    format: '제목 1줄 + 본문 5문장 이내 + 맺음 인사 1줄',
+    rules: '약속할 수 없는 보상·확정 일정은 쓰지 않는다. 상대를 탓하는 표현은 쓰지 않는다',
+    tone: 'polite', length: 'short', formatChip: 'para',
+    sample: '팀장님이 다음 주 화요일까지 정리 자료를 달라고 했는데, 이번 주 금요일까지 다른 보고서 마감이 있어 둘 다는 어렵습니다. 목요일까지 초안을 먼저 보내고 화요일에 완성본을 드리는 쪽으로 조정하고 싶습니다.'
+  },
+  code: {
+    label: '코드 리뷰', sub: '버그·보안·가독성 점검',
+    contentLabel: '리뷰할 코드를 붙여넣으세요',
+    ph: '함수 하나, 또는 이번 변경분(diff)을 붙여넣으세요',
+    role: '10년 차 시니어 개발자',
+    context: '[리뷰할 코드나 변경 사항을 붙여넣으세요]',
+    task: '버그 위험, 보안 문제, 가독성 순서로 문제를 찾고, 문제마다 고친 코드 예시를 붙인다',
+    format: '문제 표(심각도·위치·이유) + 바로 고칠 코드 블록',
+    rules: '동작이 달라지는 제안은 "동작 변경"이라고 표시한다. 확인하지 않은 라이브러리 사용법을 지어내지 않는다',
+    tone: 'pro', length: 'long', formatChip: 'table',
+    sample: 'function getUser(id){ var u = db.query("select * from users where id=" + id); return u[0]; }'
   },
   blog: {
-    label: '블로그·SNS',
+    label: '블로그·스레드 글', sub: '검색어에 맞는 초안',
+    contentLabel: '주제와 검색어를 적어 주세요',
+    ph: '예) "2027 연봉 실수령액" 검색으로 들어올 20~30대 직장인',
     role: '해당 주제를 오래 써 온 실무자',
-    context: '타깃 독자·검색어·내 경험:\n[독자, 검색어, 내가 겪은 일을 적어 주세요]',
-    task: '검색어에 맞는 블로그 글 초안을 쓴다',
-    format: '소제목 3~4개, 1,200자',
-    rules: '확인 안 된 수치·과장·타사 문구 복제는 쓰지 않는다'
+    context: '[주제, 검색어, 타깃 독자를 적어 주세요]',
+    task: '검색어로 유입될 블로그 글 초안을 쓰고, 첫 문단에서 답을 먼저 준다',
+    format: '제목 3안 + 소제목 3~4개 + 1,200자 본문',
+    rules: '확인 안 된 수치·과장·타사 문구 복제는 쓰지 않는다',
+    tone: 'friendly', length: 'long', formatChip: 'para',
+    sample: '주제는 2027년 연봉 실수령액이 2026년보다 얼마나 줄어드는지입니다. 검색어는 "2027 연봉 실수령액", 독자는 이직을 앞둔 20~30대 직장인입니다.'
   },
-  summary: {
-    label: '문서 요약',
-    role: '긴 문서를 요약하는 실무자',
-    context: '요약할 자료:\n[자료를 붙여넣으세요]',
-    task: '3줄 요약과 근거 문장을 함께 뽑는다',
-    format: '결론 1줄 → 근거 3개',
-    rules: '자료에 없으면 "언급 없음"이라고 쓴다'
+  translate: {
+    label: '영문 번역', sub: '자연스러운 영어로',
+    contentLabel: '번역할 문장을 붙여넣으세요',
+    ph: '한국어 문장을 그대로 붙여넣으세요',
+    role: '한국어와 영어를 모두 모국어처럼 쓰는 번역가',
+    context: '[번역할 문장을 붙여넣으세요]',
+    task: '한국어를 자연스러운 영어로 번역하고, 직역하면 어색한 표현은 왜 바꿨는지 한 줄로 설명한다',
+    format: '번역문 먼저 + 바꾼 표현 설명(불릿 3개 이내)',
+    rules: '원문에 없는 내용을 더하지 않는다. 고유명사·숫자는 그대로 둔다',
+    tone: 'pro', length: 'normal', formatChip: 'para',
+    sample: '다음 주 화요일까지 정리 자료를 보내 주시면 검토 후 금요일까지 회신드리겠습니다.'
   },
-  interview: {
-    label: '면접·자기소개',
-    role: '면접 답변을 다듬는 코치',
-    context: '내 경험:\n[경험·성과를 붙여넣으세요]',
-    task: 'STAR(상황·과제·행동·결과) 4단락으로 자기소개 답변을 만든다',
-    format: '네 단락, 각 2~3문장',
-    rules: '없는 경력·수치는 만들지 않는다'
+  idea: {
+    label: '기획 아이디어', sub: '각도를 바꿔 10개 발상',
+    contentLabel: '아이디어가 필요한 주제를 적어 주세요',
+    ph: '예) 1인 개발자가 2주 안에 만들 수 있는 생활 도구',
+    role: '기획을 돕는 실무자',
+    context: '[아이디어가 필요한 주제와 상황을 적어 주세요]',
+    task: '서로 다른 각도에서 아이디어 10개를 내고, 각각 한 줄 이유와 첫 실행 단계를 붙인다',
+    format: '번호 목록 10개 — 아이디어 / 이유 / 첫 단계',
+    rules: '이미 흔한 것은 "흔함"이라고 표시하고 다른 각도를 낸다. 예산·인력은 내가 적은 범위를 넘지 않는다',
+    tone: 'fun', length: 'normal', formatChip: 'bullet',
+    sample: '1인 개발자가 2주 안에 만들 수 있고, 직장인이 매일 쓰는 작은 웹 도구 아이디어가 필요합니다. 수익은 광고로 내야 합니다.'
   }
 };
 
@@ -757,7 +932,6 @@ var fields = {};
 FIELDS.forEach(function (k) { fields[k] = $('f-' + k); });
 
 var currentPreset = 'weekly';
-var currentSub = null;
 var toastTimer = null;
 
 function gaEvent(name, params) {
@@ -777,14 +951,15 @@ function writeFields(values) {
 function loadStore() {
   try {
     var raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return { fields: null, templates: [], preset: null };
+    if (!raw) return { fields: null, templates: [], preset: null, chips: null };
     var data = JSON.parse(raw);
     return {
       fields: data && data.fields ? data.fields : null,
       templates: Array.isArray(data && data.templates) ? data.templates : [],
-      preset: data && data.preset ? data.preset : null
+      preset: data && data.preset ? data.preset : null,
+      chips: data && data.chips && typeof data.chips === 'object' ? data.chips : null
     };
-  } catch (e) { return { fields: null, templates: [], preset: null }; }
+  } catch (e) { return { fields: null, templates: [], preset: null, chips: null }; }
 }
 
 function saveStore() {
@@ -792,7 +967,8 @@ function saveStore() {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       fields: readFields(),
       templates: loadStore().templates,
-      preset: currentPreset
+      preset: currentPreset,
+      chips: CHIPS
     }));
   } catch (e) { /* storage full or blocked: the page still works */ }
 }
@@ -803,6 +979,7 @@ function saveTemplates(templates) {
     data.templates = templates;
     data.fields = readFields();
     data.preset = currentPreset;
+    data.chips = CHIPS;
     localStorage.setItem(STORE_KEY, JSON.stringify(data));
   } catch (e) { /* storage full or blocked: the page still works */ }
 }
@@ -818,59 +995,97 @@ function countBrackets(values) {
   return total;
 }
 
+/* ---------- chips (톤·길이·형식) ----------
+   The three chip rows are the only settings a first-time visitor has to touch.
+   Each one adds one line to the prompt instead of another text box. */
+var CHIPS = { tone: 'polite', length: 'normal', format: 'bullet' };
+var CHIP_GROUPS = ['tone', 'length', 'format'];
+
+function chipLine(group) {
+  var v = CHIPS[group];
+  return v ? (t(group + '.line.' + v) || '') : '';
+}
+
+function paintChips() {
+  CHIP_GROUPS.forEach(function (group) {
+    document.querySelectorAll('[data-' + group + ']').forEach(function (btn) {
+      var on = btn.getAttribute('data-' + group) === CHIPS[group];
+      btn.classList.toggle('chip--on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+
+/* The five fields still build the prompt, in the order a model reads best:
+   role → context → task → format → tone/length → rules. */
 function buildPrompt(values) {
   var parts = [];
-  FIELDS.forEach(function (k) {
-    if (values[k]) parts.push('## ' + FIELD_LABELS[k] + '\n' + values[k]);
-  });
+  var L = FIELD_LABELS;
+  if (values.role) { parts.push('## ' + L.role + '\n' + values.role); }
+  if (values.context) { parts.push('## ' + L.context + '\n' + values.context); }
+  if (values.task) { parts.push('## ' + L.task + '\n' + values.task); }
+  var fmt = [];
+  if (values.format) { fmt.push(values.format); }
+  var fl = chipLine('format');
+  if (fl) { fmt.push('- ' + fl); }
+  if (fmt.length) { parts.push('## ' + L.format + '\n' + fmt.join('\n')); }
+  var tl = [];
+  if (chipLine('tone')) { tl.push(chipLine('tone')); }
+  if (chipLine('length')) { tl.push(chipLine('length')); }
+  if (tl.length) { parts.push('## ' + t('sec.toneLength') + '\n' + tl.join('\n')); }
+  if (values.rules) { parts.push('## ' + L.rules + '\n' + values.rules); }
   return parts.join('\n\n');
 }
 
+/* What the prompt will really carry: the visitor's own text, or the preset's
+   bracketed slot so the [ ] warning still points at something. */
+function effectiveValues() {
+  var v = readFields();
+  var p = PRESETS[currentPreset];
+  if (p && !v.context) { v.context = p.context || ''; }
+  return v;
+}
+
 function render() {
-  var values = readFields();
-  $('preview').textContent = buildPrompt(values);
+  var values = effectiveValues();
+  var text = buildPrompt(values);
+  $('preview').textContent = text;
 
-  var filled = FIELDS.filter(function (k) { return !!values[k]; }).length;
-  var empty = FIELDS.filter(function (k) { return !values[k]; });
-  $('qualityCount').textContent = t('quality.count', { n: filled });
-  $('qualityFill').style.width = (filled / 5 * 100) + '%';
-  $('qualityNote').textContent = filled === 5 ? t('quality.full') : t('quality.partial');
-
-  var warns = [];
-  if (empty.length) {
-    warns.push(t('quality.empty', { fields: empty.map(function (k) { return FIELD_LABELS[k]; }).join(', ') }));
-    warns.push(!values.role || !values.task ? t('quality.tipRole') : t('quality.tipMore'));
-  }
   var left = countBrackets(values);
-  if (left) warns.push(left === 1 ? t('quality.bracketsOne') : t('quality.bracketsMany', { n: left }));
-  $('qualityWarn').textContent = warns.join(' ');
+  var qc = $('qualityCount');
+  qc.textContent = left ? t('quality.draft') : t('quality.ready');
+  qc.classList.toggle('is-draft', !!left);
+  $('qualityWarn').textContent = left
+    ? (left === 1 ? t('quality.bracketsOne') : t('quality.bracketsMany', { n: left }))
+    : '';
   saveStore();
 }
 
-function applyPreset(id, subId) {
-  var p = PRESETS[id];
-  if (!p) return;
-  currentPreset = id;
-  currentSub = subId || null;
-  var values = { role: p.role, context: p.context || '', task: p.task, format: p.format, rules: p.rules };
-  if (subId && p.subs && p.subs[subId]) {
-    var sub = p.subs[subId];
-    values.task = sub.task || values.task;
-    values.format = sub.format || values.format;
-    values.rules = sub.rules || values.rules;
-  }
-  writeFields(values);
+function paintPresets() {
   document.querySelectorAll('[data-preset]').forEach(function (btn) {
-    var on = btn.getAttribute('data-preset') === id;
+    var on = btn.getAttribute('data-preset') === currentPreset;
     btn.classList.toggle('chip--on', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  $('mailSubs').hidden = id !== 'mail';
-  document.querySelectorAll('[data-sub]').forEach(function (btn) {
-    var on = btn.getAttribute('data-sub') === currentSub;
-    btn.classList.toggle('chip--on', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
+}
+
+/* One press: the preset fills role/task/format/rules, sets the three chips it
+   works best with, retitles the content box and empties it — the visitor only
+   has to paste what they are working on. */
+function applyPreset(id) {
+  var p = PRESETS[id];
+  if (!p) { return; }
+  currentPreset = id;
+  CHIPS.tone = p.tone || 'polite';
+  CHIPS.length = p.length || 'normal';
+  CHIPS.format = p.formatChip || '';
+  writeFields({ role: p.role, context: '', task: p.task, format: p.format, rules: p.rules });
+  var box = $('f-context');
+  box.value = '';
+  box.placeholder = p.ph || t('content.ph');
+  $('contentLabel').textContent = p.contentLabel || t('content.label');
+  paintPresets();
+  paintChips();
   render();
 }
 
@@ -910,6 +1125,8 @@ function shareUrl() {
   FIELDS.forEach(function (k) {
     if (values[k]) params.set(HASH_KEYS[k], values[k]);
   });
+  params.set('x', [CHIPS.tone, CHIPS.length, CHIPS.format].join(','));
+  if (currentPreset) { params.set('ps', currentPreset); }
   var hash = params.toString();
   return location.origin + location.pathname + (hash ? '#' + hash : '');
 }
@@ -925,6 +1142,13 @@ function readHash() {
       out[k] = v || '';
       if (v) found = true;
     });
+    var ps = params.get('ps');
+    if (ps) { out.preset = ps; }
+    var x = params.get('x');
+    if (x) {
+      var parts = x.split(',');
+      out.chips = { tone: parts[0] || '', length: parts[1] || '', format: parts[2] || '' };
+    }
     return found ? out : null;
   } catch (e) { return null; }
 }
@@ -945,6 +1169,7 @@ function renderTemplates() {
     load.textContent = t('tpl.load');
     load.addEventListener('click', function () {
       writeFields(tpl.fields || {});
+      applyChips(tpl.chips);
       render();
       showToast(t('toast.loaded'));
     });
@@ -965,6 +1190,21 @@ function renderTemplates() {
   });
 }
 
+function paintContentBox() {
+  var p = PRESETS[currentPreset];
+  var box = $('f-context');
+  box.placeholder = (p && p.ph) || t('content.ph');
+  $('contentLabel').textContent = (p && p.contentLabel) || t('content.label');
+}
+
+function applyChips(c) {
+  if (!c) { return; }
+  CHIP_GROUPS.forEach(function (g) {
+    if (c[g] !== undefined && c[g] !== null && c[g] !== '') { CHIPS[g] = c[g]; }
+  });
+  paintChips();
+}
+
 function init() {
   /* Wire inputs. */
   FIELDS.forEach(function (k) {
@@ -973,22 +1213,29 @@ function init() {
 
   document.querySelectorAll('[data-preset]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyPreset(btn.getAttribute('data-preset'), null);
+      applyPreset(btn.getAttribute('data-preset'));
       gaEvent('preset_select', { preset: btn.getAttribute('data-preset') });
     });
   });
 
-  document.querySelectorAll('[data-sub]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      applyPreset('mail', btn.getAttribute('data-sub'));
-      gaEvent('preset_select', { preset: 'mail_' + btn.getAttribute('data-sub') });
+  /* The three chip rows write one line each into the prompt. */
+  CHIP_GROUPS.forEach(function (group) {
+    document.querySelectorAll('[data-' + group + ']').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        CHIPS[group] = btn.getAttribute('data-' + group);
+        paintChips();
+        render();
+        gaEvent('chip_select', { group: group, value: CHIPS[group] });
+      });
     });
   });
 
   document.querySelectorAll('[data-example]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var k = btn.getAttribute('data-example');
-      fields[k].value = EXAMPLE[k];
+      var p = PRESETS[currentPreset];
+      /* the content box gets the current preset's own sample text */
+      fields[k].value = (k === 'context' && p && p.sample) ? p.sample : EXAMPLE[k];
       render();
     });
   });
@@ -1011,7 +1258,7 @@ function init() {
     var templates = loadStore().templates;
     var label = PRESETS[currentPreset] ? PRESETS[currentPreset].label : t('save.labelDefault');
     var name = label + ' ' + (templates.length + 1);
-    templates.push({ name: name, fields: readFields(), savedAt: new Date().toISOString().slice(0, 10) });
+    templates.push({ name: name, fields: readFields(), chips: CHIPS, savedAt: new Date().toISOString().slice(0, 10) });
     saveTemplates(templates);
     renderTemplates();
     showToast(t('toast.saved'));
@@ -1069,6 +1316,9 @@ function init() {
   $('dailyBtn').addEventListener('click', function () {
     var today = todayPrompt();
     writeFields({ role: today.role, context: today.context, task: today.task, format: today.format, rules: today.rules });
+    currentPreset = '';
+    paintPresets();
+    paintContentBox();
     render();
     gaEvent('daily_open', { daily: today.label });
     showToast(t('toast.dailyFilled'));
@@ -1079,19 +1329,20 @@ function init() {
   var stored = loadStore();
   if (fromHash) {
     writeFields(fromHash);
+    if (fromHash.preset && PRESETS[fromHash.preset]) { currentPreset = fromHash.preset; }
+    applyChips(fromHash.chips);
+    paintPresets();
+    paintContentBox();
     render();
   } else if (stored.fields && FIELDS.some(function (k) { return stored.fields[k]; })) {
     writeFields(stored.fields);
-    if (stored.preset && PRESETS[stored.preset]) currentPreset = stored.preset;
-    document.querySelectorAll('[data-preset]').forEach(function (btn) {
-      var on = btn.getAttribute('data-preset') === currentPreset;
-      btn.classList.toggle('chip--on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    $('mailSubs').hidden = currentPreset !== 'mail';
+    if (stored.preset && PRESETS[stored.preset]) { currentPreset = stored.preset; }
+    applyChips(stored.chips);
+    paintPresets();
+    paintContentBox();
     render();
   } else {
-    applyPreset('weekly', null);
+    applyPreset('summary');
   }
   renderTemplates();
   gaEvent('app_start', { presets: Object.keys(PRESETS).length, daily: DAILY.length });
@@ -1104,9 +1355,10 @@ function init() {
     I18N.onChange(function () {
       useLangData();
       $('dailyDesc').textContent = todayPrompt().desc;
+      paintContentBox();
+      paintChips();
       render();
       renderTemplates();
-      if (currentPreset === 'mail') { $('mailSubs').hidden = false; }
     });
   }
 }

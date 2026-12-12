@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
-<meta name="description" content="개념 정리나 단어장을 붙여넣으면 빈칸 뚫기·4지선다·OX 시험지가 10초 만에 만들어집니다. 풀고 바로 채점, 오답만 다시, A4 인쇄·PDF까지. 로그인 없이 무료.">
+<meta name="description" content="정리 노트를 붙여넣거나 교재 사진을 올리면 빈칸·4지선다·OX 시험지가 바로 만들어집니다. 브라우저 안에서 문제를 만들어 서버로 보내지 않고, 풀고 바로 채점, 오답만 다시, A4 인쇄·PDF까지. 로그인 없이 무료.">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="빈칸 뚫기·객관식 시험지 만들기 — 붙여넣기 10초, 인쇄까지 · MonoMint">
-<meta property="og:description" content="개념 정리나 단어장을 붙여넣으면 빈칸 뚫기·4지선다·OX 시험지가 10초 만에 만들어집니다. 풀고 바로 채점, 오답만 다시, A4 인쇄·PDF까지.">
+<meta property="og:title" content="사진·글 → 시험지 만들기 — 붙여넣기 한 번, 인쇄까지 · MonoMint">
+<meta property="og:description" content="교재 사진이나 정리 노트로 빈칸·4지선다·OX 시험지를 바로 만듭니다. 사진은 브라우저 안에서 글자로 바뀌고, 채점·오답·A4 인쇄까지 한 화면.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="빈칸 뚫기·객관식 시험지 만들기 — 붙여넣기 10초, 인쇄까지 · MonoMint">
-<meta name="twitter:description" content="붙여넣으면 10초 만에 빈칸·4지선다·OX 시험지. 풀고 바로 채점, 오답만 다시, A4 인쇄·PDF까지.">
+<meta name="twitter:title" content="사진·글 → 시험지 만들기 — 붙여넣기 한 번, 인쇄까지 · MonoMint">
+<meta name="twitter:description" content="교재 사진·정리 노트로 빈칸·4지선다·OX 시험지를 바로. 채점·오답만 다시·A4 인쇄까지 한 화면.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
-<title>빈칸 뚫기·객관식 시험지 만들기 (무료) | MonoMint</title>
+<title>사진·글 → 시험지 만들기 (무료) | MonoMint</title>
 <link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/">
 <script type="application/ld+json">
 {
@@ -29,10 +29,10 @@
       "@id": "https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/#app",
       "name": "빈칸·객관식 시험지 생성기",
       "url": "https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/",
-      "description": "개념 정리나 단어장을 붙여넣으면 빈칸·4지선다·OX 시험지가 됩니다. 풀고 바로 채점하고, A4로 인쇄할 수 있는 무료 도구. 입력은 기기에만 저장됩니다.",
+      "description": "정리 노트나 교재 사진으로 빈칸·4지선다·OX 시험지를 만드는 무료 도구. 사진은 브라우저 안에서 글자로 바뀌고, 채점과 A4 인쇄까지 됩니다. 입력은 기기에만 저장됩니다.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any web browser (mobile or desktop)",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -146,6 +146,151 @@
 
   .lede { margin: 12px 0 0; }
   .lede b { color: var(--ink); }
+
+  /* ---------- v1.1.0 — the three steps, as one line you can read at a glance */
+  .em-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .em-steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px 6px 6px;
+    border: 1px solid rgba(56, 242, 199, .28);
+    border-radius: 999px;
+    background: rgba(56, 242, 199, .07);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #dff5ef;
+  }
+  .em-steps li span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--mint-ink);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .em-steps li.em-steps-play {
+    border-color: var(--line);
+    background: transparent;
+    color: #97a29f;
+  }
+  .em-steps li.em-steps-play span { background: rgba(255, 255, 255, .1); color: #97a29f; }
+
+  /* ---------- v1.1.0 — step cards, drop zone, OCR bar ---------- */
+  .step-card { position: relative; }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  .step-head > h2 { margin: 0; }
+  .step-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--mint-ink);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 132px;
+    margin: 0 0 14px;
+    padding: 16px;
+    border: 1.5px dashed rgba(56, 242, 199, .38);
+    border-radius: 16px;
+    background: rgba(56, 242, 199, .05);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .drop:hover, .drop:focus-visible { border-color: rgba(56, 242, 199, .7); background: rgba(56, 242, 199, .09); outline: none; }
+  .drop.is-over { border-color: var(--mint); background: rgba(56, 242, 199, .14); }
+  .drop-ico { width: 30px; height: 30px; color: var(--mint); margin-bottom: 4px; }
+  .drop b { font-size: 14px; font-weight: 800; color: #eaf5f1; }
+  .drop span { font-size: 11.5px; color: #98a3a0; }
+  .drop.is-busy { opacity: .6; pointer-events: none; }
+
+  .ocr-bar { margin: -4px 0 14px; }
+  .ocr-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+  }
+  .ocr-track i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--mint);
+    transition: width .2s ease;
+  }
+  .ocr-msg { margin: 7px 0 0; font-size: 12px; color: #b3bebb; }
+  .ocr-msg b { color: var(--mint); font-variant-numeric: tabular-nums; }
+
+  .or-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-size: 11px;
+    color: var(--dim);
+  }
+  .or-line::before, .or-line::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .ai-note { margin: 8px 0 0; color: #98a3a0; font-size: 11px; }
+  .ai-note.is-on { color: var(--mint); }
+
+  details.adv {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0 13px;
+    background: rgba(255, 255, 255, .02);
+  }
+  details.adv > summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--mm-tap);
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #c8d2cf;
+    list-style: none;
+  }
+  details.adv > summary::-webkit-details-marker { display: none; }
+  details.adv > summary::before { content: "▸"; margin-right: 8px; color: var(--mint); }
+  details.adv[open] > summary::before { content: "▾"; }
+  details.adv .checks { margin-bottom: 14px; }
 
   section { margin-top: 28px; }
   section > h2 { margin: 0 0 8px; }
@@ -579,7 +724,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.0.0</span>
+      <span class="mm-pill">v1.1.0</span>
       <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -590,23 +735,48 @@
 <main id="main">
 
   <section class="em-head">
-    <p class="em-eyebrow" data-i18n="eyebrow">EXAM MAKER · 빈칸·객관식</p>
-    <h1 class="mm-h1" data-i18n-html="h1">붙여넣기 10초,<br><span>시험지 한 장</span></h1>
+    <p class="em-eyebrow" data-i18n="eyebrow">EXAM MAKER · 사진·글 → 시험지</p>
+    <h1 class="mm-h1" data-i18n-html="h1">사진 한 장,<br><span>시험지 한 장</span></h1>
     <p class="lede mm-body" data-i18n-html="lede">
-      개념 정리나 단어장을 붙여넣으면 10초 만에 <b>빈칸 뚫기·4지선다·OX 시험지</b>가 됩니다.
-      풀고 바로 채점, 오답만 다시, A4 인쇄·PDF까지. 로그인도 서버도 없습니다.
+      정리 노트를 붙여넣거나 교재 사진을 올리면 <b>빈칸·4지선다·OX 시험지</b>가 바로 만들어집니다.
+      문제는 이 브라우저 안에서 만들어져 서버로 가지 않습니다 — <b>토큰 0원</b>.
     </p>
+    <ol class="em-steps" aria-hidden="true">
+      <li><span>1</span><b data-i18n="steps.1">사진·글 넣기</b></li>
+      <li><span>2</span><b data-i18n="steps.2">시험지 받기</b></li>
+      <li class="em-steps-play"><span>3</span><b data-i18n="steps.3">풀고 채점</b></li>
+    </ol>
   </section>
 
-  <section class="card" aria-label="자료 입력" data-i18n-aria-label="src.aria">
-    <h2 class="mm-h2" data-i18n="src.title">① 자료 붙여넣기</h2>
-    <p class="sec-note" data-i18n-html="src.note">한 줄에 하나씩, <code>용어-설명</code>으로 적습니다. <code>-</code> <code>:</code> <code>|</code> 중 아무거나 써도 됩니다. <code>**단어**</code>로 감싸면 그 단어가 정답이 됩니다.</p>
+  <section class="card step-card" id="step1" aria-label="1단계 — 노트 넣기" data-i18n-aria-label="step1.aria">
+    <div class="step-head">
+      <span class="step-n" aria-hidden="true">1</span>
+      <h2 class="mm-h2" data-i18n="step1.title">노트나 교재 사진을 넣으세요</h2>
+    </div>
+
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="사진 올리기 — 누르거나 끌어다 놓거나 Ctrl+V" data-i18n-aria-label="drop.aria">
+      <svg class="drop-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3.5 8.5h3l1.5-2h8l1.5 2h3v11h-17z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="12" cy="13.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <b data-i18n="drop.title">사진 올리기</b>
+      <span data-i18n="drop.sub">누르거나, 끌어다 놓거나, Ctrl+V로 붙여넣기</span>
+    </div>
+    <input type="file" id="ocrFile" accept="image/*" multiple hidden>
+
+    <div class="ocr-bar" id="ocrBar" hidden>
+      <div class="ocr-track" aria-hidden="true"><i id="ocrFill"></i></div>
+      <p class="ocr-msg"><b id="ocrPct">0%</b> <span id="ocrMsg">사진에서 글자를 읽는 중…</span></p>
+    </div>
+
+    <p class="or-line" aria-hidden="true"><span data-i18n="or.line">또는 글을 직접 붙여넣기</span></p>
+
     <label class="skip" for="src" data-i18n="src.label">자료 입력</label>
-    <textarea id="src" rows="8" placeholder="예) 훈민정음-1443년 세종이 만든 **글자**" data-i18n-placeholder="src.placeholder"></textarea>
+    <textarea id="src" rows="7" placeholder="정리 노트를 그대로 붙여넣으세요. 한 줄에 하나씩 ‘용어 - 설명’이면 더 정확한 문제가 나옵니다." data-i18n-placeholder="src.placeholder"></textarea>
     <div class="row">
       <button id="sampleBtn" class="mm-btn mm-btn--ghost mm-btn--chip" type="button" data-i18n="src.sample">예시 자료 넣기</button>
       <span class="spacer"></span>
-      <span id="lineCount" class="mm-cap" aria-live="polite" data-i18n="src.lines">0줄</span>
+      <span id="lineCount" class="mm-cap" aria-live="polite">0줄</span>
     </div>
     <details class="fmt">
       <summary data-i18n="src.fmtSummary">입력 형식 자세히</summary>
@@ -614,27 +784,19 @@
         <li><code>용어 - 설명</code> · <code>용어: 설명</code> · <code>용어 | 설명</code> — 앞이 용어(정답), 뒤가 설명입니다.</li>
         <li><code>**단어**</code> 또는 <code>[[단어]]</code>로 감싼 말이 정답이 됩니다.</li>
         <li>구분자 없는 문장은 <b>빈칸 채우기에서만</b> 쓰입니다. 문장에서 가장 긴 낱말을 정답으로 잡습니다.</li>
-        <li>빈 줄은 무시하고, 최대 200줄·50,000자까지 받습니다.</li>
+        <li>사진은 브라우저 안에서 글자로 바뀝니다(OCR). 빈 줄은 무시하고, 최대 200줄·50,000자까지 받습니다.</li>
       </ul>
     </details>
-    <p class="warn mm-cap" data-i18n="src.warn">기출문제 원문·교재 본문은 넣지 마세요. 입력값은 이 브라우저에만 남습니다.</p>
+    <p class="warn mm-cap" data-i18n="src.warn">기출문제 원문·교재 본문은 넣지 마세요. 사진과 글은 이 브라우저 안에서만 처리되고 전송되지 않습니다.</p>
   </section>
 
-  <section class="chips-wrap" aria-label="프리셋 선택" data-i18n-aria-label="presets.aria">
-    <h2 class="mm-h2" data-i18n="presets.title">② 프리셋</h2>
-    <p class="sec-note" data-i18n="presets.desc">골라서 바로 시험지를 만들어 보세요. 모드·문제 수·예시 자료가 한 번에 채워집니다.</p>
-    <div class="chips" id="presetChips" role="group" aria-label="프리셋" data-i18n-aria-label="presets.aria">
-      <button class="chip" type="button" data-preset="0" aria-pressed="false" data-i18n="preset.0">한국사·수능 개념</button>
-      <button class="chip" type="button" data-preset="1" aria-pressed="false" data-i18n="preset.1">영어 단어·숙어</button>
-      <button class="chip" type="button" data-preset="2" aria-pressed="false" data-i18n="preset.2">IT·자격증 OX</button>
-      <button class="chip" type="button" data-preset="3" aria-pressed="false" data-i18n="preset.3">회의·매뉴얼 점검</button>
-      <button class="chip" type="button" data-preset="4" aria-pressed="false" data-i18n="preset.4">중·고등 단원 정리</button>
+  <section class="card step-card" id="step2" aria-label="2단계 — 시험지 만들기" data-i18n-aria-label="step2.aria">
+    <div class="step-head">
+      <span class="step-n" aria-hidden="true">2</span>
+      <h2 class="mm-h2" data-i18n="step2.title">종류와 문제 수만 고르면 끝</h2>
     </div>
-  </section>
 
-  <section class="card settings" aria-label="시험지 설정" data-i18n-aria-label="settings.aria">
-    <h2 class="mm-h2" data-i18n="settings.title">③ 시험지 설정</h2>
-    <span class="seg-label" id="modeLabel" data-i18n="settings.mode">생성 모드</span>
+    <span class="seg-label" id="modeLabel" data-i18n="settings.mode">시험지 종류</span>
     <div class="chips" role="group" aria-labelledby="modeLabel" id="modeChips">
       <button class="chip" type="button" data-mode="blank" aria-pressed="true" data-i18n="mode.blank">빈칸 채우기</button>
       <button class="chip" type="button" data-mode="mcq" aria-pressed="false" data-i18n="mode.mcq">4지선다</button>
@@ -646,19 +808,33 @@
       <button class="chip" type="button" data-count="20" aria-pressed="false" data-i18n="count.20">20문제</button>
       <button class="chip" type="button" data-count="all" aria-pressed="false" data-i18n="count.all">전체</button>
     </div>
-    <div class="checks">
-      <label class="check"><input type="checkbox" id="optShuffle" checked> <span data-i18n="opt.shuffle">순서 섞기</span></label>
-      <label class="check"><input type="checkbox" id="optHint" checked> <span data-i18n="opt.hint">빈칸 초성 힌트</span></label>
-      <label class="check"><input type="checkbox" id="optAnswerKey" checked> <span data-i18n="opt.answerKey">정답지 포함</span></label>
-    </div>
-  </section>
 
-  <button id="makeBtn" class="mm-btn make-btn" type="button" data-i18n="btn.make">시험지 만들기</button>
-  <p id="makeMsg" class="make-msg mm-cap" role="status"></p>
-  <div id="makeNotice" class="notice" hidden>
-    <p id="makeNoticeText" style="margin:0"></p>
-    <button id="switchOxBtn" class="mm-btn mm-btn--ghost" type="button" data-i18n="notice.switchOx">OX로 만들기</button>
-  </div>
+    <button id="makeBtn" class="mm-btn make-btn" type="button" data-i18n="btn.make">시험지 만들기</button>
+    <p id="makeMsg" class="make-msg mm-cap" role="status"></p>
+    <p id="aiNote" class="ai-note mm-cap" data-i18n="ai.hint">Chrome 내장 AI가 있으면 문제가 더 자연스러워집니다. 없으면 규칙 기반으로 바로 만듭니다.</p>
+    <div id="makeNotice" class="notice" hidden>
+      <p id="makeNoticeText" style="margin:0"></p>
+      <button id="switchOxBtn" class="mm-btn mm-btn--ghost" type="button" data-i18n="notice.switchOx">OX로 만들기</button>
+    </div>
+
+    <details class="adv" id="advSettings">
+      <summary data-i18n="adv.summary">고급 설정 — 예시 자료·순서 섞기·힌트·정답지</summary>
+      <span class="seg-label" data-i18n="presets.title">예시 자료</span>
+      <p class="sec-note" data-i18n="presets.desc">골라서 바로 시험지를 만들어 보세요. 모드·문제 수·예시 자료가 한 번에 채워집니다.</p>
+      <div class="chips" id="presetChips" role="group" aria-label="프리셋" data-i18n-aria-label="presets.aria">
+        <button class="chip" type="button" data-preset="0" aria-pressed="false" data-i18n="preset.0">한국사·수능 개념</button>
+        <button class="chip" type="button" data-preset="1" aria-pressed="false" data-i18n="preset.1">영어 단어·숙어</button>
+        <button class="chip" type="button" data-preset="2" aria-pressed="false" data-i18n="preset.2">IT·자격증 OX</button>
+        <button class="chip" type="button" data-preset="3" aria-pressed="false" data-i18n="preset.3">회의·매뉴얼 점검</button>
+        <button class="chip" type="button" data-preset="4" aria-pressed="false" data-i18n="preset.4">중·고등 단원 정리</button>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="optShuffle" checked> <span data-i18n="opt.shuffle">순서 섞기</span></label>
+        <label class="check"><input type="checkbox" id="optHint" checked> <span data-i18n="opt.hint">빈칸 초성 힌트</span></label>
+        <label class="check"><input type="checkbox" id="optAnswerKey" checked> <span data-i18n="opt.answerKey">정답지 포함</span></label>
+      </div>
+    </details>
+  </section>
 
   <section id="sheetWrap" hidden aria-label="시험지" data-i18n-aria-label="sheet.aria">
     <div class="sheet-head">
@@ -711,7 +887,7 @@
     <h2 class="mm-h2" data-i18n="tools.title">함께 쓰는 도구</h2>
     <div class="tool-grid">
       <a class="tool-card mm-card" href="../../apps/05-prompt-builder/">
-        <b data-i18n="tools.pb">AI 프롬프트 조립기</b>
+        <b data-i18n="tools.pb">AI 프롬프트 제조기</b>
         <span data-i18n="tools.pbDesc">공부할 내용을 다섯 칸 프롬프트로 조립해 AI에게 물어봅니다.</span>
       </a>
       <a class="tool-card mm-card" href="../../apps/02-salary-2027/">
@@ -731,7 +907,7 @@
 
 <footer class="mm-foot">
   <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음</p>
-  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 시험지 생성기 v1.0.0 · 입력은 이 기기에만 저장됩니다.</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 시험지 생성기 v1.1.0 · 사진·글은 이 브라우저에서만 처리됩니다.</p>
   <p class="mm-foot-links">
     <a href="guide.html" data-i18n="foot.guide">가이드·활용 예시</a>
     <span aria-hidden="true">·</span>
@@ -745,7 +921,7 @@
 
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="i18n.js?v=1.0.0"></script>
+<script src="i18n.js?v=1.1.0"></script>
 <script src="../../assets/i18n.js?v=1.9.1"></script>
 <script>
 'use strict';
@@ -953,10 +1129,30 @@ function pickAnswerWord(sentence) {
   return { word: best, raw: bestRaw };
 }
 
+/* A photographed page comes back as long paragraphs, not one item per line.
+   A line over 90 characters is split at sentence endings so each sentence can
+   become its own question. */
+function expandLines(src) {
+  var out = [];
+  String(src).split(/\r?\n/).forEach(function (line) {
+    var line2 = line.trim();
+    if (!line2) { return; }
+    if (line2.length > 90 && /[.!?。]/.test(line2)) {
+      line2.replace(/([.!?。])\s+/g, '$1\u0001').split('\u0001').forEach(function (sent) {
+        var x = sent.trim();
+        if (x.length > 3) { out.push(x); }
+      });
+    } else {
+      out.push(line2);
+    }
+  });
+  return out;
+}
+
 function parseSource(text) {
   var items = [];
   var src = String(text || '').slice(0, MAX_CHARS);
-  var lines = src.split(/\r?\n/);
+  var lines = expandLines(src);
   for (var i = 0; i < lines.length && items.length < MAX_ITEMS; i++) {
     var line = lines[i].trim();
     if (!line) continue;
@@ -1080,6 +1276,237 @@ function setPresetPressed(idx) {
   currentPreset = idx;
 }
 
+/* ---------- v1.1.0 — 사진 → 글자 (OCR) ----------
+   Tesseract.js runs in this tab (WebAssembly). The photo never leaves the
+   browser; only the OCR engine itself comes from a public CDN, loaded the first
+   time a photo is used so the page stays light. */
+var TESS_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+var tessPromise = null;
+var ocrBusy = false;
+
+function loadTesseract() {
+  if (window.Tesseract) { return Promise.resolve(window.Tesseract); }
+  if (tessPromise) { return tessPromise; }
+  tessPromise = new Promise(function (resolve, reject) {
+    var s = document.createElement('script');
+    s.src = TESS_CDN;
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.onload = function () {
+      if (window.Tesseract) { resolve(window.Tesseract); } else { reject(new Error('tesseract')); }
+    };
+    s.onerror = function () { reject(new Error('tesseract')); };
+    document.head.appendChild(s);
+  });
+  return tessPromise;
+}
+
+function setOcr(pct, msg, on) {
+  var bar = $('ocrBar');
+  if (!bar) { return; }
+  bar.hidden = !on;
+  if (!on) { return; }
+  $('ocrFill').style.width = Math.max(2, Math.min(100, pct)) + '%';
+  $('ocrPct').textContent = Math.round(pct) + '%';
+  if (msg) { $('ocrMsg').textContent = msg; }
+}
+
+/* A phone photo is 4–12 MB; the OCR only needs about 1600px of it. Shrinking
+   first keeps a ten-second job at three. */
+function shrinkImage(file) {
+  return new Promise(function (resolve) {
+    var url = null;
+    try {
+      url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var max = 1600;
+        var w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h || (w <= max && h <= max)) { URL.revokeObjectURL(url); resolve(file); return; }
+        var k = max / Math.max(w, h);
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * k);
+        c.height = Math.round(h * k);
+        var ctx = c.getContext('2d');
+        if (!ctx) { URL.revokeObjectURL(url); resolve(file); return; }
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) { URL.revokeObjectURL(url); resolve(b || file); }, 'image/jpeg', 0.92);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    } catch (e) {
+      if (url) { try { URL.revokeObjectURL(url); } catch (_) {} }
+      resolve(file);
+    }
+  });
+}
+
+function cleanOcr(text) {
+  return String(text || '')
+    .replace(/\r/g, '')
+    .split('\n')
+    .map(function (line) { return line.replace(/[ \t]+/g, ' ').trim(); })
+    .filter(function (line) { return line.length > 1; })
+    .join('\n');
+}
+
+function insertOcrText(text) {
+  var el = $('src');
+  var cur = el.value.trim();
+  el.value = (cur ? cur + '\n' : '') + text;
+  updateLineCount();
+  setPresetPressed(-1);
+  saveDraft();
+}
+
+function handleImages(files) {
+  var list = [];
+  for (var i = 0; i < files.length; i++) {
+    if (files[i] && /^image\//.test(files[i].type || '')) { list.push(files[i]); }
+  }
+  if (!list.length || ocrBusy) { return; }
+  ocrBusy = true;
+  var drop = $('drop');
+  if (drop) { drop.classList.add('is-busy'); }
+  var got = [];
+  var chain = Promise.resolve();
+  list.forEach(function (file, idx) {
+    chain = chain.then(function () {
+      var label = { n: idx + 1, total: list.length };
+      setOcr(1, t('ocr.reading', label), true);
+      return shrinkImage(file)
+        .then(function (blob) {
+          return loadTesseract().then(function (T) {
+            return T.recognize(blob, 'kor+eng', {
+              logger: function (m) {
+                if (!m) { return; }
+                if (m.status === 'recognizing text') {
+                  setOcr(Math.round((m.progress || 0) * 100), t('ocr.reading', label), true);
+                } else if (m.status) {
+                  setOcr(1, t('ocr.loading'), true);
+                }
+              }
+            });
+          });
+        })
+        .then(function (res) {
+          var txt = cleanOcr(res && res.data ? res.data.text : '');
+          if (txt) { got.push(txt); }
+        })
+        .catch(function () { /* one unreadable photo must not stop the next */ });
+    });
+  });
+  chain.then(function () {
+    ocrBusy = false;
+    if (drop) { drop.classList.remove('is-busy'); }
+    var text = got.filter(Boolean).join('\n');
+    if (!text) {
+      setOcr(0, t('ocr.failed'), true);
+      setTimeout(function () { setOcr(0, '', false); }, 6000);
+      return;
+    }
+    insertOcrText(text);
+    var lines = text.split('\n').filter(function (l) { return l.trim(); }).length;
+    setOcr(100, t('ocr.done', { n: lines }), true);
+    setTimeout(function () { setOcr(0, '', false); }, 2800);
+    /* photo in, exam out — no third tap */
+    if (lines >= 3) { generate({ auto: true }); }
+  });
+}
+
+/* ---------- v1.1.0 — Chrome 내장 AI (있으면) ----------
+   Chrome 138+ ships a small on-device model (window.LanguageModel / window.ai).
+   We only use it when it is already installed ('readily'); we never start a
+   download behind the visitor's back. Every browser without it — Safari, every
+   phone browser, an old Chrome — simply keeps the rule-based generator, so the
+   tool works the same everywhere, with no error and no network call. */
+var aiSource = '';
+var aiItems = null;
+var aiBusy = false;
+
+function builtInAI() {
+  if (window.LanguageModel && typeof window.LanguageModel.create === 'function') { return window.LanguageModel; }
+  if (window.ai && window.ai.languageModel && typeof window.ai.languageModel.create === 'function') {
+    return window.ai.languageModel;
+  }
+  return null;
+}
+
+function aiAvailability() {
+  var LM = builtInAI();
+  if (!LM) { return Promise.resolve('no'); }
+  try {
+    if (typeof LM.availability === 'function') {
+      return Promise.resolve(LM.availability()).catch(function () { return 'no'; });
+    }
+    if (typeof LM.capabilities === 'function') {
+      return Promise.resolve(LM.capabilities())
+        .then(function (c) { return (c && c.available) || 'no'; })
+        .catch(function () { return 'no'; });
+    }
+  } catch (e) { /* an older shape: treat as unsupported */ }
+  return Promise.resolve('no');
+}
+
+function parseAiPairs(out) {
+  var pairs = [];
+  String(out || '').split(/\r?\n/).forEach(function (line) {
+    var m = line.match(/^\s*(?:[-*•]|\d+[.)])?\s*(.+?)\s*[|:：]\s*(.+?)\s*$/);
+    if (!m) { return; }
+    var term = m[1].replace(/["'`「」『』]/g, '').trim();
+    var desc = m[2].replace(/["'`「」『』]/g, '').trim();
+    if (term.length < 1 || term.length > 40 || desc.length < 4) { return; }
+    pairs.push({ term: term, desc: desc, answer: term, hasWord: false, sentence: false, raw: term + ' - ' + desc });
+  });
+  return pairs.slice(0, 20);
+}
+
+function aiPairs(text) {
+  var LM = builtInAI();
+  if (!LM) { return Promise.resolve(null); }
+  var prompt = '다음 글에서 시험 문제로 낼 핵심 개념을 뽑아. 출력은 한 줄에 "용어|설명" 형식만, 최대 12줄. 설명은 한 문장, 다른 말은 쓰지 마.\n\n' + String(text).slice(0, 4000);
+  return Promise.resolve()
+    .then(function () { return LM.create(); })
+    .then(function (session) {
+      var done = function () { try { if (session && session.destroy) { session.destroy(); } } catch (e) {} };
+      return Promise.race([
+        Promise.resolve(session.prompt(prompt)),
+        new Promise(function (resolve) { setTimeout(function () { resolve(''); }, 15000); })
+      ]).then(function (out) { done(); return parseAiPairs(out); })
+        .catch(function () { done(); return null; });
+    })
+    .catch(function () { return null; });
+}
+
+/* The rule-based exam appears at once; if the browser has its own model, the
+   paper is quietly rebuilt with better pairs a few seconds later. */
+function maybeUpgradeWithAI(source) {
+  if (aiBusy || !source || source.length < 80) { return; }
+  aiBusy = true;
+  aiAvailability().then(function (avail) {
+    if (avail !== 'readily' && avail !== 'available') { aiBusy = false; return; }
+    if (aiSource === source && aiItems) { aiBusy = false; return; }
+    var note = $('aiNote');
+    if (note) { note.hidden = false; note.classList.add('is-on'); note.textContent = t('ai.working'); }
+    aiPairs(source).then(function (pairs) {
+      aiBusy = false;
+      if (!pairs || pairs.length < 3) {
+        if (note) { note.classList.remove('is-on'); note.textContent = t('ai.none'); }
+        return;
+      }
+      aiSource = source;
+      aiItems = pairs;
+      if (note) { note.textContent = t('ai.done', { n: pairs.length }); }
+      generate({ ai: true });
+    });
+  }).catch(function () { aiBusy = false; });
+}
+
+function sourceItems(source) {
+  if (aiItems && aiSource === source) { return aiItems; }
+  return parseSource(source);
+}
+
 /* ---------- exam generation (seeded: same source + settings = same exam) ---------- */
 function makeMsg(text, isErr) {
   var el = $('makeMsg');
@@ -1095,7 +1522,7 @@ function generate(opts) {
   readSettingsFromUI();
   hideNotice();
   var source = $('src').value;
-  var items = parseSource(source);
+  var items = sourceItems(source);
   if (items.length === 0) {
     makeMsg(t('msg.needSource'), true);
     return false;
@@ -1179,6 +1606,9 @@ function generate(opts) {
     count: questions.length,
     preset: currentPreset >= 0 ? (PRESETS[currentPreset] ? PRESETS[currentPreset].name : String(currentPreset)) : 'none'
   });
+  /* the first pass is instant and rule-based; a browser with its own model
+     upgrades the same paper a few seconds later */
+  if (!opts || !opts.ai) { maybeUpgradeWithAI(source); }
   return true;
 }
 
@@ -1683,6 +2113,7 @@ function renderPaperHead() {
   $('paperTitle').textContent = title;
 }
 
+updateLineCount();
 $('src').addEventListener('input', function () {
   updateLineCount();
   setPresetPressed(-1);
@@ -1692,6 +2123,57 @@ $('sheetTitle').addEventListener('input', function () {
   renderPaperHead();
   saveDraft();
 });
+/* Photo in: picker, drag & drop, or Ctrl+V (a screenshot pasted straight in). */
+(function () {
+  var drop = $('drop');
+  var input = $('ocrFile');
+  if (!drop || !input) { return; }
+  drop.addEventListener('click', function (e) {
+    if (e.target === input) { return; }
+    input.click();
+  });
+  drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      input.click();
+    }
+  });
+  input.addEventListener('change', function () {
+    if (input.files && input.files.length) { handleImages(input.files); }
+    input.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) {
+      e.preventDefault();
+      drop.classList.add('is-over');
+    });
+  });
+  ['dragleave', 'dragend', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function () { drop.classList.remove('is-over'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault();
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      handleImages(e.dataTransfer.files);
+    }
+  });
+  /* Ctrl+V anywhere on the page: an image is taken, text still lands in the box */
+  document.addEventListener('paste', function (e) {
+    var items = (e.clipboardData && e.clipboardData.items) || [];
+    var files = [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].kind === 'file' && /^image\//.test(items[i].type || '')) {
+        var f = items[i].getAsFile();
+        if (f) { files.push(f); }
+      }
+    }
+    if (files.length) {
+      e.preventDefault();
+      handleImages(files);
+    }
+  });
+})();
+
 $('sampleBtn').addEventListener('click', function () {
   applyPreset(currentPreset >= 0 ? currentPreset : 0);
 });

@@ -298,9 +298,38 @@
 
   /* ---------- formatting ---------- */
 
+  /* v1.1.7 — one formatter for every place a number is shown, including the
+     salary box while the slider moves. Intl is the source of truth (ko-KR gives
+     4,500); the regex is only a fallback for a browser without Intl. */
   function comma(n) {
     var v = Math.round(Math.abs(n));
+    try {
+      if (typeof Number.prototype.toLocaleString === 'function') {
+        return Number(v).toLocaleString('ko-KR');
+      }
+    } catch (_) { /* old engine: fall through to the regex */ }
     return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  /* Rewrite the salary box with thousand separators while keeping the caret
+     after the same digit the visitor was typing at. Typing "4500" ends as
+     "4,500" with the caret at the end, not after the comma. */
+  function formatAmountBox() {
+    var el = els.amount;
+    if (!el) { return; }
+    var raw = el.value;
+    var caret = (typeof el.selectionStart === 'number') ? el.selectionStart : raw.length;
+    var digitsLeft = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
+    var digits = raw.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+    var shown = digits === '' ? '' : comma(parseInt(digits, 10));
+    if (shown === raw) { return; }
+    el.value = shown;
+    var pos = 0, seen = 0;
+    while (pos < shown.length && seen < digitsLeft) {
+      if (/[0-9]/.test(shown.charAt(pos))) { seen++; }
+      pos++;
+    }
+    try { el.setSelectionRange(pos, pos); } catch (_) { /* type=text on a locked field */ }
   }
 
   function won(n) {
@@ -617,6 +646,7 @@
 
     /* -- amount: text box (comma-friendly) and slider stay in sync -- */
     els.amount.addEventListener('input', function () {
+      formatAmountBox();
       var s = readUi();
       var n = toInt(els.amount.value);
       s.amount = clamp(n, toInt(els.amountRange.min), toInt(els.amountRange.max));
@@ -637,7 +667,9 @@
     els.amountRange.addEventListener('input', function () {
       var s = readUi();
       s.amount = clamp(toInt(els.amountRange.value), toInt(els.amountRange.min), toInt(els.amountRange.max));
-      els.amount.value = String(s.amount);
+      /* v1.1.7 — the slider used to write the raw number (4500), which wiped the
+         thousand separators out of the box on every drag. */
+      els.amount.value = comma(s.amount);
       apply(s, { skipInputs: true });
       /* paintInputs would fight the thumb; only the chips need a refresh */
       var annual = s.mode === 'annual' ? s.amount : s.amount * 12;

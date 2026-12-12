@@ -26,7 +26,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE_BASE = "https://monomint-lab.github.io/Monomint.Services/"
@@ -39,13 +39,13 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.0.0"},
-    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.6"},
-    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.6"},
-    {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.1.0"},
-    {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.1.0"},
-    {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.0.0"},
-    {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.0.0"},
+    {"path": "", "label": "/", "pill": "v1.1.0"},
+    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
+    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
+    {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.2.0"},
+    {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.2.0"},
+    {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.0"},
+    {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.1.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -264,6 +264,13 @@ JS_CARDS = r"""
                            text: (el.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 18)});
       }
     }
+    const tags = card.querySelectorAll('.tags span');
+    const desc = card.querySelector('.desc');
+    const dl = desc ? Math.round(desc.getBoundingClientRect().height / parseFloat(getComputedStyle(desc).lineHeight)) : 0;
+    out.shape = out.shape || [];
+    out.shape.push({card: i, h: Math.round(c.height), tags: tags.length, lines: dl,
+                    cut: desc ? desc.scrollHeight - desc.clientHeight : 0,
+                    art: !!card.querySelector('.card-art')});
     for (const el of card.querySelectorAll('.card-guide, .card-daily')) {
       if (el.scrollWidth > el.clientWidth + 1) {
         out.clipped.push({card: i, el: el.className, sw: el.scrollWidth, cw: el.clientWidth,
@@ -327,13 +334,24 @@ def sitemap_locs(base, timeout=15):
 
 
 def start_local_server():
+    # One request at a time. ThreadingHTTPServer started a thread per connection,
+    # and this container's thread limit turned a 9-page x 3-width run into
+    # "can't start new thread" with half the pages coming back empty. The files
+    # are tiny and local, so serving them serially is still faster than the
+    # browser can ask for them.
     handler = functools.partial(QuietHandler, directory=ROOT)
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    srv = HTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, "http://127.0.0.1:%d/" % srv.server_address[1]
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    # HTTP/1.0 closes the socket after every response. Chromium keeps a lot of
+    # keep-alive connections open across the 9 pages x 3 widths below, and each
+    # held connection pins a thread in this process — on a small container that
+    # ran into "can't start new thread" and the pages came back empty.
+    protocol_version = "HTTP/1.0"
+
     def log_message(self, fmt, *args):
         pass
 
@@ -571,6 +589,24 @@ def run(live=False):
                 page.locator("#nontax").evaluate(
                     "el => { el.value = '0'; el.dispatchEvent(new Event('input', {bubbles: true})); }")
                 page.wait_for_timeout(400)
+                # v1.1.7 — the thousand separators. The box must read "4,500"
+                # while the slider moves and "1,234" while it is typed, not the
+                # raw 4500 the slider used to write over it.
+                page.get_by_role("button", name="연봉", exact=True).click()
+                page.wait_for_timeout(200)
+                page.locator("#amountRange").evaluate(
+                    "el => { el.value = '4500'; el.dispatchEvent(new Event('input', {bubbles: true})); }")
+                page.wait_for_timeout(150)
+                comma_slider = page.locator("#amount").input_value().strip()
+                page.locator("#amount").fill("1234")
+                page.wait_for_timeout(150)
+                comma_typed = page.locator("#amount").input_value().strip()
+                page.get_by_role("button", name="월급", exact=True).click()
+                page.locator("#amount").fill("300")
+                page.locator("#amount").press("Enter")
+                page.locator("#nontax").evaluate(
+                    "el => { el.value = '0'; el.dispatchEvent(new Event('input', {bubbles: true})); }")
+                page.wait_for_timeout(300)
                 got = {
                     "mode": page.locator("#tabMonthly").get_attribute("aria-pressed"),
                     "family": page.locator("#family").input_value(),
@@ -578,6 +614,8 @@ def run(live=False):
                     "amount": page.locator("#amount").input_value(),
                     "2026": page.locator("#net2026").inner_text().strip(),
                     "2027": page.locator("#net2027").inner_text().strip(),
+                    "comma_slider": comma_slider,
+                    "comma_typed": comma_typed,
                 }
             except Exception as e:
                 failures.append("CALC: could not observe (%s)" % short_err(str(e)))
@@ -591,6 +629,10 @@ def run(live=False):
                                 % (got.get("amount"), got.get("nontax")))
             if got and not calc_ok:
                 failures.append("CALC: expected %s / %s, got %s / %s" % (CALC_EXPECT["2026"], CALC_EXPECT["2027"], got.get("2026"), got.get("2027")))
+            if got and (got.get("comma_slider") != "4,500" or got.get("comma_typed") != "1,234"):
+                failures.append("CALC: thousand separators missing (slider=%r typed=%r)"
+                                % (got.get("comma_slider"), got.get("comma_typed")))
+                calc_ok = False
             if got and got.get("family") not in ("1", ""):
                 warnings.append("CALC: family=%s (expected 1)" % got.get("family"))
             if calc_errs:
@@ -612,27 +654,43 @@ def run(live=False):
             try:
                 page.goto(base + PB_PATH, wait_until="load", timeout=30000)
                 page.wait_for_timeout(300)
-                page.locator('[data-preset="meeting"]').click()
+                pb["presets"] = page.evaluate("() => document.querySelectorAll('[data-preset]').length")
+                page.locator('[data-preset="code"]').click()
                 page.wait_for_timeout(200)
                 pb["preview"] = page.locator("#preview").inner_text().strip()
                 pb["count"] = page.locator("#qualityCount").inner_text().strip()
                 pb["warn"] = page.locator("#qualityWarn").inner_text().strip()
+                pb["label"] = page.locator("#contentLabel").inner_text().strip()
+                # the visitor's own text lands in the prompt
+                page.locator("#f-context").fill("SELECT * FROM users")
+                page.wait_for_timeout(150)
+                pb["has_content"] = "SELECT * FROM users" in page.locator("#preview").inner_text()
+                pb["count2"] = page.locator("#qualityCount").inner_text().strip()
+                pb["warn2"] = page.locator("#qualityWarn").inner_text().strip()
+                # a chip rewrites one line of the prompt
+                page.locator('[data-tone="firm"]').click()
+                page.wait_for_timeout(150)
+                pb["has_tone"] = "단호" in page.locator("#preview").inner_text()
                 page.locator("#copyBtn").click()
                 page.wait_for_timeout(350)
                 pb["toast"] = page.locator("#toast").inner_text().strip()
             except Exception as e:
                 failures.append("PROMPTBUILDER: could not observe (%s)" % short_err(str(e)))
             pb_ok = (
-                (pb.get("preview") or "").startswith("## 역할")
+                pb.get("presets") == 6
+                and (pb.get("preview") or "").startswith("## 역할")
                 and "## 할 일" in (pb.get("preview") or "")
                 and "## 지킬 것" in (pb.get("preview") or "")
-                and "5칸 중 5칸" in (pb.get("count") or "")
-                and "[ ] 자리가 1개" in (pb.get("warn") or "")
+                and "## 톤·분량" in (pb.get("preview") or "")
+                and pb.get("has_content") and pb.get("has_tone")
+                and "복사 준비 완료" in (pb.get("count2") or "")
+                and (pb.get("warn2") or "") == ""
                 and "복사했어요" in (pb.get("toast") or "")
             )
             if pb and not pb_ok:
-                failures.append("PROMPTBUILDER: preset/copy did not work (count=%r warn=%r toast=%r preview=%r)"
-                                % (pb.get("count"), pb.get("warn"), pb.get("toast"), (pb.get("preview") or "")[:60]))
+                failures.append("PROMPTBUILDER: preset/chip/copy did not work (presets=%r content=%r tone=%r count=%r toast=%r)"
+                                % (pb.get("presets"), pb.get("has_content"), pb.get("has_tone"),
+                                   pb.get("count2"), pb.get("toast")))
             if pb_errs:
                 failures.append("PROMPTBUILDER: %d console/page error(s): %s" % (len(pb_errs), short_err(pb_errs[0])))
                 pb_ok = False
@@ -661,6 +719,12 @@ def run(live=False):
                     "() => ({gtag: !!document.querySelector('script[src*=\"googletagmanager.com/gtag/js?id=G-SLP33NQ8TS\"]'),"
                     " adsense: !!document.querySelector('meta[name=\"google-adsense-account\"][content=\"ca-pub-4329093663684341\"]'),"
                     " css: !!document.querySelector('link[href*=\"brand.css\"]')})")
+                # v1.1.0 — the sample presets sit inside "고급 설정", so a
+                # visitor (and this check) opens it before pressing one.
+                page.evaluate("() => { const d = document.getElementById('advSettings'); if (d) d.open = true; }")
+                page.wait_for_timeout(120)
+                em["steps"] = page.evaluate("() => document.querySelectorAll('.step-card').length")
+                em["drop"] = page.evaluate("() => !!document.getElementById('drop') && !!document.getElementById('ocrFile')")
                 page.locator('#presetChips [data-preset="0"]').click()
                 page.wait_for_timeout(150)
                 em["preset_count"] = page.locator('#countChips [data-count="20"]').get_attribute("aria-pressed")
@@ -736,6 +800,7 @@ def run(live=False):
             em_ok = (
                 em.get("heads", {}).get("gtag") and em.get("heads", {}).get("adsense")
                 and em.get("heads", {}).get("css")
+                and em.get("steps") == 2 and em.get("drop")
                 and em.get("preset_count") == "true" and em.get("preset_mode") == "true"
                 and "문제" in (em.get("meta") or "")
                 and em.get("seed_same")
@@ -785,19 +850,22 @@ def run(live=False):
                         rec["taps"] = page.evaluate(JS_TAPS) if width in MOBILE else []
                         rec["hangul"] = page.evaluate(JS_HANGUL)
                         if path.startswith(PB_PATH) and width == 390:
-                            page.locator('[data-preset="meeting"]').click()
+                            page.locator('[data-preset="mail"]').click()
                             page.wait_for_timeout(200)
                             rec["preview"] = page.locator("#preview").inner_text().strip()[:40]
                             rec["count"] = page.locator("#qualityCount").inner_text().strip()
+                            rec["warn"] = page.locator("#qualityWarn").inner_text().strip()
                             if not rec["preview"].startswith("## Role"):
                                 failures.append("EN PROMPTBUILDER: preview starts %r, not '## Role'"
                                                 % rec.get("preview"))
                                 en_detail["ok"] = False
-                            if "of 5 fields filled" not in (rec.get("count") or ""):
+                            if (rec.get("count") or "") not in ("Draft", "Ready to copy"):
                                 failures.append("EN PROMPTBUILDER: quality count %r is not English"
                                                 % (rec.get("count")))
                                 en_detail["ok"] = False
                         if path.startswith(EM_PATH) and width == 390:
+                            page.evaluate("() => { const d = document.getElementById('advSettings'); if (d) d.open = true; }")
+                            page.wait_for_timeout(120)
                             page.locator('#presetChips [data-preset="1"]').click()
                             page.wait_for_timeout(150)
                             page.locator("#makeBtn").click()
@@ -880,6 +948,26 @@ def run(live=False):
                     o = rec["clipped"][0]
                     failures.append("CARDS %dpx: %d pill label(s) wider than the pill - %s \"%s\" %s>%s"
                                     % (width, len(rec["clipped"]), o["el"], o["text"], o["sw"], o["cw"]))
+                    card_detail["ok"] = False
+                shape = rec.get("shape") or []
+                bad_tags = [x for x in shape if x.get("tags") != 3]
+                if bad_tags:
+                    failures.append("CARDS %dpx: card %d has %d chips, expected 3"
+                                    % (width, bad_tags[0]["card"], bad_tags[0]["tags"]))
+                    card_detail["ok"] = False
+                bad_lines = [x for x in shape if x.get("lines") != 3 or x.get("cut", 0) > 0]
+                if bad_lines:
+                    failures.append("CARDS %dpx: card %d description is %d lines (cut %d), expected 3"
+                                    % (width, bad_lines[0]["card"], bad_lines[0]["lines"], bad_lines[0]["cut"]))
+                    card_detail["ok"] = False
+                if shape and not all(x.get("art") for x in shape):
+                    failures.append("CARDS %dpx: %d card(s) have no preview strip"
+                                    % (width, len([x for x in shape if not x.get("art")])))
+                    card_detail["ok"] = False
+                hs = [x.get("h") for x in shape]
+                if hs and max(hs) - min(hs) > 1:
+                    failures.append("CARDS %dpx: card heights differ by %dpx %s"
+                                    % (width, max(hs) - min(hs), hs))
                     card_detail["ok"] = False
                 if rec.get("wrapped"):
                     failures.append("CARDS %dpx: bottom-bar pills fell on two rows in card(s) %s"

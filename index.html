@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="2027년 최신 4대보험 요율로 연봉별 월 실수령액을 비교하는 계산기, 업무용 AI 프롬프트를 5칸으로 조립하는 프롬프트 빌더, 개념·단어장을 빈칸·4지선다·OX 시험지로 바꾸는 시험지 생성기. 설치·회원가입 없이 링크만 열면 바로 쓰고, 입력값은 기기에만 저장됩니다.">
+<meta name="description" content="2027년 최신 4대보험 요율로 연봉별 월 실수령액을 비교하는 계산기, 인기 프리셋 6종과 톤·분량 칩으로 프롬프트를 만드는 AI 프롬프트 제조기, 노트나 교재 사진을 빈칸·4지선다·OX 시험지로 바꾸는 시험지 생성기. 설치·회원가입 없이 링크만 열면 바로 쓰고, 입력값은 기기에만 저장됩니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
 <meta name="robots" content="index,follow">
@@ -65,7 +65,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=1.9.1">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=1.9.1">
 <link rel="apple-touch-icon" href="assets/icon-192.png?v=1.9.1">
-<link rel="stylesheet" href="assets/portal.css?v=1.9.2">
+<link rel="stylesheet" href="assets/portal.css?v=2.0.0">
 <link rel="stylesheet" href="assets/brand.css?v=1.9.1">
 <style>
   /* Tools portal — v1.0.0
@@ -118,7 +118,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.0.0</span>
+      <span class="mm-pill">v1.1.0</span>
       <a class="mm-navlink" href="https://monomint-lab.github.io/Monomint.Web-Arcade/" data-i18n="nav.arcade">게임</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -148,12 +148,9 @@
         <div class="card-body">
           <p class="kicker"><span class="dot"></span><span data-i18n="card.02.kicker">NO.02 · TOOL</span></p>
           <h2 data-i18n="card.02.title">2026 vs 2027 월급</h2>
-          <p class="desc" data-i18n="card.02.desc">국민연금 5.0%, 장기요양 13.90% 인상까지 반영. 연봉·부양가족·비과세 식대만 넣으면 2027년 월 실수령액을 2026년과 나란히, 항목별 증감과 연간 차액까지 계산합니다.</p>
+          <p class="desc" data-i18n="card.02.desc">2027년 4대보험 요율 인상까지 반영해 월 실수령액을 2026년과 나란히 비교합니다. 연봉만 넣으면 끝.</p>
           <div class="tags">
-            <span data-i18n="card.02.tag1">실수령 계산</span><span data-i18n="card.02.tag2">4대보험</span><span data-i18n="card.02.tag3">근로소득세</span><span data-i18n="card.02.tag4">연간 차액</span><span data-i18n="card.02.tag5">결과 공유</span>
-          </div>
-          <div class="card-state" id="salState" hidden>
-            <span class="state"><span class="state-k">최근 계산</span><b id="salStateTxt">—</b></span>
+            <span data-i18n="card.02.tag1">실수령 계산</span><span data-i18n="card.02.tag2">4대보험</span><span data-i18n="card.02.tag3">연간 차액</span>
           </div>
           <span class="cta"><span id="cta02" data-i18n="card.02.cta">지금 계산</span> <i aria-hidden="true">→</i></span>
         </div>
@@ -175,12 +172,15 @@
     <!--MM:CARD:05-prompt-builder-->
     <div class="card card--live">
       <a class="card-main" href="apps/05-prompt-builder/" data-app-id="05-prompt-builder">
+        <div class="card-art card-art--prompt" aria-hidden="true">
+          <span class="pl-line"></span><span class="pl-line"></span><span class="pl-line"></span><span class="pl-line"></span><span class="pl-line is-on"></span>
+        </div>
         <div class="card-body">
           <p class="kicker"><span class="dot"></span><span data-i18n="card.05.kicker">NO.05 · TOOL</span></p>
           <h2 data-i18n="card.05.title">AI 프롬프트 조립기</h2>
-          <p class="desc" data-i18n="card.05.desc">주간보고·회의록·업무 메일·블로그 프롬프트를 역할·맥락·할 일·형식·금지 다섯 칸으로 조립해 1탭 복사. 프리셋 6종, 오늘의 프롬프트, 내 템플릿. 로그인 없이 무료.</p>
+          <p class="desc" data-i18n="card.05.desc">긴 글 요약부터 코드 리뷰까지 프리셋 6종을 고르고 톤·분량만 정하면 붙여넣을 프롬프트가 바로 완성됩니다.</p>
           <div class="tags">
-            <span data-i18n="card.05.tag1">주간보고</span><span data-i18n="card.05.tag2">회의록</span><span data-i18n="card.05.tag3">업무 메일</span><span data-i18n="card.05.tag4">프리셋 6종</span><span data-i18n="card.05.tag5">1탭 복사</span>
+            <span data-i18n="card.05.tag1">프리셋 6종</span><span data-i18n="card.05.tag2">톤·분량</span><span data-i18n="card.05.tag3">1탭 복사</span>
           </div>
           <span class="cta"><span id="cta05" data-i18n="card.05.cta">바로 쓰기</span> <i aria-hidden="true">→</i></span>
         </div>
@@ -202,12 +202,16 @@
     <!--MM:CARD:06-exam-maker-->
     <div class="card card--live">
       <a class="card-main" href="apps/06-exam-maker/" data-app-id="06-exam-maker">
+        <div class="card-art card-art--exam" aria-hidden="true">
+          <span class="ex-line"></span><span class="ex-line"></span><span class="ex-line"></span>
+          <span class="ex-omr"><span class="is-on"></span><span></span><span></span><span></span></span>
+        </div>
         <div class="card-body">
           <p class="kicker"><span class="dot"></span><span data-i18n="card.06.kicker">NO.06 · TOOL</span></p>
-          <h2 data-i18n="card.06.title">빈칸·객관식 시험지 생성기</h2>
-          <p class="desc" data-i18n="card.06.desc">개념·단어장을 붙여넣으면 빈칸·4지선다·OX 시험지로. 채점·오답 노트·A4 인쇄까지 무료.</p>
+          <h2 data-i18n="card.06.title">빈칸·객관식 시험지</h2>
+          <p class="desc" data-i18n="card.06.desc">정리 노트를 붙여넣거나 교재 사진을 올리면 빈칸·4지선다·OX 시험지가 바로 나옵니다. 채점·A4 인쇄까지.</p>
           <div class="tags">
-            <span data-i18n="card.06.tag1">빈칸 뚫기</span><span data-i18n="card.06.tag2">4지선다</span><span data-i18n="card.06.tag3">OX</span><span data-i18n="card.06.tag4">즉시 채점</span><span data-i18n="card.06.tag5">A4 인쇄</span>
+            <span data-i18n="card.06.tag1">사진·붙여넣기</span><span data-i18n="card.06.tag2">빈칸·객관식</span><span data-i18n="card.06.tag3">즉시 채점</span>
           </div>
           <span class="cta"><span id="cta06" data-i18n="card.06.cta">바로 만들기</span> <i aria-hidden="true">→</i></span>
         </div>
@@ -251,7 +255,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=1.0.0"></script>
+<script src="i18n.js?v=1.1.0"></script>
 <script src="assets/i18n.js?v=1.9.1"></script>
 <script>
 /* Tool-card clicks → GA4 'select_app'. Wrapped so an ad blocker or a blocked
@@ -273,57 +277,6 @@
   }
 })();
 
-/* 02-salary-2027 — show the last salary the visitor calculated, read from the
-   same-device key the calculator writes. Nothing is sent anywhere; with no
-   stored value the chip simply stays hidden. */
-(function () {
-  'use strict';
-  var chip = document.getElementById('salState');
-  var txt = document.getElementById('salStateTxt');
-  if (!chip || !txt) { return; }
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  try {
-    var s = JSON.parse(localStorage.getItem('monomint.salary2027.v1') || 'null');
-    if (!s || typeof s !== 'object') { return; }
-    var amount = parseInt(s.amount, 10);
-    if (!isFinite(amount) || amount <= 0) { return; }
-    var label = (s.mode === 'monthly' ? '월급 ' : '연봉 ') + fmt(amount) + '만';
-    txt.textContent = label;
-    chip.hidden = false;
-    chip.setAttribute('title', '이 기기에서 마지막으로 계산한 ' + label + ' 기준');
-  } catch (e) { /* storage blocked: leave the chip hidden */ }
-})();
-
-/* The tool cards open apps; a queued card (.card--soon) would answer a press
-   with a note instead. There is none right now — every card is live — so this
-   block simply does nothing until a queued card is added back. */
-(function () {
-  'use strict';
-  var card = document.querySelector('.card--soon[role="button"]');
-  var toastEl = document.getElementById('toast');
-  if (!card || !toastEl) { return; }
-  var toastTimer = 0;
-
-  function openCard() {
-    var info = card.querySelector('.soon-info');
-    card.classList.add('is-open');
-    card.setAttribute('aria-expanded', 'true');
-    if (info) { info.hidden = false; }
-    var name = card.querySelector('.soon-name');
-    toastEl.textContent = (name ? name.textContent.trim() : '') + ' — 준비 중';
-    toastEl.classList.add('is-on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3600);
-  }
-
-  card.addEventListener('click', openCard);
-  card.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-      e.preventDefault();
-      openCard();
-    }
-  });
-})();
 </script>
 </body>
 </html>

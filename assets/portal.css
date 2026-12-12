@@ -128,7 +128,7 @@ body {
 /* orbital artwork — mono greys with one mint core */
 .card-art {
   position: relative;
-  height: 148px;
+  height: 104px;   /* v1.1.0 — one strip height for every tool card (was 148) */
   flex: 0 0 auto;
   background:
     radial-gradient(58% 86% at 50% 122%, rgba(56, 242, 199, .16), transparent 72%),
@@ -186,24 +186,24 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 24px;
-  padding: 20px 20px 14px;
+  gap: 22px;
+  padding: 14px 20px 10px;
 }
 .calc-col {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 .calc-col i {
   display: block;
-  width: 48px;
-  border-radius: 9px 9px 3px 3px;
+  width: 44px;
+  border-radius: 8px 8px 3px 3px;
   background: linear-gradient(180deg, rgba(255, 255, 255, .20), rgba(255, 255, 255, .05));
 }
-.calc-col--old i { height: 76px; }
+.calc-col--old i { height: 52px; }
 .calc-col--new i {
-  height: 60px;
+  height: 42px;
   background: linear-gradient(180deg, #9dffe9, #17a184);
   box-shadow: 0 0 30px rgba(56, 242, 199, .32);
 }
@@ -215,6 +215,62 @@ body {
   font-variant-numeric: tabular-nums;
 }
 .calc-col--new b { color: var(--mint); }
+
+/* v1.1.0 — NO.05 prompt artwork: the five filled lines of a prompt, the last
+   one mint (the line the visitor copies). Pure CSS, no image. */
+.card-art--prompt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 24px;
+}
+.pl-line {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .16);
+}
+.pl-line:nth-child(1) { width: 46%; }
+.pl-line:nth-child(2) { width: 82%; }
+.pl-line:nth-child(3) { width: 68%; }
+.pl-line:nth-child(4) { width: 88%; }
+.pl-line.is-on {
+  width: 38%;
+  background: linear-gradient(90deg, #9dffe9, #17a184);
+  box-shadow: 0 0 14px rgba(56, 242, 199, .45);
+}
+
+/* v1.1.0 — NO.06 exam artwork: a paper's ruled lines and a four-dot answer
+   grid, one dot filled. Pure CSS, no image. */
+.card-art--exam {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+}
+.ex-line {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .14);
+}
+.ex-line:nth-child(1) { width: 74%; }
+.ex-line:nth-child(2) { width: 92%; }
+.ex-line:nth-child(3) { width: 58%; }
+.ex-omr { display: flex; gap: 9px; margin-top: 1px; }
+.ex-omr span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .32);
+}
+.ex-omr span.is-on {
+  border-color: var(--mint);
+  background: var(--mint);
+  box-shadow: 0 0 10px rgba(56, 242, 199, .6);
+}
 
 .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
 
@@ -247,6 +303,15 @@ body {
   font-size: 12.5px;
   line-height: 1.65;
   color: #97a29f;
+  /* v1.1.0 — one description box for every tool card: exactly three lines tall
+     at any width. Before this, a shorter sentence made one card sit 20-100px
+     shorter than its neighbours, and the row read as three different sizes.
+     The copy is written to fit those three lines in the narrowest column. */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.65em * 3);
 }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
