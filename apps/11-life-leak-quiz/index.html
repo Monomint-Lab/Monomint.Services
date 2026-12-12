@@ -123,6 +123,10 @@
     background: var(--mm-card);
   }
 
+  /* The top bar is sticky (56px): leave room for it when the result or the
+     first question is scrolled into view, so the type name is never covered. */
+  #quiz, #result { scroll-margin-top: calc(var(--mm-bar-min) + 16px); }
+
   /* ---------- quiz ---------- */
   .q-head { display: flex; align-items: center; gap: 12px; }
   .q-count {
