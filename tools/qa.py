@@ -16,6 +16,9 @@ the pages that ship the KO/EN switch, and the portal card that must lead somewhe
 NO.10 (severance & leave pay) adds its own regression numbers: a preset only fills
 the form, Calculate gives the fixed severance / leave-pay figures, a <1-year stay
 gives 0 with the reason, a swapped date pair is refused, and a #s= link restores.
+NO.11 (life-leak quiz) is checked as a flow: five answers in, a fixed type out,
+three real tool links, a result card actually drawn on the canvas, a #a= link that
+reopens the same type, and a retake that goes back to question 1.
 """
 
 import argparse
@@ -42,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.2.0"},
+    {"path": "", "label": "/", "pill": "v1.3.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.2.0"},
@@ -51,6 +54,8 @@ PAGES = (
     {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.1.0"},
     {"path": "apps/10-severance-leave/", "label": "/apps/10-severance-leave/", "pill": "v1.0.0"},
     {"path": "apps/10-severance-leave/guide.html", "label": "/apps/10-severance-leave/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/11-life-leak-quiz/", "label": "/apps/11-life-leak-quiz/", "pill": "v1.0.0"},
+    {"path": "apps/11-life-leak-quiz/guide.html", "label": "/apps/11-life-leak-quiz/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -62,6 +67,15 @@ CALC_EXPECT = {"2026": "2,611,530", "2027": "2,604,590"}
 PB_PATH = "apps/05-prompt-builder/"
 EM_PATH = "apps/06-exam-maker/"
 SEV_PATH = "apps/10-severance-leave/"
+LEAK_PATH = "apps/11-life-leak-quiz/"
+# NO.11 regression (P0). Answers 0·1·0·0·2 → commute · sign · sign · salary · sign,
+# so the type is 사인부터 하는 호구 (6 of 10 points, 60% match), 2.5 h/week → 27만 원.
+LEAK_ANSWERS = (0, 1, 0, 0, 2)
+LEAK_EXPECT = {"type": "sign", "name": "사인부터 하는 호구",
+               "stats": ["2.5시간", "27만 원"],
+               "tools": ["https://monomint-lab.github.io/Monomint.ReviewReply/",
+                         "../../apps/10-severance-leave/",
+                         "../../apps/05-prompt-builder/"]}
 # NO.10 regression (P0). Preset "5년 근속": 2021-12-01 ~ 2026-11-30, 월 350만,
 # 상여 350만, 통상 280만 → 1일 평균임금 125,000원 (11,375,000 ÷ 91일).
 # Preset "연차만 정산": 9일 발생 − 3일 사용 = 6일 × 95,694원.
@@ -80,6 +94,7 @@ EN_TARGETS = (
     ("apps/06-exam-maker/?lang=en", "#makeBtn", "Make the exam"),
     ("apps/10-severance-leave/?lang=en", "#calcBtn", "Calculate"),
     ("apps/10-severance-leave/guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
+    (LEAK_PATH + "?lang=en", "#qTitle", "On the way to work, what comes to mind first?"),
 )
 
 JS_TAPS = r"""
@@ -223,6 +238,34 @@ JS_LIVE10 = r"""
   const a = document.querySelector('a.card-main[href="apps/10-severance-leave/"]');
   const g = document.querySelector('a.card-guide[href="apps/10-severance-leave/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
+}
+"""
+JS_LIVE11 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/11-life-leak-quiz/"]');
+  const g = document.querySelector('a.card-guide[href="apps/11-life-leak-quiz/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# Reads the NO.11 result the way a visitor sees it: the type name, the two
+# numbers, the three tool links, the answer chips and whether the share card
+# really drew something (a blank canvas serialises to a few hundred bytes).
+JS_LEAK_RESULT = r"""
+() => {
+  const r = document.getElementById('result');
+  const q = document.getElementById('quiz');
+  return {
+    hidden: !r || r.hidden,
+    quizHidden: !q || q.hidden,
+    name: ((document.querySelector('.res-name') || {}).textContent || '').trim(),
+    code: ((document.querySelector('.res-code') || {}).textContent || '').trim(),
+    stats: [...document.querySelectorAll('.res-stats dd')].map(e => ((e.firstChild && e.firstChild.textContent) || '').trim()),
+    tools: [...document.querySelectorAll('.tool-row')].map(a => a.getAttribute('href')),
+    chips: document.querySelectorAll('.res-answers li').length,
+    card: (() => { try { return window.LeakApp.cardDataUrl().length; } catch (e) { return 0; } })(),
+    type: (() => { try { return window.LeakApp.type; } catch (e) { return null; } })()
+  };
 }
 """
 
@@ -552,6 +595,7 @@ def run(live=False):
             links = []
             live06 = None
             live10 = None
+            live11 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -559,6 +603,7 @@ def run(live=False):
                 links = page.evaluate(JS_LINKS)
                 live06 = page.evaluate(JS_LIVE06)
                 live10 = page.evaluate(JS_LIVE10)
+                live11 = page.evaluate(JS_LIVE11)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -576,6 +621,8 @@ def run(live=False):
                 failures.append("PORTAL: no queued card and no live 06-exam-maker card")
             if not live10:
                 failures.append("PORTAL: no live 10-severance-leave card (main link + guide pill)")
+            if not live11:
+                failures.append("PORTAL: no live 11-life-leak-quiz card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -591,8 +638,8 @@ def run(live=False):
                     broken.append("%s -> %s" % (href, code))
             if broken:
                 failures.append("PORTAL: internal link(s) not 200 - %s" % ", ".join(broken[:4]))
-            detail["portal"] = {"ok": not portal_errs and not broken and (bool(soon.get("present")) or bool(live06)) and bool(live10),
-                                "soon": soon, "live_06": live06, "live_10": live10, "internal_links": sorted(set(internal)), "broken": broken,
+            detail["portal"] = {"ok": not portal_errs and not broken and (bool(soon.get("present")) or bool(live06)) and bool(live10) and bool(live11),
+                                "soon": soon, "live_06": live06, "live_10": live10, "live_11": live11, "internal_links": sorted(set(internal)), "broken": broken,
                                 "errors": [short_err(e) for e in portal_errs]}
             page.close()
             ctx.close()
@@ -943,6 +990,85 @@ def run(live=False):
             page.close()
             ctx.close()
 
+            # 6d. 11-life-leak-quiz flow — five answers in, a fixed type out, three
+            #     real tool links, a card that actually drew, a #a= link that opens
+            #     the same type and a retake that goes back to question 1.
+            leak = {}
+            leak_errs = []
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+            ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+            page = ctx.new_page()
+            page.on("console", lambda m: leak_errs.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: leak_errs.append(str(e)))
+            try:
+                page.goto(base + LEAK_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                leak["heads"] = page.evaluate(
+                    "() => ({gtag: !!document.querySelector('script[src*=\"googletagmanager.com/gtag/js?id=G-SLP33NQ8TS\"]'),"
+                    " adsense: !!document.querySelector('meta[name=\"google-adsense-account\"][content=\"ca-pub-4329093663684341\"]')})")
+                leak["options"] = page.locator(".opt").count()
+                for i in LEAK_ANSWERS:
+                    page.locator(".opt").nth(i).click()
+                    page.wait_for_timeout(140)
+                page.wait_for_timeout(250)
+                leak["result"] = page.evaluate(JS_LEAK_RESULT)
+                leak["share"] = page.evaluate("() => window.LeakApp.shareText()")
+                page.locator("#retakeBtn").click()
+                page.wait_for_timeout(250)
+                leak["retake"] = page.evaluate(
+                    "() => ({quiz: !document.getElementById('quiz').hidden,"
+                    " result: document.getElementById('result').hidden,"
+                    " q: (document.getElementById('qTitle').textContent || '').trim().slice(0, 14)})")
+            except Exception as e:
+                failures.append("LEAKQUIZ: could not observe (%s)" % short_err(str(e)))
+            page.close()
+            ctx.close()
+
+            opened = {}
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+                page = ctx.new_page()
+                page.goto(base + LEAK_PATH + "#a=" + ".".join(str(i) for i in LEAK_ANSWERS),
+                          wait_until="load", timeout=30000)
+                page.wait_for_timeout(400)
+                opened = page.evaluate(JS_LEAK_RESULT)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("LEAKQUIZ share: could not observe (%s)" % short_err(str(e)))
+
+            res = leak.get("result") or {}
+            share_text = leak.get("share") or ""
+            leak_ok = (
+                (leak.get("heads") or {}).get("gtag") and (leak.get("heads") or {}).get("adsense")
+                and leak.get("options") == 4
+                and res.get("hidden") is False and res.get("quizHidden") is True
+                and res.get("type") == LEAK_EXPECT["type"]
+                and res.get("name") == LEAK_EXPECT["name"]
+                and res.get("stats") == LEAK_EXPECT["stats"]
+                and res.get("tools") == LEAK_EXPECT["tools"]
+                and res.get("chips") == 5
+                and (res.get("card") or 0) > 50000
+                and LEAK_EXPECT["name"] in share_text
+                and "#a=" + ".".join(str(i) for i in LEAK_ANSWERS) in share_text
+                and (leak.get("retake") or {}).get("quiz") is True
+                and (leak.get("retake") or {}).get("result") is True
+                and opened.get("type") == LEAK_EXPECT["type"]
+            )
+            if leak and not leak_ok:
+                failures.append("LEAKQUIZ: flow failed (options=%r type=%r name=%r stats=%r tools=%r chips=%r card=%r retake=%r share_link=%r)"
+                                % (leak.get("options"), res.get("type"), res.get("name"), res.get("stats"),
+                                   res.get("tools"), res.get("chips"), res.get("card"),
+                                   leak.get("retake"), opened.get("type")))
+            if leak_errs:
+                failures.append("LEAKQUIZ: %d console/page error(s): %s" % (len(leak_errs), short_err(leak_errs[0])))
+                leak_ok = False
+            leak["result"] = res
+            leak["share_text"] = share_text[:160]
+            detail["leakquiz"] = {"ok": bool(leak_ok), "got": leak, "opened": opened,
+                                  "expected": LEAK_EXPECT, "errors": [short_err(e) for e in leak_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -1059,8 +1185,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 4:
-                    failures.append("CARDS %dpx: found %s cards, expected 4" % (width, rec.get("count")))
+                if rec.get("count", 0) < 5:
+                    failures.append("CARDS %dpx: found %s cards, expected 5" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
@@ -1123,6 +1249,7 @@ def run(live=False):
         "promptbuilder": detail.get("promptbuilder", {}),
         "exammaker": detail.get("exammaker", {}),
         "severance": detail.get("severance", {}),
+        "leakquiz": detail.get("leakquiz", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -1154,6 +1281,8 @@ def print_table(rep):
     lines.append("EXAMMAKER paper      %s" % ("ok" if em.get("ok") else "FAIL"))
     sv = rep.get("severance", {})
     lines.append("SEVERANCE 10         %s" % ("ok" if sv.get("ok") else "FAIL"))
+    lq = rep.get("leakquiz", {})
+    lines.append("LEAKQUIZ 11          %s" % ("ok" if lq.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None

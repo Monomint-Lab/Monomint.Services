@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="5문항·30초. 내 돈과 시간이 어디서 새는지 유형으로 알려 줍니다. 회의실 지박령·사인부터 하는 호구·연봉 착시 중독자·도구 수집가·칼퇴 마스터·환승 3회 왕복 선수 6유형과 유형별 무료 도구 3개, 결과 카드 이미지 저장·공유까지. 로그인 없음.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 돈·시간 누수 유형 30초 테스트 — 6가지 생존 유형 · MonoMint">
+<meta property="og:description" content="5문항 30초로 내 돈과 시간이 새는 곳을 유형으로. 결과 카드는 이미지로 저장해 공유하고, 유형별 무료 도구 3개로 바로 막습니다.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="내 돈·시간 누수 유형 30초 테스트 · MonoMint">
+<meta name="twitter:description" content="5문항 30초, 6가지 생존 유형. 나는 회의실 지박령? 결과 카드 저장·공유까지 무료.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>내 돈·시간 누수 유형 30초 테스트 — 2026 직장인·프리랜서 생존 유형 | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/#app",
+      "name": "내 돈·시간 누수 유형 30초 테스트",
+      "url": "https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/",
+      "description": "5문항 30초로 돈과 시간이 새는 유형을 6가지로 알려 주는 무료 진단. 결과는 이미지 카드로 저장·공유할 수 있고, 유형마다 무료 도구 3개를 연결합니다. 답은 브라우저 안에서만 계산됩니다.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any web browser (mobile or desktop)",
+      "softwareVersion": "1.0.0",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoMint",
+        "url": "https://monomint-lab.github.io/Monomint.Services/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "내 돈·시간 누수 유형 30초 테스트", "item": "https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<style>
+  /* 11-life-leak-quiz — v1.0.0
+     Layout only; colour, type and the shell come from assets/brand.css (--mm-*). */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  .glow {
+    position: fixed;
+    inset: -20% -30% auto -30%;
+    height: 52vh;
+    background: radial-gradient(46% 54% at 50% 18%, rgba(56, 242, 199, .10), transparent 74%);
+    filter: blur(34px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  a { color: var(--mm-mint); }
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 40;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  @media (max-width: 400px) { .mm-brand-txt i { display: none; } }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 40px calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+  }
+  .eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--mm-mint); }
+  .mm-h1 span { color: var(--mm-mint); }
+  .lede { margin: 12px 0 0; color: var(--mm-soft); }
+  .lede b { color: var(--mm-ink); }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .facts li {
+    display: inline-flex; align-items: center; min-height: 30px; padding: 3px 11px;
+    border: 1px solid var(--mm-line-2); border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: #c3cdca; background: rgba(255, 255, 255, .03);
+  }
+  .facts li:first-child { border-color: rgba(56, 242, 199, .4); color: var(--mm-mint); background: rgba(56, 242, 199, .08); }
+
+  .card {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid var(--mm-line);
+    border-radius: 20px;
+    background: var(--mm-card);
+  }
+
+  /* ---------- quiz ---------- */
+  .q-head { display: flex; align-items: center; gap: 12px; }
+  .q-count {
+    margin: 0; flex: 0 0 auto;
+    font-size: 13px; font-weight: 800; color: var(--mm-mint);
+    font-variant-numeric: tabular-nums;
+  }
+  .q-bar {
+    flex: 1 1 auto; height: 6px; border-radius: 999px;
+    background: rgba(255, 255, 255, .1); overflow: hidden;
+  }
+  .q-bar i {
+    display: block; height: 100%; width: 20%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #9dffe9, var(--mm-mint-dim));
+    box-shadow: 0 0 12px rgba(56, 242, 199, .45);
+    transition: width .28s ease;
+  }
+  .q-title { margin: 14px 0 0; }
+  .q-help { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #a9b4b1; }
+
+  .opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 16px 0 0; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 11px;
+    width: 100%; min-height: 56px;
+    padding: 13px 14px;
+    border: 1px solid var(--mm-line-2);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .035);
+    color: var(--mm-ink);
+    font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .15s ease, background .15s ease, transform .12s ease;
+  }
+  .opt:hover { border-color: rgba(56, 242, 199, .45); background: rgba(56, 242, 199, .07); }
+  .opt:active { transform: scale(.995); }
+  .opt .k {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; margin-top: 1px;
+    border: 1px solid rgba(56, 242, 199, .4); border-radius: 8px;
+    font-size: 11.5px; font-weight: 800; color: var(--mm-mint);
+  }
+  .opt[aria-pressed="true"] { border-color: var(--mm-mint); background: rgba(56, 242, 199, .14); }
+  .opt[aria-pressed="true"] .k { background: var(--mm-mint); color: var(--mm-mint-ink); border-color: var(--mm-mint); }
+
+  .q-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 0; flex-wrap: wrap; }
+  .q-back {
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 14px;
+    border: 1px solid var(--mm-line-2); border-radius: 999px;
+    background: transparent; color: #c3cdca;
+    font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .q-back:hover { border-color: rgba(255, 255, 255, .32); color: #fff; }
+  .q-hint { margin: 0; font-size: 12px; color: #8e9997; }
+
+  /* ---------- result ---------- */
+  .res-eyebrow { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--mm-mint); }
+  .res-code { margin: 10px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: #8e9997; }
+  .res-name {
+    margin: 2px 0 0;
+    font-size: clamp(26px, 7.4vw, 36px);
+    line-height: 1.18;
+    letter-spacing: -.02em;
+    font-weight: 800;
+    color: var(--mm-ink);
+  }
+  .res-tag { margin: 10px 0 0; font-size: 15px; line-height: 1.62; color: #dfe7e4; font-weight: 600; }
+  .res-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.68; color: #b6c1be; }
+
+  .res-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+  .stat {
+    min-width: 0;
+    padding: 12px 12px 13px;
+    border: 1px solid rgba(56, 242, 199, .38);
+    border-radius: 14px;
+    background: rgba(56, 242, 199, .07);
+  }
+  .stat dt { margin: 0; font-size: 12px; font-weight: 700; color: #a9b4b1; }
+  .stat dd {
+    margin: 4px 0 0;
+    font-size: clamp(18px, 5.2vw, 22px); font-weight: 800; letter-spacing: -.01em;
+    color: var(--mm-mint); font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .stat dd small { display: block; margin-top: 1px; font-size: 11px; font-weight: 700; color: #8e9997; letter-spacing: 0; }
+
+  .res-answers { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .res-answers li {
+    padding: 4px 9px;
+    border: 1px solid var(--mm-line-2); border-radius: 999px;
+    background: rgba(255, 255, 255, .03);
+    font-size: 11px; font-weight: 700; color: #a9b4b1;
+  }
+  .res-answers li b { color: #e6ecea; font-weight: 800; }
+
+  .cure { margin: 18px 0 0; padding: 14px 15px; border-left: 3px solid var(--mm-mint); border-radius: 0 14px 14px 0; background: rgba(255, 255, 255, .035); }
+  .cure h3 { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--mm-mint); }
+  .cure p { margin: 0; font-size: 14px; line-height: 1.68; color: #dfe7e4; }
+
+  .res-h3 { margin: 22px 0 0; font-size: 14.5px; font-weight: 800; color: var(--mm-ink); }
+  .tools-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 10px 0 0; }
+  .tool-row {
+    display: flex; align-items: flex-start; gap: 11px;
+    min-height: var(--mm-tap);
+    padding: 13px 14px;
+    border: 1px solid var(--mm-line); border-radius: 14px;
+    background: rgba(255, 255, 255, .025);
+    text-decoration: none; color: inherit;
+  }
+  .tool-row:hover { border-color: rgba(56, 242, 199, .42); background: rgba(56, 242, 199, .06); }
+  .tool-row .n {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; margin-top: 1px;
+    border-radius: 8px;
+    background: rgba(56, 242, 199, .14);
+    color: var(--mm-mint);
+    font-size: 12px; font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .tool-row .t { min-width: 0; }
+  .tool-row b { display: block; font-size: 14.5px; color: var(--mm-ink); }
+  .tool-row span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.55; color: #a9b4b1; }
+  .tool-row .go { margin-left: auto; flex: 0 0 auto; align-self: center; color: var(--mm-mint); font-weight: 800; }
+
+  .preview { margin: 20px 0 0; }
+  .preview canvas {
+    display: block; width: 100%; max-width: 320px; height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--mm-line-2); border-radius: 16px;
+    background: #060809;
+  }
+  .preview p { margin: 8px 0 0; font-size: 12px; text-align: center; color: #8e9997; }
+
+  .res-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; }
+  .res-actions .mm-btn { padding: 0 8px; font-size: 13px; min-height: 48px; }
+
+  .disclaimer { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--mm-line-2); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .025); font-size: 12.5px; line-height: 1.7; color: #b6c1be; }
+
+  /* ---------- more tools ---------- */
+  .tools { margin-top: 30px; }
+  .tool-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  @media (min-width: 560px) {
+    .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tool-grid .wide { grid-column: 1 / -1; }
+  }
+  .tool-card { display: block; min-height: var(--mm-tap); padding: 16px 18px; text-decoration: none; color: inherit; }
+  .tool-card b { display: block; font-size: 15px; color: var(--mm-ink); }
+  .tool-card span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.6; color: #a9b4b1; }
+  .tool-card:hover { border-color: var(--mm-line-2); }
+
+  footer.mm-foot { margin-top: 26px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 50;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--mm-mint);
+    color: var(--mm-mint-ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .7);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+  }
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 고른 답·유형은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로" data-i18n-aria-label="brand.aria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.11 · LEAK QUIZ</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="main">
+
+  <section>
+    <p class="eyebrow" data-i18n="eyebrow">LIFE LEAK · 30초 진단</p>
+    <h1 class="mm-h1" data-i18n-html="h1">당신의 돈과 시간은<br><span>어디서 새고 있나</span></h1>
+    <p class="lede mm-body" data-i18n-html="lede">5문항, 한 손 탭 다섯 번. <b>30초</b> 뒤에 내가 돈과 시간을 흘리는 유형과, 이번 주에 바로 막을 한 곳을 알려 드립니다. 결과는 <b>이미지 카드</b>로 저장해 공유할 수 있어요.</p>
+    <ul class="facts">
+      <li data-i18n="fact.time">30초</li>
+      <li data-i18n="fact.q">5문항</li>
+      <li data-i18n="fact.free">무료 · 로그인 없음</li>
+    </ul>
+  </section>
+
+  <section class="card" id="quiz" aria-label="질문" data-i18n-aria-label="quiz.aria">
+    <div class="q-head">
+      <p class="q-count"><span id="qNum">1</span> / <span id="qTotal">5</span></p>
+      <div class="q-bar" id="qBar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="진행" data-i18n-aria-label="quiz.progress"><i id="qFill"></i></div>
+    </div>
+    <h2 class="mm-h2 q-title" id="qTitle" tabindex="-1">&nbsp;</h2>
+    <p class="q-help" id="qHelp"></p>
+    <div class="opts" id="opts" role="group" aria-labelledby="qTitle"></div>
+    <div class="q-foot">
+      <button class="q-back" id="backBtn" type="button" data-i18n="q.prev" hidden>← 이전 질문</button>
+      <p class="q-hint" id="qHint" data-i18n="q.hint">답을 고르면 바로 다음 질문으로 넘어갑니다.</p>
+    </div>
+  </section>
+
+  <section class="card" id="result" aria-label="진단 결과" data-i18n-aria-label="res.aria" tabindex="-1" hidden></section>
+
+  <p class="disclaimer" data-i18n="disclaimer">재미로 보는 진단입니다. 유형과 ‘새는 돈’은 고른 답에 시급 2만 5천 원을 가정해 환산한 어림값이며, 실제 지출·급여·세금 계산이 아닙니다. 금액·계약·퇴직에 관한 판단은 각 도구의 안내와 전문가 확인을 함께 쓰세요.</p>
+
+  <section class="tools" aria-label="함께 쓰는 도구" data-i18n-aria-label="tools.aria">
+    <h2 class="mm-h2" data-i18n="tools.title">유형과 상관없이 쓸 수 있는 도구</h2>
+    <div class="tool-grid">
+      <a class="tool-card mm-card" href="../../apps/02-salary-2027/">
+        <b data-i18n="tools.salary">2026 vs 2027 월급 실수령</b>
+        <span data-i18n="tools.salaryDesc">연봉만 넣으면 월 실수령액이 2026년과 나란히 나옵니다. ‘연봉 착시’를 깨는 가장 빠른 방법.</span>
+      </a>
+      <a class="tool-card mm-card" href="../../apps/05-prompt-builder/">
+        <b data-i18n="tools.pb">AI 프롬프트 제조기</b>
+        <span data-i18n="tools.pbDesc">프리셋 6종과 톤만 고르면 붙여넣을 프롬프트가 완성됩니다. 도구를 고르는 시간을 줄이는 도구.</span>
+      </a>
+      <a class="tool-card mm-card" href="../../apps/10-severance-leave/">
+        <b data-i18n="tools.sev">퇴직금·연차수당 계산기</b>
+        <span data-i18n="tools.sevDesc">입사일과 월급으로 퇴직금과 남은 연차수당을 미리 확인합니다. 계약서를 읽는 이유가 됩니다.</span>
+      </a>
+      <a class="tool-card mm-card" href="guide.html">
+        <b data-i18n="tools.guide">6유형 설명과 계산 기준</b>
+        <span data-i18n="tools.guideDesc">유형별 누수 계산식, 결과 카드 저장·공유 방법, 자주 묻는 질문 6가지를 가이드에 정리했습니다.</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mm-foot">
+  <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 내 돈·시간 누수 유형 테스트 v1.0.0 · 고른 답은 이 브라우저에만 저장됩니다.</p>
+  <p class="mm-foot-links">
+    <a href="guide.html" data-i18n="foot.guide">가이드</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html" data-i18n="foot.privacy">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html" data-i18n="foot.terms">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../" data-i18n="foot.portal">포털</a>
+  </p>
+</footer>
+
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="i18n.js?v=1.0.0"></script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script>
+'use strict';
+
+/* 11-life-leak-quiz v1.0.0 — no server, no login, no external API.
+   Saved: localStorage 'monomint.lifeleak.v1' (answers, current step, language).
+   Shared: location.hash '#a=0.2.1.3.0' (five answer indexes) only.
+   The result card is drawn on a 1080x1080 <canvas> in this browser and is never
+   uploaded. GA4 events carry a name and the type id — never a picked answer. */
+
+var LeakData = (function () {
+  'use strict';
+
+  /* Six types. h = hours a week the answer pattern says you lose; the money is
+     that time at an assumed 25,000원/hour (stated on screen and in the guide). */
+  var TYPES = {
+    meeting:  { order: 1, code: 'LEAK-01 · MEETING GHOST',   h: 5.5, mark: 'M' },
+    sign:     { order: 2, code: 'LEAK-02 · SIGN-FIRST',      h: 2.5, mark: 'S' },
+    salary:   { order: 3, code: 'LEAK-03 · SALARY MIRAGE',   h: 3.0, mark: 'W' },
+    tool:     { order: 4, code: 'LEAK-04 · TOOL HOARDER',    h: 3.5, mark: 'T' },
+    clockout: { order: 5, code: 'LEAK-05 · CLOCK-OUT PRO',   h: 4.0, mark: 'C' },
+    commute:  { order: 6, code: 'LEAK-06 · COMMUTE ATHLETE', h: 15.0, mark: 'R' }
+  };
+  var RATE = 25000;
+
+  /* Five questions x four options; each option feeds exactly one type. */
+  var QUESTIONS = [
+    { id: 'q1', picks: ['commute', 'meeting', 'salary', 'clockout'] },
+    { id: 'q2', picks: ['meeting', 'sign', 'clockout', 'tool'] },
+    { id: 'q3', picks: ['sign', 'tool', 'salary', 'commute'] },
+    { id: 'q4', picks: ['salary', 'commute', 'clockout', 'meeting'] },
+    { id: 'q5', picks: ['tool', 'clockout', 'sign', 'commute'] }
+  ];
+
+  var TOOLS = {
+    clipbrief:  { href: 'https://monomint-lab.github.io/Monomint.ClipBrief/', ext: true },
+    review:     { href: 'https://monomint-lab.github.io/Monomint.ReviewReply/', ext: true },
+    leaks:      { href: 'https://monomint-lab.github.io/Monomint.Tools/', ext: true },
+    quick:      { href: 'https://monomint-lab.github.io/Monomint.Web-Arcade/apps/04-quick-decision/', ext: true },
+    salary:     { href: '../../apps/02-salary-2027/' },
+    prompt:     { href: '../../apps/05-prompt-builder/' },
+    exam:       { href: '../../apps/06-exam-maker/' },
+    severance:  { href: '../../apps/10-severance-leave/' },
+    portal:     { href: '../../' }
+  };
+
+  /* Three tools per type, in the order they are shown. */
+  var PICKS = {
+    meeting:  ['clipbrief', 'prompt', 'quick'],
+    sign:     ['review', 'severance', 'prompt'],
+    salary:   ['salary', 'severance', 'leaks'],
+    tool:     ['prompt', 'exam', 'portal'],
+    clockout: ['clipbrief', 'salary', 'leaks'],
+    commute:  ['prompt', 'exam', 'portal']
+  };
+
+  /* Score: +2 for every primary pick. A tie is broken by which tied type was
+     picked first, so the same five answers always give the same result. */
+  function score(answers) {
+    var s = {}, first = {}, i, t;
+    for (t in TYPES) { s[t] = 0; first[t] = 99; }
+    for (i = 0; i < answers.length; i++) {
+      var q = QUESTIONS[i];
+      if (!q) continue;
+      var type = q.picks[answers[i]];
+      if (!type) continue;
+      s[type] += 2;
+      if (first[type] === 99) first[type] = i;
+    }
+    var best = null, bestScore = -1;
+    for (t in TYPES) {
+      if (s[t] > bestScore || (s[t] === bestScore && first[t] < first[best])) {
+        best = t; bestScore = s[t];
+      }
+    }
+    return { type: best, scores: s, first: first };
+  }
+
+  function money(h) { return Math.round(h * 4.345 * RATE / 10000) * 10000; }
+
+  return { TYPES: TYPES, QUESTIONS: QUESTIONS, TOOLS: TOOLS, PICKS: PICKS,
+           RATE: RATE, score: score, money: money };
+})();
+
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'monomint.lifeleak.v1';
+  var APP_ID = '11-life-leak-quiz';
+  var $ = function (id) { return document.getElementById(id); };
+  var I = window.MonoMintI18n || { lang: 'ko', t: function (k) { return k; }, onChange: function () {}, apply: function () {} };
+  function t(k, v) { return I.t(k, v); }
+  function lang() { return I.lang === 'en' ? 'en' : 'ko'; }
+
+  var state = { step: 0, answers: [], done: false, lastType: null, lastRun: null };
+
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ app_id: APP_ID }, params || {})); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* ---------- number / unit formatting ---------- */
+  function num(n) {
+    try { return Math.round(n).toLocaleString(lang() === 'en' ? 'en-US' : 'ko-KR'); } catch (e) {
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+  }
+  function hours(h) {
+    var s = (Math.round(h * 10) / 10).toString();
+    return lang() === 'en' ? s + (h === 1 ? ' hour' : ' hours') : s + '시간';
+  }
+  /* KO reads 60만 원 / EN reads ₩600,000 — a big lump sum is easier to scan in 만원. */
+  function money(h) {
+    var w = LeakData.money(h);
+    if (lang() === 'en') return '₩' + num(w);
+    var man = Math.round(w / 10000);
+    return num(man) + '만 원';
+  }
+
+  /* ---------- storage / share ---------- */
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        v: 1, step: state.step, answers: state.answers, done: state.done, lang: lang()
+      }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (!s || s.v !== 1 || !Array.isArray(s.answers)) return null;
+      if (s.answers.length > 5) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function answerFromHash() {
+    var m = /^#a=(\d(?:\.\d){4})$/.exec(window.location.hash || '');
+    if (!m) return null;
+    var parts = m[1].split('.').map(Number);
+    for (var i = 0; i < parts.length; i++) if (!(parts[i] >= 0 && parts[i] <= 3)) return null;
+    return parts;
+  }
+  function shareUrl(answers) {
+    var url = new URL(window.location.href);
+    url.hash = 'a=' + answers.join('.');
+    return url.toString();
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
+  }
+
+  /* ---------- quiz ---------- */
+  function renderQuestion() {
+    var q = LeakData.QUESTIONS[state.step];
+    var total = LeakData.QUESTIONS.length;
+    $('qNum').textContent = String(state.step + 1);
+    $('qTotal').textContent = String(total);
+    $('qFill').style.width = Math.round((state.step + 1) / total * 100) + '%';
+    $('qBar').setAttribute('aria-valuenow', String(state.step + 1));
+    $('qTitle').textContent = t(q.id + '.t');
+    $('qHelp').textContent = t(q.id + '.h');
+    $('qHint').textContent = t('q.hint');
+    $('backBtn').hidden = state.step === 0;
+
+    var keys = ['a', 'b', 'c', 'd'], html = '';
+    for (var i = 0; i < keys.length; i++) {
+      html += '<button class="opt" type="button" data-opt="' + i + '" aria-pressed="' +
+              (state.answers[state.step] === i ? 'true' : 'false') + '">' +
+              '<span class="k" aria-hidden="true">' + keys[i].toUpperCase() + '</span>' +
+              '<span class="txt">' + esc(t(q.id + '.' + keys[i])) + '</span></button>';
+    }
+    $('opts').innerHTML = html;
+  }
+
+  function pick(index) {
+    state.answers[state.step] = index;
+    track('quiz_answer', { step: state.step + 1 });
+    if (state.step < LeakData.QUESTIONS.length - 1) {
+      state.step += 1;
+      save();
+      renderQuestion();
+      try { $('qTitle').focus({ preventScroll: true }); } catch (e) {}
+      return;
+    }
+    finish();
+  }
+
+  function finish() {
+    state.done = true;
+    save();
+    renderResult();
+    track('quiz_result', { type: state.lastType });
+    try { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  /* ---------- result ---------- */
+  function toolRow(i, id) {
+    var tool = LeakData.TOOLS[id];
+    var name = t('tool.' + id);
+    var why = t('tool.' + id + '.why');
+    return '<a class="tool-row" href="' + tool.href + '"' + (tool.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+           '<span class="n" aria-hidden="true">' + (i + 1) + '</span>' +
+           '<span class="t"><b>' + esc(name) + '</b><span>' + esc(why) + '</span></span>' +
+           '<span class="go" aria-hidden="true">→</span></a>';
+  }
+
+  function renderResult() {
+    var run = LeakData.score(state.answers);
+    state.lastRun = run;
+    state.lastType = run.type;
+    var T = LeakData.TYPES[run.type];
+    var name = t('r.' + run.type + '.name');
+
+    var chips = '';
+    for (var i = 0; i < state.answers.length; i++) {
+      var q = LeakData.QUESTIONS[i];
+      var k = ['a', 'b', 'c', 'd'][state.answers[i]];
+      chips += '<li>' + esc(t(q.id + '.s')) + ' <b>' + esc(t(q.id + '.' + k + '.s')) + '</b></li>';
+    }
+
+    var tools = '';
+    var picks = LeakData.PICKS[run.type];
+    for (i = 0; i < picks.length; i++) tools += toolRow(i, picks[i]);
+
+    var html =
+      '<p class="res-eyebrow">' + esc(t('res.eyebrow')) + '</p>' +
+      '<p class="res-code">' + esc(T.code) + ' · ' + esc(t('res.count', { pct: Math.round(run.scores[run.type] / 10 * 100) })) + '</p>' +
+      '<h2 class="res-name">' + esc(name) + '</h2>' +
+      '<p class="res-tag">' + esc(t('r.' + run.type + '.tag')) + '</p>' +
+      '<p class="res-note">' + esc(t('r.' + run.type + '.note')) + '</p>' +
+      '<dl class="res-stats">' +
+        '<div class="stat"><dt>' + esc(t('res.time')) + '</dt><dd>' + esc(hours(T.h)) +
+          '<small>' + esc(t('res.perWeek')) + '</small></dd></div>' +
+        '<div class="stat"><dt>' + esc(t('res.money')) + '</dt><dd>' + esc(money(T.h)) +
+          '<small>' + esc(t('res.perMonth')) + '</small></dd></div>' +
+      '</dl>' +
+      '<p class="res-note">' + esc(t('res.moneyNote')) + '</p>' +
+      '<ul class="res-answers" aria-label="' + esc(t('res.answers')) + '">' + chips + '</ul>' +
+      '<div class="cure"><h3>' + esc(t('res.cure')) + '</h3><p>' + esc(t('r.' + run.type + '.cure')) + '</p></div>' +
+      '<h3 class="res-h3">' + esc(t('res.tools')) + '</h3>' +
+      '<div class="tools-list">' + tools + '</div>' +
+      '<div class="preview"><canvas id="shareCard" width="1080" height="1080" role="img" aria-label="' +
+        esc(name + ' — ' + t('card.kicker')) + '"></canvas>' +
+        '<p>' + esc(t('res.preview')) + '</p></div>' +
+      '<div class="res-actions">' +
+        '<button class="mm-btn" id="saveBtn" type="button">' + esc(t('btn.card')) + '</button>' +
+        '<button class="mm-btn mm-btn--ghost mm-btn--mint" id="copyBtn" type="button">' + esc(t('btn.copy')) + '</button>' +
+        '<button class="mm-btn mm-btn--ghost" id="linkBtn" type="button">' + esc(t('btn.link')) + '</button>' +
+        '<button class="mm-btn mm-btn--ghost" id="retakeBtn" type="button">' + esc(t('btn.retake')) + '</button>' +
+      '</div>';
+
+    var res = $('result');
+    res.innerHTML = html;
+    res.hidden = false;
+    $('quiz').hidden = true;
+    drawCard();
+    wireResult();
+  }
+
+  function wireResult() {
+    $('saveBtn').addEventListener('click', function () { downloadCard(); });
+    $('copyBtn').addEventListener('click', function () {
+      copyText(shareText()).then(function () { toast(t('toast.copied')); track('text_copy'); },
+                                 function () { toast(t('toast.copyFail')); });
+    });
+    $('linkBtn').addEventListener('click', function () {
+      var url = shareUrl(state.answers);
+      try { history.replaceState(history.state, '', url); } catch (e) {}
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: t('share.title'), url: url })
+          .then(function () { track('link_share', { method: 'os' }); }, function () {});
+        return;
+      }
+      copyText(url).then(function () { toast(t('toast.linkCopied')); track('link_share', { method: 'clipboard' }); },
+                         function () { toast(t('toast.copyFail')); });
+    });
+    $('retakeBtn').addEventListener('click', function () { restart(); });
+  }
+
+  function restart() {
+    state.step = 0;
+    state.answers = [];
+    state.done = false;
+    state.lastType = null;
+    $('result').hidden = true;
+    $('result').innerHTML = '';
+    $('quiz').hidden = false;
+    try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) {}
+    save();
+    renderQuestion();
+    try { $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    track('quiz_retake');
+  }
+
+  function shareText() {
+    var T = LeakData.TYPES[state.lastType];
+    var name = t('r.' + state.lastType + '.name');
+    return [
+      t('share.title'),
+      name + ' (' + T.code.split(' · ')[1] + ')',
+      t('share.line', { h: hours(T.h), m: money(T.h) }),
+      t('share.cta'),
+      shareUrl(state.answers)
+    ].join('\n');
+  }
+
+  /* ---------- 1080x1080 share card (Canvas, nothing leaves the browser) ---------- */
+  var FONT = '"Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif';
+
+  function wrap(ctx, text, maxWidth, maxLines) {
+    var words = String(text).split(' ');
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = words[i];
+        if (lines.length === maxLines) break;
+      } else {
+        line = test;
+      }
+    }
+    if (lines.length < maxLines && line) lines.push(line);
+    if (lines.length === maxLines && words.length) {
+      /* trim an over-long last line with an ellipsis */
+      var last = lines[maxLines - 1];
+      while (ctx.measureText(last + '…').width > maxWidth && last.length > 1) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + (last.length < (String(text).length) ? '…' : '');
+    }
+    return lines;
+  }
+
+  function drawCard() {
+    var cv = $('shareCard');
+    if (!cv || !cv.getContext) return null;
+    var ctx = cv.getContext('2d');
+    var W = 1080, H = 1080, pad = 84;
+    var T = LeakData.TYPES[state.lastType];
+    var name = t('r.' + state.lastType + '.name');
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#060809';
+    ctx.fillRect(0, 0, W, H);
+
+    var g = ctx.createRadialGradient(W * 0.5, 0, 40, W * 0.5, 0, 760);
+    g.addColorStop(0, 'rgba(56, 242, 199, .20)');
+    g.addColorStop(0.55, 'rgba(56, 242, 199, .05)');
+    g.addColorStop(1, 'rgba(56, 242, 199, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    /* frame */
+    ctx.strokeStyle = 'rgba(56, 242, 199, .35)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    /* brand line */
+    ctx.fillStyle = '#38f2c7';
+    ctx.font = '700 30px ' + FONT;
+    ctx.fillText('MonoMint', pad, 128);
+    ctx.fillStyle = '#8e9997';
+    ctx.font = '700 24px ' + FONT;
+    ctx.fillText(t('card.kicker'), pad, 166);
+
+    /* type code */
+    ctx.fillStyle = '#38f2c7';
+    ctx.font = '800 26px ' + FONT;
+    ctx.fillText(T.code, pad, 268);
+
+    /* type name, up to two lines */
+    ctx.fillStyle = '#f0f4f2';
+    var size = name.length > 12 ? 78 : 92;
+    ctx.font = '800 ' + size + 'px ' + FONT;
+    var nameLines = wrap(ctx, name, W - pad * 2, 2);
+    for (var i = 0; i < nameLines.length; i++) {
+      ctx.fillText(nameLines[i], pad, 366 + i * (size * 1.12));
+    }
+
+    /* tagline */
+    var ty = 366 + nameLines.length * (size * 1.12) + 26;
+    ctx.fillStyle = '#c3cdca';
+    ctx.font = '600 38px ' + FONT;
+    var tagLines = wrap(ctx, t('r.' + state.lastType + '.tag'), W - pad * 2, 3);
+    for (i = 0; i < tagLines.length; i++) ctx.fillText(tagLines[i], pad, ty + i * 54);
+
+    /* this week's one action — the part that makes the card worth keeping */
+    var cureLabelY = Math.min(620, ty + tagLines.length * 54 + 34);
+    ctx.fillStyle = '#38f2c7';
+    ctx.font = '800 22px ' + FONT;
+    ctx.fillText(t('res.cure').toUpperCase(), pad, cureLabelY);
+    ctx.fillStyle = '#dfe7e4';
+    ctx.font = '600 28px ' + FONT;
+    var cureLines = wrap(ctx, t('r.' + state.lastType + '.cure'), W - pad * 2, 3);
+    for (i = 0; i < cureLines.length; i++) ctx.fillText(cureLines[i], pad, cureLabelY + 46 + i * 40);
+
+    /* stats */
+    var sy = 856;
+    ctx.strokeStyle = 'rgba(255, 255, 255, .14)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad, sy - 56);
+    ctx.lineTo(W - pad, sy - 56);
+    ctx.stroke();
+
+    ctx.fillStyle = '#8e9997';
+    ctx.font = '700 24px ' + FONT;
+    ctx.fillText(t('res.time'), pad, sy);
+    ctx.fillText(t('res.money'), pad + 400, sy);
+
+    ctx.fillStyle = '#38f2c7';
+    ctx.font = '800 62px ' + FONT;
+    ctx.fillText(hours(T.h), pad, sy + 64);
+    ctx.fillText(money(T.h), pad + 400, sy + 64);
+
+    /* footer */
+    ctx.fillStyle = '#6f7a77';
+    ctx.font = '600 24px ' + FONT;
+    ctx.fillText(t('card.cta'), pad, H - 96);
+    ctx.fillStyle = '#38f2c7';
+    ctx.font = '700 24px ' + FONT;
+    ctx.fillText('monomint-lab.github.io/Monomint.Services', pad, H - 56);
+
+    return cv;
+  }
+
+  function cardDataUrl() {
+    var cv = drawCard();
+    if (!cv) return '';
+    try { return cv.toDataURL('image/png'); } catch (e) { return ''; }
+  }
+
+  function downloadCard() {
+    var cv = drawCard();
+    if (!cv) { toast(t('toast.cardFail')); return; }
+    var url;
+    try { url = cv.toDataURL('image/png'); } catch (e) { toast(t('toast.cardFail')); return; }
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'monomint-leak-' + state.lastType + '.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast(t('toast.saved'));
+    track('card_save', { type: state.lastType });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy'));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  /* ---------- wiring ---------- */
+  function wire() {
+    $('opts').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-opt]') : null;
+      if (!btn) return;
+      pick(+btn.getAttribute('data-opt'));
+    });
+    $('backBtn').addEventListener('click', function () {
+      if (state.step === 0) return;
+      state.step -= 1;
+      save();
+      renderQuestion();
+      try { $('qTitle').focus({ preventScroll: true }); } catch (e) {}
+    });
+
+    I.onChange(function () {
+      if (state.done) renderResult();
+      else renderQuestion();
+    });
+  }
+
+  function boot() {
+    wire();
+    var shared = answerFromHash();
+    if (shared) {
+      state.answers = shared;
+      state.step = shared.length - 1;
+      state.done = true;
+      state.lastType = LeakData.score(shared).type;
+      renderResult();
+      track('app_start', { via: 'share' });
+      return;
+    }
+    var saved = load();
+    if (saved && saved.done && saved.answers.length === 5) {
+      state.answers = saved.answers;
+      state.step = 4;
+      state.done = true;
+      state.lastType = LeakData.score(saved.answers).type;
+      renderResult();
+      track('app_start', { via: 'saved' });
+      return;
+    }
+    if (saved && saved.answers.length && !saved.done) {
+      state.answers = saved.answers;
+      state.step = Math.min(saved.answers.length, 4);
+    }
+    renderQuestion();
+    track('app_start');
+  }
+
+  window.LeakApp = {
+    pick: pick, restart: restart, score: LeakData.score,
+    cardDataUrl: cardDataUrl, shareText: shareText,
+    shareUrl: function () { return shareUrl(state.answers); },
+    get type() { return state.lastType; }
+  };
+  boot();
+})();
+</script>
+</body>
+</html>
