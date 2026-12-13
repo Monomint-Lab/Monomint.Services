@@ -1,10 +1,10 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.3.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.4.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
   ko: {
-    'doc.title': 'MonoMint 도구함 — 2027 월급 계산기 · AI 프롬프트 제조기 · 시험지 생성기 · 누수 유형 테스트',
-    'doc.description': '2027년 최신 4대보험 요율로 연봉별 월 실수령액을 비교하는 계산기, 업무용 AI 프롬프트를 5칸으로 조립하는 프롬프트 빌더, 개념·단어장을 빈칸·4지선다·OX 시험지로 바꾸는 시험지 생성기, 5문항 30초로 돈과 시간이 새는 유형을 찾는 누수 유형 테스트. 설치·회원가입 없이 링크만 열면 바로 쓰고, 입력값은 기기에만 저장됩니다.',
+    'doc.title': 'MonoMint 도구함 — 2027 월급 계산기 · AI 프롬프트 제조기 · 시험지 생성기 · 누수 유형 테스트 · 부모님 인터뷰 질문',
+    'doc.description': '2027년 최신 4대보험 요율로 연봉별 월 실수령액을 비교하는 계산기, 업무용 AI 프롬프트를 5칸으로 조립하는 프롬프트 빌더, 개념·단어장을 빈칸·4지선다·OX 시험지로 바꾸는 시험지 생성기, 5문항 30초로 돈과 시간이 새는 유형을 찾는 누수 유형 테스트, 부모님께 물어볼 질문 12개로 목소리를 남기는 인터뷰 도구. 설치·회원가입 없이 링크만 열면 바로 쓰고, 입력값은 기기에만 저장됩니다.',
     'og.locale': 'ko_KR',
     'meta.inLanguage': 'ko',
 
@@ -12,7 +12,7 @@ window.MM_I18N = {
     'nav.arcade': '게임',
     'eyebrow': 'MONOMINT · TOOLS',
     'h1': '필요할 때,<br><em>꺼내 쓰는 도구.</em>',
-    'lede': '설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>, <b>AI 프롬프트 제조기</b>, <b>시험지 생성기</b>, <b>퇴직금·연차수당 계산기</b>, <b>30초 누수 유형 테스트</b>를 한곳에 모았고, 새 도구가 계속 같은 자리에 추가됩니다.',
+    'lede': '설치도 회원가입도 없이 링크만 열면 바로. <b>월급 계산기</b>, <b>AI 프롬프트 제조기</b>, <b>시험지 생성기</b>, <b>퇴직금·연차수당 계산기</b>, <b>30초 누수 유형 테스트</b>, <b>부모님 인터뷰 질문</b>을 한곳에 모았고, 새 도구가 계속 같은 자리에 추가됩니다.',
     'grid.aria': '도구 목록',
 
     'card.02.kicker': 'NO.02 · TOOL',
@@ -65,6 +65,16 @@ window.MM_I18N = {
     'card.11.guide': '가이드·6유형',
     'card.11.short': '30초 시작',
 
+    'card.12.kicker': 'NO.12 · STORY',
+    'card.12.title': '부모님 인터뷰 질문',
+    'card.12.desc': '부모님께 물어볼 질문 12개를 한 장씩 띄우고, 목소리는 이 기기에만 녹음해 인터뷰 북으로 남깁니다.',
+    'card.12.tag1': '질문 60개',
+    'card.12.tag2': '기기 녹음',
+    'card.12.tag3': '인쇄 북',
+    'card.12.cta': '인터뷰 시작',
+    'card.12.guide': '가이드·질문 60',
+    'card.12.short': '12문항 시작',
+
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
     'foot.privacy': '개인정보처리방침',
@@ -76,8 +86,8 @@ window.MM_I18N = {
   },
 
   en: {
-    'doc.title': 'MonoMint Tools — pay calculator, AI prompt builder, exam maker and leak test',
-    'doc.description': 'Free browser tools from MonoMint: no install, no sign-up. Compare 2026 vs 2027 monthly take-home pay, assemble a five-field prompt for ChatGPT, Claude or Gemini, turn your notes into an exam, and find your money-and-hours leak type in thirty seconds.',
+    'doc.title': 'MonoMint Tools — pay calculator, AI prompt builder, exam maker, leak test and family interview',
+    'doc.description': 'Free browser tools from MonoMint: no install, no sign-up. Compare 2026 vs 2027 monthly take-home pay, assemble a five-field prompt for ChatGPT, Claude or Gemini, turn your notes into an exam, find your money-and-hours leak type in thirty seconds, and interview your parents with twelve questions in their own voice.',
     'og.locale': 'en_US',
     'meta.inLanguage': 'en',
 
@@ -85,7 +95,7 @@ window.MM_I18N = {
     'nav.arcade': 'Games',
     'eyebrow': 'MONOMINT · TOOLS',
     'h1': 'When you need it,<br><em>the tool you reach for.</em>',
-    'lede': 'Open a link and start — no install, no sign-up. The <b>pay calculator</b>, the <b>AI prompt builder</b>, the <b>exam maker</b>, the <b>severance calculator</b> and the <b>30-second leak test</b> live here, and new tools join them in the same place.',
+    'lede': 'Open a link and start — no install, no sign-up. The <b>pay calculator</b>, the <b>AI prompt builder</b>, the <b>exam maker</b>, the <b>severance calculator</b>, the <b>30-second leak test</b> and the <b>family interview questions</b> live here, and new tools join them in the same place.',
     'grid.aria': 'List of tools',
 
     'card.02.kicker': 'NO.02 · TOOL',
@@ -137,6 +147,16 @@ window.MM_I18N = {
     'card.11.cta': 'Take the test',
     'card.11.guide': 'Guide · 6 types',
     'card.11.short': 'Start',
+
+    'card.12.kicker': 'NO.12 · STORY',
+    'card.12.title': 'Ask your parents',
+    'card.12.desc': 'Twelve questions for your parents, one per screen. Their voice is recorded on this device only and kept in a printable book.',
+    'card.12.tag1': '60 questions',
+    'card.12.tag2': 'Local audio',
+    'card.12.tag3': 'Print book',
+    'card.12.cta': 'Start the interview',
+    'card.12.guide': 'Guide · 60 questions',
+    'card.12.short': 'Start',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',
