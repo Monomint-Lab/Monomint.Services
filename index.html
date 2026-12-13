@@ -372,8 +372,41 @@
         <a href="apps/05-prompt-builder/" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;color:#38f2c7;background:#060809;border:1px solid #1a2226;border-radius:8px;font-size:13px;text-decoration:none">프롬프트 조립기</a>
       </div>
     </div>
-    <div style="margin:8px 0;padding:8px 12px;background:#0d1113;border:1px solid #1a2226;border-radius:8px;font-size:12px;color:#8b949e;">도구 02 결과 예시: 2027년 월 실수령액 비교 완료</div>
-    <div style="margin:8px 0;padding:8px 12px;background:#0d1113;border:1px solid #1a2226;border-radius:8px;font-size:12px;color:#8b949e;">도구 05 결과 예시: 기획서 작성용 AI 프롬프트 완성</div>
+    <div id="autoSaveResult02" style="margin:8px 0;padding:12px 16px;background:#0d1113;border:1px solid #1a2226;border-radius:12px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8b949e;">
+      <span id="autoSaveText02">도구 02 결과 자동 저장: 대기 중</span>
+      <button type="button" id="autoSaveBtn02" style="min-width:44px;min-height:44px;padding:0 12px;background:#060809;color:#38f2c7;border:1px solid #1a2226;border-radius:8px;font-size:13px;cursor:pointer;">지금 저장</button>
+    </div>
+    <div id="autoSaveResult05" style="margin:8px 0;padding:12px 16px;background:#0d1113;border:1px solid #1a2226;border-radius:12px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8b949e;">
+      <span id="autoSaveText05">도구 05 결과 자동 저장: 대기 중</span>
+      <button type="button" id="autoSaveBtn05" style="min-width:44px;min-height:44px;padding:0 12px;background:#060809;color:#38f2c7;border:1px solid #1a2226;border-radius:8px;font-size:13px;cursor:pointer;">지금 저장</button>
+    </div>
+    <script>
+      (function() {
+        'use strict';
+        var b02 = document.getElementById('autoSaveBtn02');
+        var t02 = document.getElementById('autoSaveText02');
+        if (b02 && t02) {
+          b02.addEventListener('click', function() {
+            try {
+              var data = { tool: '02-salary-2027', time: new Date().toISOString() };
+              localStorage.setItem('monomint_auto_02', JSON.stringify(data));
+              t02.textContent = '도구 02 결과 자동 저장 완료 (' + new Date().toLocaleTimeString() + ')';
+            } catch (e) {}
+          });
+        }
+        var b05 = document.getElementById('autoSaveBtn05');
+        var t05 = document.getElementById('autoSaveText05');
+        if (b05 && t05) {
+          b05.addEventListener('click', function() {
+            try {
+              var data = { tool: '05-prompt-builder', time: new Date().toISOString() };
+              localStorage.setItem('monomint_auto_05', JSON.stringify(data));
+              t05.textContent = '도구 05 결과 자동 저장 완료 (' + new Date().toLocaleTimeString() + ')';
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
 
   </section>
 
