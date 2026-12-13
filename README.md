@@ -15,6 +15,7 @@ MonoMint의 **도구**만 모은 사이트입니다. 게임은 [Monomint.Web-Arc
 | 06 | 빈칸·객관식 시험지 생성기 | `/apps/06-exam-maker/` | v1.1.0 |
 | 10 | 퇴직금·연차수당 계산기 | `/apps/10-severance-leave/` | v1.0.0 |
 | 11 | 내 돈·시간 누수 유형 30초 테스트 | `/apps/11-life-leak-quiz/` | v1.0.0 |
+| 12 | 부모님 인터뷰 질문 (Before It’s Too Late) | `/apps/12-before-too-late/` | v1.0.0 |
 
 ## 구조
 
@@ -35,6 +36,7 @@ tools/qa.py           배포 전 검증 (Playwright)
 ```
 python3 tools/qa.py           # 로컬 (http.server 자동 기동)
 python3 tools/qa.py --live    # 라이브 GitHub Pages
+node --test apps/12-before-too-late/tests/   # NO.12 질문 엔진 단위 테스트 (설치 없음)
 ```
 
 통과 조건은 게임 사이트와 같습니다: 모든 페이지 HTTP 200 · 콘솔 에러 0 · 가로 스크롤 0 ·

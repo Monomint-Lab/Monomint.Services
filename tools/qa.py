@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.3.0"},
+    {"path": "", "label": "/", "pill": "v1.4.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.2.0"},
@@ -56,6 +56,8 @@ PAGES = (
     {"path": "apps/10-severance-leave/guide.html", "label": "/apps/10-severance-leave/guide.html", "pill": "v1.0.0"},
     {"path": "apps/11-life-leak-quiz/", "label": "/apps/11-life-leak-quiz/", "pill": "v1.0.0"},
     {"path": "apps/11-life-leak-quiz/guide.html", "label": "/apps/11-life-leak-quiz/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/12-before-too-late/", "label": "/apps/12-before-too-late/", "pill": "v1.0.0"},
+    {"path": "apps/12-before-too-late/guide.html", "label": "/apps/12-before-too-late/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -68,6 +70,12 @@ PB_PATH = "apps/05-prompt-builder/"
 EM_PATH = "apps/06-exam-maker/"
 SEV_PATH = "apps/10-severance-leave/"
 LEAK_PATH = "apps/11-life-leak-quiz/"
+BEFORE_PATH = "apps/12-before-too-late/"
+# NO.12 regression (P0). Default setup (엄마 · 70대 · 12문항 · seed 0) always
+# builds this set; sensitive questions are capped at 2 and come last.
+BEFORE_IDS = ["child-03", "child-04", "me-06", "me-07", "love-01", "love-02",
+              "work-01", "work-04", "hard-02", "leg-04", "leg-10", "hard-04"]
+A4_PX = 1123  # 297mm at 96 dpi: one printed book page must not be taller
 # NO.11 regression (P0). Answers 0·1·0·0·2 → commute · sign · sign · salary · sign,
 # so the type is 사인부터 하는 호구 (6 of 10 points, 60% match), 2.5 h/week → 27만 원.
 LEAK_ANSWERS = (0, 1, 0, 0, 2)
@@ -95,6 +103,7 @@ EN_TARGETS = (
     ("apps/10-severance-leave/?lang=en", "#calcBtn", "Calculate"),
     ("apps/10-severance-leave/guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
     (LEAK_PATH + "?lang=en", "#qTitle", "On the way to work, what comes to mind first?"),
+    (BEFORE_PATH + "?lang=en", "#startBtn", "Start the interview"),
 )
 
 JS_TAPS = r"""
@@ -244,6 +253,14 @@ JS_LIVE11 = r"""
 () => {
   const a = document.querySelector('a.card-main[href="apps/11-life-leak-quiz/"]');
   const g = document.querySelector('a.card-guide[href="apps/11-life-leak-quiz/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+JS_LIVE12 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/12-before-too-late/"]');
+  const g = document.querySelector('a.card-guide[href="apps/12-before-too-late/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
 }
 """
@@ -596,6 +613,7 @@ def run(live=False):
             live06 = None
             live10 = None
             live11 = None
+            live12 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -604,6 +622,7 @@ def run(live=False):
                 live06 = page.evaluate(JS_LIVE06)
                 live10 = page.evaluate(JS_LIVE10)
                 live11 = page.evaluate(JS_LIVE11)
+                live12 = page.evaluate(JS_LIVE12)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -623,6 +642,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 10-severance-leave card (main link + guide pill)")
             if not live11:
                 failures.append("PORTAL: no live 11-life-leak-quiz card (main link + guide pill)")
+            if not live12:
+                failures.append("PORTAL: no live 12-before-too-late card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -1069,6 +1090,158 @@ def run(live=False):
             detail["leakquiz"] = {"ok": bool(leak_ok), "got": leak, "opened": opened,
                                   "expected": LEAK_EXPECT, "errors": [short_err(e) for e in leak_errs]}
 
+            # 6e. 12-before-too-late — the default set is fixed, a short answer
+            #     gets one follow-up, a break comes after question 5, the book
+            #     prints one A4 page per question without overflow, the card
+            #     draws, the .ics repeats weekly x4, the link carries question ids
+            #     only, a refused or missing microphone falls back to notes, a
+            #     fake microphone really records, and a received pack opens.
+            bf = {}
+            bf_errs = []
+            def bf_page(c, url):
+                pg = c.new_page()
+                pg.on("console", lambda m: bf_errs.append(m.text) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: bf_errs.append(str(e)))
+                pg.goto(url, wait_until="load", timeout=30000)
+                pg.wait_for_timeout(350)
+                return pg
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                ctx.add_init_script("try { if (!sessionStorage.getItem('qa')) { localStorage.clear(); sessionStorage.setItem('qa', '1'); } } catch (e) {}")
+                page = bf_page(ctx, base + BEFORE_PATH)
+                bf["heads"] = page.evaluate(
+                    "() => ({gtag: !!document.querySelector('script[src*=\"googletagmanager.com/gtag/js?id=G-SLP33NQ8TS\"]'),"
+                    " adsense: !!document.querySelector('meta[name=\"google-adsense-account\"][content=\"ca-pub-4329093663684341\"]')})")
+                bf["ids"] = page.evaluate("() => window.BeforeApp.state().ids")
+                bf["list"] = page.locator("#qList li").count()
+                bf["paid_hidden"] = page.evaluate("() => document.getElementById('kitBtn').hidden && document.getElementById('partnerBtn').hidden")
+                page.locator("#startBtn").click()
+                page.wait_for_timeout(250)
+                bf["q1"] = page.locator("#dQ").inner_text().strip()
+                bf["q_font"] = page.evaluate("() => parseFloat(getComputedStyle(document.getElementById('dQ')).fontSize)")
+                bf["next_off"] = page.locator("#nextBtn").is_disabled()
+                page.locator("#answer").fill("부산 바닷가 집")
+                page.locator("#nextBtn").click()
+                page.wait_for_timeout(150)
+                bf["follow"] = page.locator("#followBox").is_visible()
+                bf["step_after_follow"] = page.evaluate("() => window.BeforeApp.state().step")
+                page.locator("#nextBtn").click()
+                page.wait_for_timeout(150)
+                bf["step2"] = page.evaluate("() => window.BeforeApp.state().step")
+                page.locator("#answer").fill("가" * 45)
+                page.locator("#nextBtn").click()
+                page.wait_for_timeout(150)
+                bf["step3"] = page.evaluate("() => window.BeforeApp.state().step")
+                page.reload(wait_until="load")
+                page.wait_for_timeout(350)
+                bf["resume"] = page.locator("#resumeBtn").is_visible()
+                page.locator("#resumeBtn").click()
+                page.wait_for_timeout(200)
+                for _ in range(3):
+                    page.locator("#skipBtn").click()
+                    page.wait_for_timeout(120)
+                bf["rest"] = page.locator("#rest").is_visible()
+                page.locator("#stopBtn").click()
+                page.wait_for_timeout(250)
+                bf["done"] = page.locator("#done").is_visible()
+                bf["sum"] = page.locator("#doneSum").inner_text().strip()
+                bf["book"] = page.evaluate("() => window.BeforeApp.buildBook()")
+                page.emulate_media(media="print")
+                bf["pages"] = page.evaluate(
+                    "() => [...document.querySelectorAll('#book .bk-page')].map(e => ({h: Math.round(e.getBoundingClientRect().height),"
+                    " over: e.scrollHeight > e.clientHeight + 1}))")
+                page.emulate_media(media="screen")
+                bf["card"] = len(page.evaluate("() => document.getElementById('cardCanvas').toDataURL('image/png')"))
+                bf["ics"] = page.evaluate("() => window.BeforeApp.icsText()")
+                bf["share"] = page.evaluate("() => window.BeforeApp.shareText()")
+                page.close()
+                ctx.close()
+                # A refused microphone: the browser answers NotAllowedError, exactly
+                # what a visitor pressing "Block" produces (headless Chromium would
+                # otherwise report a missing device instead).
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                ctx.add_init_script("try { localStorage.clear(); if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia ="
+                                    " () => Promise.reject(new DOMException('Permission denied', 'NotAllowedError')); } catch (e) {}")
+                page = bf_page(ctx, base + BEFORE_PATH)
+                page.locator("#startBtn").click()
+                page.locator("#recBtn").click()
+                page.wait_for_timeout(4200)
+                bf["denied"] = page.locator("#recMsg").inner_text().strip()
+                page.locator("#answer").fill("녹음 없이 적은 답")
+                bf["denied_next"] = page.locator("#nextBtn").is_enabled()
+                page.close()
+                ctx.close()
+                # A browser without MediaRecorder (old iOS Safari).
+                ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE)
+                ctx.add_init_script("try { delete window.MediaRecorder; window.MediaRecorder = undefined; localStorage.clear(); } catch (e) {}")
+                page = bf_page(ctx, base + BEFORE_PATH)
+                page.locator("#startBtn").click()
+                page.locator("#recBtn").click()
+                page.wait_for_timeout(200)
+                bf["unsupported"] = page.locator("#recMsg").inner_text().strip()
+                page.close()
+                # A received question pack.
+                page = bf_page(ctx, base + BEFORE_PATH + "#p=father.child-01.leg-02")
+                bf["pack"] = page.evaluate("() => ({banner: !document.getElementById('packBanner').hidden,"
+                                           " n: document.querySelectorAll('#qList li').length, rel: window.BeforeApp.state().rel})")
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("BEFORE: could not observe (%s)" % short_err(str(e)))
+            # A real (fake-device) microphone: a separate Chromium with a fake mic.
+            try:
+                mic = pw.chromium.launch(args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"])
+                ctx = mic.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+                page = bf_page(ctx, base + BEFORE_PATH)
+                page.locator("#startBtn").click()
+                page.locator("#recBtn").click()
+                page.wait_for_timeout(5200)
+                page.locator("#recStop").click()
+                page.wait_for_timeout(700)
+                bf["rec"] = page.evaluate("() => ({shown: !document.getElementById('recDone').hidden,"
+                                          " name: document.getElementById('recDoneLink').getAttribute('download'),"
+                                          " href: document.getElementById('recDoneLink').href.slice(0, 5),"
+                                          " next: !document.getElementById('nextBtn').disabled})")
+                page.close()
+                ctx.close()
+                mic.close()
+            except Exception as e:
+                failures.append("BEFORE record: could not observe (%s)" % short_err(str(e)))
+
+            pages_ok = len(bf.get("pages") or []) == 13 and all(p["h"] <= A4_PX + 2 and not p["over"] for p in bf.get("pages") or [])
+            rec = bf.get("rec") or {}
+            checks = {
+                "heads": (bf.get("heads") or {}).get("gtag") and (bf.get("heads") or {}).get("adsense"),
+                "set": bf.get("ids") == BEFORE_IDS and bf.get("list") == 12,
+                "paid_hidden": bf.get("paid_hidden") is True,
+                "deck": bf.get("q1") == "어릴 때 살던 집은 어떤 집이었어요?" and (bf.get("q_font") or 0) >= 28 and bf.get("next_off") is True,
+                "follow": bf.get("follow") is True and bf.get("step_after_follow") == 0 and bf.get("step2") == 1 and bf.get("step3") == 2,
+                "resume": bf.get("resume") is True,
+                "break": bf.get("rest") is True,
+                "done": bf.get("done") is True and "질문 12개" in (bf.get("sum") or ""),
+                "book": bf.get("book") == 13 and pages_ok,
+                "card": (bf.get("card") or 0) > 50000,
+                "ics": "RRULE:FREQ=WEEKLY;COUNT=4" in (bf.get("ics") or "") and "T190000" in (bf.get("ics") or ""),
+                "share": "#p=mother.child-03.child-04." in (bf.get("share") or ""),
+                "denied": "녹음 없이도 괜찮아요" in (bf.get("denied") or "") and bf.get("denied_next") is True,
+                "unsupported": "지원하지 않아요" in (bf.get("unsupported") or ""),
+                "pack": bf.get("pack") == {"banner": True, "n": 2, "rel": "father"},
+                "record": rec.get("shown") is True and rec.get("href") == "blob:" and rec.get("next") is True
+                          and bool(re.match(r"^엄마_\d{4}-\d\d-\d\d_child-03\.(webm|m4a|ogg)$", rec.get("name") or "")),
+            }
+            bad = [k for k, v in checks.items() if not v]
+            if bf and bad:
+                failures.append("BEFORE: flow failed %s (ids=%r follow=%r/%r/%r rest=%r sum=%r book=%r pages=%r card=%r denied=%r unsupported=%r pack=%r rec=%r)"
+                                % (bad, bf.get("ids"), bf.get("follow"), bf.get("step_after_follow"), bf.get("step2"),
+                                   bf.get("rest"), bf.get("sum"), bf.get("book"), (bf.get("pages") or [])[:2],
+                                   bf.get("card"), bf.get("denied"), bf.get("unsupported"), bf.get("pack"), rec))
+            if bf_errs:
+                failures.append("BEFORE: %d console/page error(s): %s" % (len(bf_errs), short_err(bf_errs[0])))
+            bf.pop("ics", None)
+            detail["before"] = {"ok": bool(bf) and not bad and not bf_errs, "checks": checks, "got": bf,
+                                "errors": [short_err(e) for e in bf_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -1185,8 +1358,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 5:
-                    failures.append("CARDS %dpx: found %s cards, expected 5" % (width, rec.get("count")))
+                if rec.get("count", 0) < 6:
+                    failures.append("CARDS %dpx: found %s cards, expected 6" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
@@ -1250,6 +1423,7 @@ def run(live=False):
         "exammaker": detail.get("exammaker", {}),
         "severance": detail.get("severance", {}),
         "leakquiz": detail.get("leakquiz", {}),
+        "before": detail.get("before", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -1283,6 +1457,8 @@ def print_table(rep):
     lines.append("SEVERANCE 10         %s" % ("ok" if sv.get("ok") else "FAIL"))
     lq = rep.get("leakquiz", {})
     lines.append("LEAKQUIZ 11          %s" % ("ok" if lq.get("ok") else "FAIL"))
+    bq = rep.get("before", {})
+    lines.append("BEFORE 12            %s" % ("ok" if bq.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None
