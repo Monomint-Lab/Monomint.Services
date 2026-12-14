@@ -92,6 +92,7 @@ apps/10-severance-leave/       퇴직금·연차수당 계산기 (index·guide·
 apps/11-life-leak-quiz/        누수 유형 30초 테스트 (index·guide·i18n)
 apps/12-before-too-late/       부모님 인터뷰 질문 (index·guide·i18n·questions·engine·recorder·app·style·tests)
 apps/13-card-video-maker/      카드 영상 메이커 (index·guide·i18n·engine·app·tests)
+apps/invisible-work/          마음 노동 영수증 (index·guide·style·i18n·tasks·audit·app·tests)
 assets/                        brand.css · portal.css · legal.css · i18n.js · 아이콘
 tools/qa.py                    배포 전 검증 (Playwright)
 privacy.html · terms.html      개인정보처리방침·이용약관
