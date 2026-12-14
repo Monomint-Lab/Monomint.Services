@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.7.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.8.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -101,6 +101,15 @@ window.MM_I18N = {
     'card.17.cta': '환급액 계산',
     'card.17.guide': '가이드·한도표',
     'card.17.short': '예시로 계산',
+    'card.18.kicker': 'NO.18 · HOME',
+    'card.18.title': '청약 가점 계산기',
+    'card.18.desc': '무주택기간, 부양가족, 통장 가입기간만 적으면 84점 만점 청약 가점과 1년 뒤 점수가 바로 나와요.',
+    'card.18.tag1': '84점 만점',
+    'card.18.tag2': '1년 뒤 점수',
+    'card.18.tag3': '점수대별 팁',
+    'card.18.cta': '가점 계산',
+    'card.18.guide': '가이드·점수표',
+    'card.18.short': '예시로 계산',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -211,6 +220,15 @@ window.MM_I18N = {
     'card.17.cta': 'Work it out',
     'card.17.guide': 'Guide · limits',
     'card.17.short': 'Try the example',
+    'card.18.kicker': 'NO.18 · HOME',
+    'card.18.title': 'Housing subscription score',
+    'card.18.desc': 'Enter years without a home, dependents and account length to see your subscription score out of 84 and next year’s.',
+    'card.18.tag1': 'Out of 84',
+    'card.18.tag2': 'Next year',
+    'card.18.tag3': 'Tips by score',
+    'card.18.cta': 'Work it out',
+    'card.18.guide': 'Guide · points',
+    'card.18.short': 'Try the example',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',

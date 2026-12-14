@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.7.0"},
+    {"path": "", "label": "/", "pill": "v1.8.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.3.0"},
@@ -64,6 +64,8 @@ PAGES = (
     {"path": "apps/invisible-work/guide.html", "label": "/apps/invisible-work/guide.html", "pill": "v1.0.1"},
     {"path": "apps/pension-tax-refund/", "label": "/apps/pension-tax-refund/", "pill": "v1.0.0"},
     {"path": "apps/pension-tax-refund/guide.html", "label": "/apps/pension-tax-refund/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/cheongyak-score/", "label": "/apps/cheongyak-score/", "pill": "v1.0.0"},
+    {"path": "apps/cheongyak-score/guide.html", "label": "/apps/cheongyak-score/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -80,6 +82,7 @@ BEFORE_PATH = "apps/12-before-too-late/"
 CVM_PATH = "apps/13-card-video-maker/"
 IW_PATH = "apps/invisible-work/"
 PTR_PATH = "apps/pension-tax-refund/"
+CYS_PATH = "apps/cheongyak-score/"
 # NO.16 regression (P0). This device presses every stage of all 36 tasks (93);
 # the other person's code says they notice the six planning tasks only. So:
 # carried 99, unowned 0, overlap 6, and the five to hand over are the first
@@ -128,6 +131,8 @@ EN_TARGETS = (
     (IW_PATH + "?lang=en", "#modeAlone", "Just me"),
     (PTR_PATH + "?lang=en", "#copyBtn", "Copy the result"),
     (PTR_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
+    (CYS_PATH + "?lang=en", "#copyBtn", "Copy the result"),
+    (CYS_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
 )
 
 JS_TAPS = r"""
@@ -311,6 +316,29 @@ JS_LIVE17 = r"""
   const g = document.querySelector('a.card-guide[href="apps/pension-tax-refund/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
 }
+"""
+
+JS_LIVE18 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/cheongyak-score/"]');
+  const g = document.querySelector('a.card-guide[href="apps/cheongyak-score/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.18: the score screen, read straight from the page.
+JS_CYS_READ = r"""
+() => ({
+  num: document.getElementById('outNum').textContent.trim(),
+  band: document.getElementById('outBand').textContent.trim(),
+  parts: [...document.querySelectorAll('#parts .part-top b')].map(b => b.textContent.trim()),
+  tips: [...document.querySelectorAll('#tips li')].map(li => li.textContent.trim()),
+  tbl: document.querySelectorAll('#scaleTable tbody tr').length,
+  mine: [...document.querySelectorAll('#scaleTable tbody tr')].map((tr, i) => tr.querySelector('.mine') ? i : -1).filter(i => i >= 0),
+  spouse: document.getElementById('spouseNote').hidden ? '' : document.getElementById('spouseNote').textContent.trim(),
+  homelessOff: document.getElementById('homelessIn').disabled,
+  faq: document.querySelectorAll('#faq details').length
+})
 """
 
 # NO.17: what the calculator shows, read straight from the page.
@@ -719,6 +747,7 @@ def run(live=False):
             live13 = None
             live16 = None
             live17 = None
+            live18 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -731,6 +760,7 @@ def run(live=False):
                 live13 = page.evaluate(JS_LIVE13)
                 live16 = page.evaluate(JS_LIVE16)
                 live17 = page.evaluate(JS_LIVE17)
+                live18 = page.evaluate(JS_LIVE18)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -758,6 +788,8 @@ def run(live=False):
                 failures.append("PORTAL: no live invisible-work card (main link + guide pill)")
             if not live17:
                 failures.append("PORTAL: no live pension-tax-refund card (main link + guide pill)")
+            if not live18:
+                failures.append("PORTAL: no live cheongyak-score card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -1666,6 +1698,78 @@ def run(live=False):
             detail["pension"] = {"ok": bool(ptr) and not ptr_bad and not ptr_errs, "checks": ptr_checks, "got": ptr,
                                  "errors": [short_err(e) for e in ptr_errs]}
 
+            # 6i. cheongyak-score — the example (기혼, 만 36세, 무주택 6년,
+            #     부양가족 3명, 통장 8년) scores 44점 (14 + 20 + 10) with a
+            #     +3 next-year tip; 미혼 27세 drops 무주택 to 0 with its tip;
+            #     "집이 있음" disables the years field; a 15-year spouse
+            #     account adds 3점 to a 4-year account (6 → 9); 84점 at the
+            #     top; the scale table has 7 rows and marks one; four FAQ
+            #     items; the copy text carries the score; nothing is stored.
+            cys = {}
+            cys_errs = []
+            try:
+                ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE)
+                page = ctx.new_page()
+                page.on("console", lambda m: cys_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: cys_errs.append(str(e)))
+                page.goto(base + CYS_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                cys["first"] = page.evaluate(JS_CYS_READ)
+                cys["copy"] = page.evaluate("() => window.CheongyakApp.copyText()")
+                page.locator("#mSingle").click()
+                page.locator("#ageIn").fill("27")
+                page.wait_for_timeout(100)
+                cys["young"] = page.evaluate(JS_CYS_READ)
+                page.locator("#resetBtn").click()
+                page.locator("#hYes").click()
+                page.wait_for_timeout(100)
+                cys["owns"] = page.evaluate(JS_CYS_READ)
+                page.locator("#resetBtn").click()
+                page.locator("#accYIn").fill("4")
+                page.locator("#moreBox summary").click()
+                page.locator("#spYIn").fill("15")
+                page.wait_for_timeout(100)
+                cys["spouse"] = page.evaluate(JS_CYS_READ)
+                page.locator("#ageIn").fill("55")
+                page.locator("#homelessIn").fill("20")
+                page.locator("#depIn").fill("6")
+                page.locator("#accYIn").fill("16")
+                page.wait_for_timeout(100)
+                cys["max"] = page.evaluate(JS_CYS_READ)
+                page.locator("#resetBtn").click()
+                page.wait_for_timeout(100)
+                cys["reset"] = page.evaluate(JS_CYS_READ)
+                cys["stored"] = page.evaluate("() => Object.keys(localStorage).filter(k => k.indexOf('cheongyak') >= 0)")
+                cys["scroll"] = page.evaluate(JS_SCROLL)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("CHEONGYAK: could not observe (%s)" % short_err(str(e)))
+            f = cys.get("first") or {}
+            g = lambda k: cys.get(k) or {}
+            cys_checks = {
+                "first": f.get("num") == "44점" and f.get("parts") == ["14 / 32점", "20 / 35점", "10 / 17점"]
+                         and "3점 올라 47점" in " ".join(f.get("tips") or []) and f.get("faq") == 4,
+                "table": f.get("tbl") == 7 and f.get("mine") == [4],
+                "copy": "44점" in (cys.get("copy") or "") and "84점" in (cys.get("copy") or ""),
+                "young": g("young").get("parts", [""])[0] == "0 / 32점" and "만 30세" in " ".join(g("young").get("tips") or []),
+                "owns": g("owns").get("homelessOff") is True and g("owns").get("num") == "30점",
+                "spouse": g("spouse").get("parts", ["", "", ""])[2] == "9 / 17점" and "+3점" in (g("spouse").get("spouse") or ""),
+                "max": g("max").get("num") == "84점",
+                "reset": g("reset").get("num") == "44점" and g("reset").get("homelessOff") is False,
+                "no_store": cys.get("stored") == [],
+                "scroll": bool(cys.get("scroll")) and cys["scroll"][0] <= cys["scroll"][1] + 1,
+            }
+            cys_bad = [k for k, v in cys_checks.items() if not v]
+            if cys and cys_bad:
+                failures.append("CHEONGYAK: flow failed %s (first=%r young=%r owns=%r spouse=%r max=%r scroll=%r)"
+                                % (cys_bad, f, g("young").get("parts"), g("owns").get("num"), g("spouse").get("parts"),
+                                   g("max").get("num"), cys.get("scroll")))
+            if cys_errs:
+                failures.append("CHEONGYAK: %d console/page error(s): %s" % (len(cys_errs), short_err(cys_errs[0])))
+            detail["cheongyak"] = {"ok": bool(cys) and not cys_bad and not cys_errs, "checks": cys_checks, "got": cys,
+                                   "errors": [short_err(e) for e in cys_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -1782,8 +1886,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 9:
-                    failures.append("CARDS %dpx: found %s cards, expected 9" % (width, rec.get("count")))
+                if rec.get("count", 0) < 10:
+                    failures.append("CARDS %dpx: found %s cards, expected 10" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
