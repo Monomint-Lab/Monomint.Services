@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.9.0"},
+    {"path": "", "label": "/", "pill": "v1.10.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.3.0"},
@@ -60,6 +60,8 @@ PAGES = (
     {"path": "apps/12-before-too-late/guide.html", "label": "/apps/12-before-too-late/guide.html", "pill": "v1.0.0"},
     {"path": "apps/13-card-video-maker/", "label": "/apps/13-card-video-maker/", "pill": "v1.0.0"},
     {"path": "apps/13-card-video-maker/guide.html", "label": "/apps/13-card-video-maker/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/14-demo-recorder/", "label": "/apps/14-demo-recorder/", "pill": "v1.0.0"},
+    {"path": "apps/14-demo-recorder/guide.html", "label": "/apps/14-demo-recorder/guide.html", "pill": "v1.0.0"},
     {"path": "apps/invisible-work/", "label": "/apps/invisible-work/", "pill": "v1.0.0"},
     {"path": "apps/invisible-work/guide.html", "label": "/apps/invisible-work/guide.html", "pill": "v1.0.1"},
     {"path": "apps/pension-tax-refund/", "label": "/apps/pension-tax-refund/", "pill": "v1.0.0"},
@@ -82,6 +84,7 @@ SEV_PATH = "apps/10-severance-leave/"
 LEAK_PATH = "apps/11-life-leak-quiz/"
 BEFORE_PATH = "apps/12-before-too-late/"
 CVM_PATH = "apps/13-card-video-maker/"
+DR_PATH = "apps/14-demo-recorder/"
 IW_PATH = "apps/invisible-work/"
 PTR_PATH = "apps/pension-tax-refund/"
 CYS_PATH = "apps/cheongyak-score/"
@@ -131,6 +134,8 @@ EN_TARGETS = (
     (LEAK_PATH + "?lang=en", "#qTitle", "On the way to work, what comes to mind first?"),
     (BEFORE_PATH + "?lang=en", "#startBtn", "Start the interview"),
     (CVM_PATH + "?lang=en", "#makeBtn", "Make the video"),
+    (DR_PATH + "?lang=en", "#makeBtn", "Make the video"),
+    (DR_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Record"),
     (IW_PATH + "?lang=en", "#modeAlone", "Just me"),
     (PTR_PATH + "?lang=en", "#copyBtn", "Copy the result"),
     (PTR_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
@@ -305,6 +310,79 @@ JS_LIVE13 = r"""
   const g = document.querySelector('a.card-guide[href="apps/13-card-video-maker/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
 }
+"""
+
+JS_LIVE14 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/14-demo-recorder/"]');
+  const g = document.querySelector('a.card-guide[href="apps/14-demo-recorder/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.14: a short test video made in the page (a moving square, 3 s), handed
+# to the file input the way a picked file would be.
+JS_DR_SOURCE = r"""
+() => new Promise((resolve, reject) => {
+  const c = document.createElement('canvas');
+  c.width = 640; c.height = 360;
+  const g = c.getContext('2d');
+  const stream = c.captureStream(30);
+  const mr = new MediaRecorder(stream, {mimeType: 'video/webm'});
+  const chunks = [];
+  mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => {
+    const blob = new Blob(chunks, {type: 'video/webm'});
+    const f = new File([blob], 'qa-demo.webm', {type: 'video/webm'});
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    const inp = document.getElementById('fileIn');
+    inp.files = dt.files;
+    inp.dispatchEvent(new Event('change', {bubbles: true}));
+    resolve(blob.size);
+  };
+  const t0 = performance.now();
+  const draw = () => {
+    const t = (performance.now() - t0) / 1000;
+    g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 640, 360);
+    g.fillStyle = '#0f6b58'; g.fillRect(40 + (t * 160) % 520, 140, 80, 80);
+    g.fillStyle = '#111'; g.font = '28px sans-serif'; g.fillText('QA ' + t.toFixed(1), 20, 40);
+  };
+  draw();
+  mr.start(250);
+  const iv = setInterval(draw, 33);
+  setTimeout(() => { clearInterval(iv); draw(); mr.stop(); }, 3000);
+  setTimeout(() => reject(new Error('source timed out')), 9000);
+})
+"""
+
+JS_DR_INIT = r"""
+() => ({
+  trust: !!document.getElementById('trust') && !document.getElementById('trust').hidden
+         && document.getElementById('trust').textContent.trim().length > 0,
+  note: !document.getElementById('mobileNote').hidden,
+  noteText: document.getElementById('mobileNote').textContent.trim(),
+  rec: !document.getElementById('recBtn').hidden,
+  file: !!document.getElementById('fileIn'),
+  edit: !document.getElementById('edit').hidden,
+  capture: window.DemoApp.canCapture(),
+  make: window.DemoApp.canMake(),
+  state: window.DemoApp.state(),
+  gtag: typeof window.gtag === 'function',
+  adsense: !!document.querySelector('script[src*="adsbygoogle"]')
+})
+"""
+
+JS_DR_RESULT = r"""
+() => ({
+  shown: !document.getElementById('result').hidden,
+  href: (document.getElementById('dlLink').getAttribute('href') || '').slice(0, 5),
+  name: document.getElementById('dlLink').getAttribute('download'),
+  meta: document.getElementById('resMeta').textContent.trim(),
+  ms: Number(document.getElementById('resMeta').getAttribute('data-ms')) || 0,
+  size: Number(document.getElementById('resMeta').getAttribute('data-size')) || 0,
+  tools: Array.from(document.querySelectorAll('#resTools a')).map(a => a.getAttribute('href'))
+})
 """
 
 JS_LIVE16 = r"""
@@ -789,6 +867,7 @@ def run(live=False):
                 live11 = page.evaluate(JS_LIVE11)
                 live12 = page.evaluate(JS_LIVE12)
                 live13 = page.evaluate(JS_LIVE13)
+                live14 = page.evaluate(JS_LIVE14)
                 live16 = page.evaluate(JS_LIVE16)
                 live17 = page.evaluate(JS_LIVE17)
                 live18 = page.evaluate(JS_LIVE18)
@@ -816,6 +895,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 12-before-too-late card (main link + guide pill)")
             if not live13:
                 failures.append("PORTAL: no live 13-card-video-maker card (main link + guide pill)")
+            if not live14:
+                failures.append("PORTAL: no live 14-demo-recorder card (main link + guide pill)")
             if not live16:
                 failures.append("PORTAL: no live invisible-work card (main link + guide pill)")
             if not live17:
@@ -1874,6 +1955,144 @@ def run(live=False):
             detail["gift"] = {"ok": bool(gm) and not gm_bad and not gm_errs, "checks": gm_checks, "got": gm,
                               "errors": [short_err(e) for e in gm_errs]}
 
+            # 6k. 14-demo-recorder — a refused screen share says so with no
+            #     error; a 3 s test video opened as a file reaches the editor;
+            #     a second zoom at the same moment is refused, an overlap made
+            #     by editing blocks the make until it is deleted; the caption
+            #     stops at 40 characters; the video is made within its length
+            #     + 5 s under monomint-demo-YYYYMMDD; every shape x background
+            #     records once at its own size; a browser without screen
+            #     capture gets the computer note and keeps the file path.
+            dr = {}
+            dr_errs = []
+            def dr_page(c, url):
+                pg = c.new_page()
+                pg.on("console", lambda m: dr_errs.append(m.text) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: dr_errs.append(str(e)))
+                pg.goto(url, wait_until="load", timeout=30000)
+                pg.wait_for_timeout(300)
+                return pg
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE, accept_downloads=True)
+                ctx.add_init_script(
+                    "try { localStorage.clear();"
+                    " const deny = () => Promise.reject(new DOMException('denied', 'NotAllowedError'));"
+                    " if (navigator.mediaDevices) { navigator.mediaDevices.getDisplayMedia = deny; }"
+                    " else { Object.defineProperty(navigator, 'mediaDevices', {value: {getDisplayMedia: deny}}); }"
+                    " } catch (e) {}")
+                page = dr_page(ctx, base + DR_PATH)
+                dr["init"] = page.evaluate(JS_DR_INIT)
+                page.locator("#recBtn").click()
+                page.wait_for_timeout(400)
+                dr["denied"] = page.evaluate("() => ({shown: !document.getElementById('srcMsg').hidden,"
+                                             " msg: document.getElementById('srcMsg').textContent.trim(),"
+                                             " edit: !document.getElementById('edit').hidden})")
+                dr["made"] = page.evaluate(JS_DR_SOURCE)
+                page.wait_for_selector("#edit:not([hidden])", timeout=15000)
+                page.wait_for_timeout(300)
+                dr["source"] = page.evaluate("() => window.DemoApp.source()")
+                page.locator("#zoomAdd").click()
+                page.wait_for_timeout(150)
+                page.locator("#zoomAdd").click()
+                page.wait_for_timeout(150)
+                dr["again"] = page.evaluate("() => ({rows: document.querySelectorAll('#zoomList .zm').length,"
+                                            " msg: document.getElementById('zoomMsg').textContent.trim()})")
+                page.evaluate("() => new Promise(r => { const v = document.getElementById('srcVideo');"
+                              " const d = window.DemoApp.source().duration;"
+                              " v.addEventListener('seeked', () => r(), {once: true}); v.currentTime = Math.max(0, d - 1); setTimeout(r, 2000); })")
+                page.locator("#zoomAdd").click()
+                page.wait_for_timeout(150)
+                dr["two"] = page.evaluate("() => window.DemoApp.state().zooms")
+                second = page.locator("#zoomList .zm").nth(1).locator(".zf-start")
+                second.fill("1")
+                second.dispatch_event("change")
+                page.wait_for_timeout(150)
+                page.locator("#makeBtn").click()
+                page.wait_for_timeout(300)
+                dr["blocked"] = page.evaluate("() => ({msg: document.getElementById('makeMsg').textContent.trim(),"
+                                              " bad: document.querySelectorAll('#zoomList .zm.is-bad').length,"
+                                              " result: !document.getElementById('result').hidden,"
+                                              " making: !document.getElementById('progress').hidden})")
+                page.locator("#zoomList .zm").nth(1).locator(".zm-del").click()
+                page.wait_for_timeout(150)
+                page.locator("#capIn").fill("가" * 45)
+                page.wait_for_timeout(150)
+                dr["caption"] = page.evaluate("() => ({len: Array.from(document.getElementById('capIn').value).length,"
+                                              " state: Array.from(window.DemoApp.state().caption).length,"
+                                              " count: document.getElementById('capCount').textContent.trim()})")
+                page.locator("#makeBtn").click()
+                page.wait_for_selector("#result:not([hidden])", timeout=40000)
+                dr["res"] = page.evaluate(JS_DR_RESULT)
+                dr["zooms"] = len(page.evaluate("() => window.DemoApp.state().zooms"))
+                with page.expect_download(timeout=15000) as dl:
+                    page.locator("#dlLink").click()
+                dr["download"] = dl.value.suggested_filename
+                matrix = []
+                for ratio in ("16:9", "9:16", "1:1"):
+                    for bg in ("ink", "mint", "dusk"):
+                        r = page.evaluate("([r, b]) => window.DemoApp.exportOnce(r, b)", [ratio, bg])
+                        r.update({"ratio": ratio, "bg": bg})
+                        matrix.append(r)
+                dr["matrix"] = matrix
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("DEMO: could not observe (%s)" % short_err(str(e)))
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                ctx.add_init_script("try { localStorage.clear();"
+                                    " if (navigator.mediaDevices) { navigator.mediaDevices.getDisplayMedia = undefined; } } catch (e) {}")
+                page = dr_page(ctx, base + DR_PATH)
+                dr["mobile"] = page.evaluate(JS_DR_INIT)
+                dr["mobile"]["fileShown"] = page.evaluate("() => { const l = document.getElementById('fileLbl');"
+                                                          " return !!l && l.getBoundingClientRect().height > 0; }")
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("DEMO mobile: could not observe (%s)" % short_err(str(e)))
+            dinit = dr.get("init") or {}
+            dres = dr.get("res") or {}
+            dsrc = dr.get("source") or {}
+            dmtx = dr.get("matrix") or []
+            dmob = dr.get("mobile") or {}
+            dur = dsrc.get("duration") or 0
+            dr_dims = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
+            two = dr.get("two") or []
+            dr_checks = {
+                "heads": dinit.get("gtag") is True and dinit.get("adsense") is True,
+                "start": dinit.get("trust") is True and dinit.get("note") is False and dinit.get("rec") is True
+                         and dinit.get("capture") is True and dinit.get("make") is True and dinit.get("edit") is False
+                         and (dinit.get("state") or {}).get("ratio") == "16:9" and (dinit.get("state") or {}).get("watermark") is True,
+                "denied": (dr.get("denied") or {}).get("shown") is True and "취소" in ((dr.get("denied") or {}).get("msg") or "")
+                          and (dr.get("denied") or {}).get("edit") is False,
+                "source": dsrc.get("ready") is True and 2 <= dur <= 4.5 and (dsrc.get("w"), dsrc.get("h")) == (640, 360),
+                "again": (dr.get("again") or {}).get("rows") == 1 and "이미 줌 구간" in ((dr.get("again") or {}).get("msg") or ""),
+                "second": len(two) == 2,
+                "blocked": "겹쳐요" in ((dr.get("blocked") or {}).get("msg") or "") and (dr.get("blocked") or {}).get("bad", 0) >= 1
+                           and (dr.get("blocked") or {}).get("result") is False and (dr.get("blocked") or {}).get("making") is False,
+                "caption": (dr.get("caption") or {}).get("len") == 40 and (dr.get("caption") or {}).get("state") == 40,
+                "export": dres.get("shown") is True and dres.get("href") == "blob:" and (dres.get("size") or 0) > 10000
+                          and 0 < (dres.get("ms") or 0) <= (dur + 5) * 1000 and dr.get("zooms") == 1
+                          and bool(re.match(r"^(MP4|WEBM) · ", dres.get("meta") or "")),
+                "file": bool(re.match(r"^monomint-demo-\d{8}\.(mp4|webm)$", dr.get("download") or "")),
+                "cross": dres.get("tools") == ["../../apps/13-card-video-maker/", "../../apps/05-prompt-builder/"],
+                "matrix": len(dmtx) == 9 and all((m.get("size") or 0) > 5000 and (m.get("w"), m.get("h")) == dr_dims[m["ratio"]]
+                                                and 0 < (m.get("ms") or 0) <= ((m.get("total") or dur) + 5) * 1000 for m in dmtx),
+                "mobile": dmob.get("note") is True and "PC 크롬·엣지" in (dmob.get("noteText") or "") and dmob.get("rec") is False
+                          and dmob.get("capture") is False and dmob.get("fileShown") is True,
+            }
+            dr_bad = [k for k, v in dr_checks.items() if not v]
+            if dr and dr_bad:
+                failures.append("DEMO: flow failed %s (init=%r denied=%r source=%r again=%r two=%r blocked=%r caption=%r res=%r file=%r matrix=%r mobile=%r)"
+                                % (dr_bad, dinit, dr.get("denied"), dsrc, dr.get("again"), two, dr.get("blocked"), dr.get("caption"),
+                                   dres, dr.get("download"),
+                                   [(m.get("ratio"), m.get("bg"), m.get("w"), m.get("h"), m.get("size"), m.get("ms")) for m in dmtx],
+                                   dmob))
+            if dr_errs:
+                failures.append("DEMO: %d console/page error(s): %s" % (len(dr_errs), short_err(dr_errs[0])))
+            detail["demo"] = {"ok": bool(dr) and not dr_bad and not dr_errs, "checks": dr_checks, "got": dr,
+                              "errors": [short_err(e) for e in dr_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -1990,8 +2209,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 11:
-                    failures.append("CARDS %dpx: found %s cards, expected 11" % (width, rec.get("count")))
+                if rec.get("count", 0) < 12:
+                    failures.append("CARDS %dpx: found %s cards, expected 12" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"

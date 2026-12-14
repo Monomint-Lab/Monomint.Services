@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.9.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.10.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -83,6 +83,15 @@ window.MM_I18N = {
     'card.13.cta': '영상 만들기',
     'card.13.guide': '가이드·파일 형식',
     'card.13.short': '예시로 만들기',
+    'card.14.kicker': 'NO.14 · DEMO',
+    'card.14.title': '데모 녹화 메이커',
+    'card.14.desc': '만든 사이트를 화면 녹화하면 배경·자막·줌을 입힌 소개 영상이 됩니다. 영상은 서버로 올라가지 않아요.',
+    'card.14.tag1': '화면 녹화',
+    'card.14.tag2': '줌 구간',
+    'card.14.tag3': '설치 0',
+    'card.14.cta': '녹화하기',
+    'card.14.guide': '가이드·줌 잡는 법',
+    'card.14.short': '영상 파일로 꾸미기',
     'card.16.kicker': 'NO.16 · HOME',
     'card.16.title': '마음 노동 영수증',
     'card.16.desc': '보이지 않는 집안일 36가지를 각자 체크하고 코드로 합치면, 판정 없는 영수증과 넘길 일 5개가 나와요.',
@@ -211,6 +220,15 @@ window.MM_I18N = {
     'card.13.cta': 'Make a video',
     'card.13.guide': 'Guide · file types',
     'card.13.short': 'Try the example',
+    'card.14.kicker': 'NO.14 · DEMO',
+    'card.14.title': 'Demo recorder',
+    'card.14.desc': 'Record your site or tool and get a launch video with a background, a caption and zoom. Nothing is uploaded.',
+    'card.14.tag1': 'Screen recording',
+    'card.14.tag2': 'Zoom moments',
+    'card.14.tag3': 'No install',
+    'card.14.cta': 'Record',
+    'card.14.guide': 'Guide · placing zooms',
+    'card.14.short': 'Style a video file',
     'card.16.kicker': 'NO.16 · HOME',
     'card.16.title': 'Invisible work receipt',
     'card.16.desc': 'Check 36 unseen home tasks each, join them with a code, and get a no-blame receipt plus five tasks to hand over.',
