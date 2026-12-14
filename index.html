@@ -141,6 +141,18 @@
   .ptr-bars i:nth-child(3) { height: 70%; }
   .ptr-bars i:nth-child(4) { height: 100%; background: var(--mint); box-shadow: 0 0 14px rgba(56, 242, 199, .4); }
   .ptr-coin { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 22px; border-radius: 50%; border: 2px solid var(--mint); background: rgba(56, 242, 199, .1); color: var(--mint); font-size: 22px; font-weight: 900; line-height: 1; }
+  /* v1.8.0 — NO.18 cheongyak-score artwork: a house outline beside a score
+     meter that is almost full (CSS only). */
+  .card-art--cys { display: flex; align-items: flex-end; justify-content: center; gap: 20px; padding: 0 24px 22px; }
+  .cys-house { position: relative; width: 64px; height: 76px; }
+  .cys-house::before { content: ""; position: absolute; left: 0; top: 0; width: 0; height: 0;
+    border-left: 32px solid transparent; border-right: 32px solid transparent; border-bottom: 28px solid var(--mint); }
+  .cys-house::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 48px;
+    border: 2px solid var(--mint); border-top: 0; border-radius: 0 0 6px 6px; background: rgba(56, 242, 199, .1); }
+  .cys-meter { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 4px; }
+  .cys-meter b { font-size: 26px; font-weight: 900; line-height: 1; color: var(--mint); font-variant-numeric: tabular-nums; }
+  .cys-meter i { display: block; width: 70px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+  .cys-meter i::before { content: ""; display: block; width: 82%; height: 100%; border-radius: 999px; background: var(--mint); box-shadow: 0 0 12px rgba(56, 242, 199, .4); }
   /* v1.6.0 — NO.16 invisible-work artwork: a receipt strip with a torn
      edge, its total line in mint, beside two small tick marks. Pure CSS. */
   .card-art--iw { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 0 24px; }
@@ -177,7 +189,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.7.0</span>
+      <span class="mm-pill">v1.8.0</span>
       <a class="mm-navlink" href="https://monomint-lab.github.io/Monomint.Web-Arcade/" data-i18n="nav.arcade">게임</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -559,6 +571,37 @@
     </div>
     <!--/MM:CARD:pension-tax-refund-->
 
+    <!--MM:CARD:cheongyak-score-->
+    <div class="card card--live">
+      <a class="card-main" href="apps/cheongyak-score/" data-app-id="cheongyak-score">
+        <div class="card-art card-art--cys" aria-hidden="true">
+          <span class="cys-house"></span>
+          <span class="cys-meter"><b>69</b><i></i></span>
+        </div>
+        <div class="card-body">
+          <p class="kicker"><span class="dot"></span><span data-i18n="card.18.kicker">NO.18 · HOME</span></p>
+          <h2 data-i18n="card.18.title">청약 가점 계산기</h2>
+          <p class="desc" data-i18n="card.18.desc">무주택기간, 부양가족, 통장 가입기간만 적으면 84점 만점 청약 가점과 1년 뒤 점수가 바로 나와요.</p>
+          <div class="tags">
+            <span data-i18n="card.18.tag1">84점 만점</span><span data-i18n="card.18.tag2">1년 뒤 점수</span><span data-i18n="card.18.tag3">점수대별 팁</span>
+          </div>
+          <span class="cta"><span id="cta18" data-i18n="card.18.cta">가점 계산</span> <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div class="card-aux">
+        <a class="card-guide mm-btn mm-btn--ghost mm-btn--chip" href="apps/cheongyak-score/guide.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.6-.9 5-.9 7.5.6v13c-2.5-1.5-4.9-1.5-7.5-.6zM19.5 5.2c-2.6-.9-5-.9-7.5.6v13c2.5-1.5 4.9-1.5 7.5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="card.18.guide">가이드·점수표</span>
+        </a>
+        <a class="card-daily" href="apps/cheongyak-score/">
+          <span data-i18n="card.18.short">예시로 계산</span> <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+    <!--/MM:CARD:cheongyak-score-->
+
     <div style="margin:16px 0;padding:12px 16px;background:#0d1113;border:1px solid #1a2226;border-radius:12px;display:flex;gap:12px;align-items:center;justify-content:space-between">
       <span style="color:#8b949e;font-size:13px">연관 계산 도구 이동</span>
       <div style="display:flex;gap:8px">
@@ -678,7 +721,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=1.7.0"></script>
+<script src="i18n.js?v=1.8.0"></script>
 <script src="assets/i18n.js?v=1.9.1"></script>
 <script>
 /* Tool-card clicks → GA4 'select_app'. Wrapped so an ad blocker or a blocked
