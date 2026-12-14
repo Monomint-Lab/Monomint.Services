@@ -148,7 +148,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.0.0</span>
+      <span class="mm-pill">v1.0.1</span>
       <a class="mm-navlink mm-navlink--mint" href="index.html" data-i18n="guide.nav.app">체크 시작</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -272,7 +272,7 @@
 </main>
 <footer class="mm-foot">
   <p class="mm-foot-line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
-  <p class="mm-foot-note">MonoMint by Carpe.diem · 마음 노동 영수증 가이드 v1.0.0</p>
+  <p class="mm-foot-note">MonoMint by Carpe.diem · 마음 노동 영수증 가이드 v1.0.1</p>
   <p class="mm-foot-links">
     <a href="index.html">체크리스트</a>
     <span aria-hidden="true">·</span>
@@ -285,6 +285,23 @@
 </footer>
 </div>
 <script src="i18n.js?v=1.0.0"></script>
+<script>
+  /* v1.0.1 — the guide shares the tool's dictionary; keep the guide's own
+     title and description instead of the tool's. */
+  (function () {
+    var D = window.MM_I18N;
+    if (!D) return;
+    var meta = document.querySelector('meta[name="description"]');
+    if (D.ko) {
+      D.ko['doc.title'] = document.title;
+      D.ko['doc.description'] = meta ? meta.getAttribute('content') : D.ko['doc.description'];
+    }
+    if (D.en) {
+      D.en['doc.title'] = 'What the mental load is — 36 unseen household tasks and done-when cards | MonoMint';
+      D.en['doc.description'] = 'What the mental load is, the 36 household tasks split into noticing, planning and doing, how the two-phone compare works, and how to read the receipt.';
+    }
+  })();
+</script>
 <script src="../../assets/i18n.js?v=1.9.1"></script>
 <script>
 /* The guide body stays Korean; the task list switches with the language

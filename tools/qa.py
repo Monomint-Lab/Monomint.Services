@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.6.0"},
+    {"path": "", "label": "/", "pill": "v1.7.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.3.0"},
@@ -61,7 +61,9 @@ PAGES = (
     {"path": "apps/13-card-video-maker/", "label": "/apps/13-card-video-maker/", "pill": "v1.0.0"},
     {"path": "apps/13-card-video-maker/guide.html", "label": "/apps/13-card-video-maker/guide.html", "pill": "v1.0.0"},
     {"path": "apps/invisible-work/", "label": "/apps/invisible-work/", "pill": "v1.0.0"},
-    {"path": "apps/invisible-work/guide.html", "label": "/apps/invisible-work/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/invisible-work/guide.html", "label": "/apps/invisible-work/guide.html", "pill": "v1.0.1"},
+    {"path": "apps/pension-tax-refund/", "label": "/apps/pension-tax-refund/", "pill": "v1.0.0"},
+    {"path": "apps/pension-tax-refund/guide.html", "label": "/apps/pension-tax-refund/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -77,6 +79,7 @@ LEAK_PATH = "apps/11-life-leak-quiz/"
 BEFORE_PATH = "apps/12-before-too-late/"
 CVM_PATH = "apps/13-card-video-maker/"
 IW_PATH = "apps/invisible-work/"
+PTR_PATH = "apps/pension-tax-refund/"
 # NO.16 regression (P0). This device presses every stage of all 36 tasks (93);
 # the other person's code says they notice the six planning tasks only. So:
 # carried 99, unowned 0, overlap 6, and the five to hand over are the first
@@ -123,6 +126,8 @@ EN_TARGETS = (
     (BEFORE_PATH + "?lang=en", "#startBtn", "Start the interview"),
     (CVM_PATH + "?lang=en", "#makeBtn", "Make the video"),
     (IW_PATH + "?lang=en", "#modeAlone", "Just me"),
+    (PTR_PATH + "?lang=en", "#copyBtn", "Copy the result"),
+    (PTR_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
 )
 
 JS_TAPS = r"""
@@ -298,6 +303,28 @@ JS_LIVE16 = r"""
   const g = document.querySelector('a.card-guide[href="apps/invisible-work/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
 }
+"""
+
+JS_LIVE17 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/pension-tax-refund/"]');
+  const g = document.querySelector('a.card-guide[href="apps/pension-tax-refund/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.17: what the calculator shows, read straight from the page.
+JS_PTR_READ = r"""
+() => ({
+  num: document.getElementById('outNum').textContent.trim(),
+  band: document.getElementById('outBand').textContent.trim(),
+  rows: document.querySelectorAll('#rows dt').length,
+  tips: [...document.querySelectorAll('#tips li')].map(li => li.textContent.trim()),
+  tbl: document.querySelectorAll('#bandTable tbody tr').length,
+  mine: [...document.querySelectorAll('#bandTable thead th.mine')].map(th => th.cellIndex),
+  wage: document.getElementById('kindWage').getAttribute('aria-pressed'),
+  label: document.getElementById('incomeLbl').textContent.trim()
+})
 """
 
 # NO.13: the first screen as a visitor gets it (fresh storage).
@@ -691,6 +718,7 @@ def run(live=False):
             live12 = None
             live13 = None
             live16 = None
+            live17 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -702,6 +730,7 @@ def run(live=False):
                 live12 = page.evaluate(JS_LIVE12)
                 live13 = page.evaluate(JS_LIVE13)
                 live16 = page.evaluate(JS_LIVE16)
+                live17 = page.evaluate(JS_LIVE17)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -727,6 +756,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 13-card-video-maker card (main link + guide pill)")
             if not live16:
                 failures.append("PORTAL: no live invisible-work card (main link + guide pill)")
+            if not live17:
+                failures.append("PORTAL: no live pension-tax-refund card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -1566,6 +1597,75 @@ def run(live=False):
             detail["invisible"] = {"ok": bool(iw) and not iw_bad and not iw_errs, "checks": iw_checks, "got": iw,
                                    "errors": [short_err(e) for e in iw_errs]}
 
+            # 6h. pension-tax-refund — the example (총급여 4,800만, 연금저축
+            #     400만) shows 660,000원 in the 16.5% band with 500만원 of room
+            #     worth 825,000원; "다른 소득도 있음" at 4,800만 moves to 13.2%
+            #     (528,000원); 900만+300만 tells the 300만 over the line; a
+            #     결정세액 of 50만 caps the refund at 550,000원; the band table
+            #     has five rows and marks one column; the copy text carries the
+            #     amount; no console errors. Nothing is stored.
+            ptr = {}
+            ptr_errs = []
+            try:
+                ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE)
+                page = ctx.new_page()
+                page.on("console", lambda m: ptr_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: ptr_errs.append(str(e)))
+                page.goto(base + PTR_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                ptr["first"] = page.evaluate(JS_PTR_READ)
+                ptr["copy"] = page.evaluate("() => window.PensionApp.copyText()")
+                page.locator("#kindIncome").click()
+                page.wait_for_timeout(100)
+                ptr["income"] = page.evaluate(JS_PTR_READ)
+                page.locator("#kindWage").click()
+                page.locator("#pensionIn").fill("900")
+                page.locator("#irpIn").fill("300")
+                page.wait_for_timeout(100)
+                ptr["over"] = page.evaluate(JS_PTR_READ)
+                page.locator("#moreBox summary").click()
+                page.locator("#taxIn").fill("50")
+                page.wait_for_timeout(100)
+                ptr["capped"] = page.evaluate(JS_PTR_READ)
+                page.locator("#taxIn").fill("")
+                page.locator("#isaIn").fill("3000")
+                page.wait_for_timeout(100)
+                ptr["isa"] = page.evaluate(JS_PTR_READ)
+                page.locator("#resetBtn").click()
+                page.wait_for_timeout(100)
+                ptr["reset"] = page.evaluate(JS_PTR_READ)
+                ptr["stored"] = page.evaluate("() => Object.keys(localStorage).filter(k => k.indexOf('pension') >= 0)")
+                ptr["scroll"] = page.evaluate(JS_SCROLL)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("PENSION: could not observe (%s)" % short_err(str(e)))
+            f = ptr.get("first") or {}
+            tips = " ".join(f.get("tips") or [])
+            ptr_checks = {
+                "first": f.get("num") == "660,000원" and "16.5%" in (f.get("band") or "") and f.get("rows") == 6
+                         and "500만원" in tips and "825,000원" in tips and f.get("wage") == "true",
+                "table": f.get("tbl") == 5 and f.get("mine") == [1],
+                "copy": "660,000원" in (ptr.get("copy") or "") and "16.5%" in (ptr.get("copy") or ""),
+                "income": (ptr.get("income") or {}).get("num") == "528,000원" and "13.2%" in ((ptr.get("income") or {}).get("band") or "")
+                          and "종합소득금액" in ((ptr.get("income") or {}).get("label") or "") and (ptr.get("income") or {}).get("mine") == [2],
+                "over": (ptr.get("over") or {}).get("num") == "1,485,000원" and "300만원" in " ".join((ptr.get("over") or {}).get("tips") or []),
+                "capped": (ptr.get("capped") or {}).get("num") == "550,000원",
+                "isa": (ptr.get("isa") or {}).get("num") == "1,980,000원" and (ptr.get("isa") or {}).get("rows") == 7,
+                "reset": (ptr.get("reset") or {}).get("num") == "660,000원",
+                "no_store": ptr.get("stored") == [],
+                "scroll": bool(ptr.get("scroll")) and ptr["scroll"][0] <= ptr["scroll"][1] + 1,
+            }
+            ptr_bad = [k for k, v in ptr_checks.items() if not v]
+            if ptr and ptr_bad:
+                failures.append("PENSION: flow failed %s (first=%r income=%r over=%r capped=%r isa=%r copy=%r)"
+                                % (ptr_bad, f, (ptr.get("income") or {}).get("num"), (ptr.get("over") or {}).get("num"),
+                                   (ptr.get("capped") or {}).get("num"), (ptr.get("isa") or {}).get("num"), ptr.get("copy")))
+            if ptr_errs:
+                failures.append("PENSION: %d console/page error(s): %s" % (len(ptr_errs), short_err(ptr_errs[0])))
+            detail["pension"] = {"ok": bool(ptr) and not ptr_bad and not ptr_errs, "checks": ptr_checks, "got": ptr,
+                                 "errors": [short_err(e) for e in ptr_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -1682,8 +1782,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 8:
-                    failures.append("CARDS %dpx: found %s cards, expected 8" % (width, rec.get("count")))
+                if rec.get("count", 0) < 9:
+                    failures.append("CARDS %dpx: found %s cards, expected 9" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
