@@ -467,6 +467,9 @@
       })();
     </script>
 
+    <div class="card-rel" style="text-align:center;margin-bottom:20px;">
+      <button type="button" id="resetInputsBtn" class="mm-btn" style="padding:12px 24px;min-height:44px;min-width:44px;background:rgba(56,242,199,0.1);color:var(--mm-ink);border:1px solid rgba(56,242,199,0.3);border-radius:8px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;">도구별 입력 초기화</button>
+    </div>
     <div class="card-rel">
       <p class="card-rel-title">연관 계산 도구</p>
       <div class="card-rel-links">
@@ -475,6 +478,32 @@
         <a href="apps/11-life-leak-quiz/index.html">누수 유형 테스트</a>
       </div>
     </div>
+    <script>
+      (function() {
+        var btn = document.getElementById('resetInputsBtn');
+        if (btn) {
+          btn.addEventListener('click', function() {
+            try {
+              var keys = Object.keys(localStorage);
+              for (var i = 0; i < keys.length; i++) {
+                if (keys[i].indexOf('mm_') === 0 || keys[i].indexOf('monomint') === 0 || keys[i].indexOf('salary') === 0 || keys[i].indexOf('prompt') === 0 || keys[i].indexOf('exam') === 0 || keys[i].indexOf('quiz') === 0 || keys[i].indexOf('severance') === 0) {
+                  localStorage.removeItem(keys[i]);
+                }
+              }
+              var inputs = document.querySelectorAll('input, textarea, select');
+              for (var j = 0; j < inputs.length; j++) {
+                if (inputs[j].type === 'checkbox' || inputs[j].type === 'radio') {
+                  inputs[j].checked = false;
+                } else {
+                  inputs[j].value = '';
+                }
+              }
+              alert('모든 도구의 입력과 저장된 데이터가 초기화되었습니다.');
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
   </section>
 
   <footer class="mm-foot">
