@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.5.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.6.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -83,6 +83,15 @@ window.MM_I18N = {
     'card.13.cta': '영상 만들기',
     'card.13.guide': '가이드·파일 형식',
     'card.13.short': '예시로 만들기',
+    'card.16.kicker': 'NO.16 · HOME',
+    'card.16.title': '마음 노동 영수증',
+    'card.16.desc': '보이지 않는 집안일 36가지를 각자 체크하고 코드로 합치면, 판정 없는 영수증과 넘길 일 5개가 나와요.',
+    'card.16.tag1': '36가지 일',
+    'card.16.tag2': '두 기기 비교',
+    'card.16.tag3': '판정 없음',
+    'card.16.cta': '체크 시작',
+    'card.16.guide': '가이드·36가지',
+    'card.16.short': '혼자 먼저 해 보기',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -175,6 +184,15 @@ window.MM_I18N = {
     'card.13.cta': 'Make a video',
     'card.13.guide': 'Guide · file types',
     'card.13.short': 'Try the example',
+    'card.16.kicker': 'NO.16 · HOME',
+    'card.16.title': 'Invisible work receipt',
+    'card.16.desc': 'Check 36 unseen home tasks each, join them with a code, and get a no-blame receipt plus five tasks to hand over.',
+    'card.16.tag1': '36 tasks',
+    'card.16.tag2': 'Two-phone compare',
+    'card.16.tag3': 'No verdict',
+    'card.16.cta': 'Start checking',
+    'card.16.guide': 'Guide · all 36',
+    'card.16.short': 'Try it on your own',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',

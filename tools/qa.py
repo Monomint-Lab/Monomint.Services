@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.5.0"},
+    {"path": "", "label": "/", "pill": "v1.6.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.3.0"},
@@ -60,6 +60,8 @@ PAGES = (
     {"path": "apps/12-before-too-late/guide.html", "label": "/apps/12-before-too-late/guide.html", "pill": "v1.0.0"},
     {"path": "apps/13-card-video-maker/", "label": "/apps/13-card-video-maker/", "pill": "v1.0.0"},
     {"path": "apps/13-card-video-maker/guide.html", "label": "/apps/13-card-video-maker/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/invisible-work/", "label": "/apps/invisible-work/", "pill": "v1.0.0"},
+    {"path": "apps/invisible-work/guide.html", "label": "/apps/invisible-work/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -74,6 +76,14 @@ SEV_PATH = "apps/10-severance-leave/"
 LEAK_PATH = "apps/11-life-leak-quiz/"
 BEFORE_PATH = "apps/12-before-too-late/"
 CVM_PATH = "apps/13-card-video-maker/"
+IW_PATH = "apps/invisible-work/"
+# NO.16 regression (P0). This device presses every stage of all 36 tasks (93);
+# the other person's code says they notice the six planning tasks only. So:
+# carried 99, unowned 0, overlap 6, and the five to hand over are the first
+# three-stage task of each other area.
+IW_EXPECT = {"pressed": 93, "carried": 99, "unowned": 0, "overlap": 6,
+             "handover": ["mem-01", "buy-02", "sch-01", "emo-02", "adm-01"]}
+MM80_PX = 280  # 74mm printable width of an 80mm roll at 96 dpi
 # NO.13 (P0). The five example cards at 9:16 x 3 s are a 15 s video that must be
 # a file within the total length + 3 s; each shape is drawn at its own size.
 CVM_DIMS = {"9:16": (1080, 1920), "1:1": (1080, 1080), "4:5": (1080, 1350)}
@@ -112,6 +122,7 @@ EN_TARGETS = (
     (LEAK_PATH + "?lang=en", "#qTitle", "On the way to work, what comes to mind first?"),
     (BEFORE_PATH + "?lang=en", "#startBtn", "Start the interview"),
     (CVM_PATH + "?lang=en", "#makeBtn", "Make the video"),
+    (IW_PATH + "?lang=en", "#modeAlone", "Just me"),
 )
 
 JS_TAPS = r"""
@@ -277,6 +288,14 @@ JS_LIVE13 = r"""
 () => {
   const a = document.querySelector('a.card-main[href="apps/13-card-video-maker/"]');
   const g = document.querySelector('a.card-guide[href="apps/13-card-video-maker/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+JS_LIVE16 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/invisible-work/"]');
+  const g = document.querySelector('a.card-guide[href="apps/invisible-work/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
 }
 """
@@ -671,6 +690,7 @@ def run(live=False):
             live11 = None
             live12 = None
             live13 = None
+            live16 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -681,6 +701,7 @@ def run(live=False):
                 live11 = page.evaluate(JS_LIVE11)
                 live12 = page.evaluate(JS_LIVE12)
                 live13 = page.evaluate(JS_LIVE13)
+                live16 = page.evaluate(JS_LIVE16)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -704,6 +725,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 12-before-too-late card (main link + guide pill)")
             if not live13:
                 failures.append("PORTAL: no live 13-card-video-maker card (main link + guide pill)")
+            if not live16:
+                failures.append("PORTAL: no live invisible-work card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -1420,6 +1443,129 @@ def run(live=False):
             detail["cardvideo"] = {"ok": bool(cv) and not cv_bad and not cv_errs, "checks": cv_checks, "got": cv,
                                    "errors": [short_err(e) for e in cv_errs]}
 
+            # 6g. invisible-work (spec §7-6 QA) — the stage toggles of all 36
+            #     tasks survive a reload; the receipt button stays off until a
+            #     compare; this device's #p= link opens in a second browser with
+            #     the code filled in and compares from there; a fixed partner code
+            #     gives fixed counts and the five to hand over; the receipt image
+            #     carries no initials unless the box is on; the 80mm print sheet
+            #     fits its width and the A4 sheet carries the five cards.
+            iw = {}
+            iw_errs = []
+            def iw_page(c, url):
+                pg = c.new_page()
+                pg.on("console", lambda m: iw_errs.append(m.text) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: iw_errs.append(str(e)))
+                pg.goto(url, wait_until="load", timeout=30000)
+                pg.wait_for_timeout(350)
+                return pg
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                ctx.add_init_script("try { if (!sessionStorage.getItem('qa')) { localStorage.clear(); sessionStorage.setItem('qa', '1'); } } catch (e) {}")
+                page = iw_page(ctx, base + IW_PATH)
+                iw["heads"] = page.evaluate(
+                    "() => ({gtag: !!document.querySelector('script[src*=\"googletagmanager.com/gtag/js?id=G-SLP33NQ8TS\"]'),"
+                    " adsense: !!document.querySelector('meta[name=\"google-adsense-account\"][content=\"ca-pub-4329093663684341\"]'),"
+                    " pack: document.getElementById('packBtn').hidden})")
+                iw["check_hidden"] = page.locator("#check").is_hidden()
+                page.locator("#modeTwo").click()
+                page.wait_for_timeout(150)
+                iw["tasks"] = page.locator("#areas .task").count()
+                iw["buttons"] = page.locator("#areas .stp").count()
+                iw["receipt_off"] = page.locator("#receiptBtn").is_disabled() and page.locator("#receipt").is_hidden()
+                page.evaluate("() => document.querySelectorAll('#areas .stp').forEach(b => b.click())")
+                page.wait_for_timeout(150)
+                iw["pressed"] = page.locator('#areas .stp[aria-pressed="true"]').count()
+                iw["count"] = page.locator("#doneNum").inner_text().strip()
+                page.reload(wait_until="load")
+                page.wait_for_timeout(350)
+                iw["pressed_after"] = page.locator('#areas .stp[aria-pressed="true"]').count()
+                iw["mode_after"] = page.evaluate("() => window.InvisibleApp.state().mode")
+                my_code = page.evaluate("() => window.InvisibleApp.code()")
+                iw["my_code"] = my_code
+                iw["my_sum"] = page.evaluate("(c) => window.Invisible.decode(c).counts.reduce((a, b) => a + b, 0)", my_code)
+                partner = page.evaluate("() => window.Invisible.encode(window.InvisibleData.TASKS.map(t => t.area === 'planning' ? 1 : 0))")
+                page.locator("#theirCode").fill(partner)
+                page.evaluate("() => { const i = document.getElementById('initIn'); i.value = 'QZ'; i.dispatchEvent(new Event('input')); }")
+                page.locator("#compareBtn").click()
+                page.wait_for_timeout(250)
+                iw["receipt_on"] = page.locator("#receipt").is_visible() and page.locator("#receiptBtn").is_enabled()
+                iw["rc"] = page.evaluate("() => { const r = window.InvisibleApp.receipt(); return r && {carried: r.carried,"
+                                         " unowned: r.unowned.length, overlap: r.overlap.length, handover: r.handover}; }")
+                iw["hand_cards"] = page.locator("#hoList li").count()
+                iw["drawn_off"] = page.evaluate("() => window.InvisibleApp.drawnText().join(' | ')")
+                iw["png"] = len(page.evaluate("() => document.getElementById('receiptCanvas').toDataURL('image/png')"))
+                page.locator("#initOn").check()
+                page.wait_for_timeout(150)
+                iw["drawn_on"] = page.evaluate("() => window.InvisibleApp.drawnText().join(' | ')")
+                page.locator("#initOn").uncheck()
+                page.wait_for_timeout(100)
+                page.evaluate("() => window.InvisibleApp.preparePrint('80')")
+                page.emulate_media(media="print")
+                iw["print80"] = page.evaluate(
+                    "() => { const s = document.getElementById('printSheet'); const r = s.getBoundingClientRect();"
+                    " const over = [...s.querySelectorAll('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible').length;"
+                    " const wide = [...s.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > r.right + 1).length;"
+                    " return {w: Math.round(r.width), h: Math.round(r.height), over: over, wide: wide}; }")
+                page.evaluate("() => window.InvisibleApp.preparePrint('a4')")
+                iw["printA4"] = page.evaluate(
+                    "() => ({cards: document.querySelectorAll('#printSheet .ps-card').length,"
+                    " shown: getComputedStyle(document.querySelector('#printSheet .ps-cards')).display !== 'none'})")
+                page.emulate_media(media="screen")
+                page.close()
+                # The other device: open this device's link, nothing checked yet.
+                ctx2 = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE)
+                ctx2.add_init_script("try { if (!sessionStorage.getItem('qa')) { localStorage.clear(); sessionStorage.setItem('qa', '1'); } } catch (e) {}")
+                page = iw_page(ctx2, base + IW_PATH + "#p=" + my_code)
+                iw["link"] = page.evaluate("() => ({filled: document.getElementById('theirCode').value, banner: !document.getElementById('packIn').hidden,"
+                                           " mode: window.InvisibleApp.state().mode})")
+                page.locator("#compareBtn").click()
+                page.wait_for_timeout(150)
+                iw["link_empty"] = page.locator("#cmpMsg").inner_text().strip()
+                iw["link_still_off"] = page.locator("#receiptBtn").is_disabled()
+                page.locator("#areas .stp").first.click()
+                page.locator("#compareBtn").click()
+                page.wait_for_timeout(250)
+                iw["link_rc"] = page.evaluate("() => { const r = window.InvisibleApp.receipt(); return r && {carried: r.carried,"
+                                              " unowned: r.unowned.length, overlap: r.overlap.length}; }")
+                page.close()
+                ctx2.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("INVISIBLE: could not observe (%s)" % short_err(str(e)))
+            rc = iw.get("rc") or {}
+            p80 = iw.get("print80") or {}
+            iw_checks = {
+                "heads": (iw.get("heads") or {}).get("gtag") and (iw.get("heads") or {}).get("adsense")
+                         and (iw.get("heads") or {}).get("pack") is True,
+                "start": iw.get("check_hidden") is True and iw.get("tasks") == 36 and iw.get("buttons") == IW_EXPECT["pressed"],
+                "receipt_off": iw.get("receipt_off") is True,
+                "toggles": iw.get("pressed") == IW_EXPECT["pressed"] and iw.get("count") == "36",
+                "persist": iw.get("pressed_after") == IW_EXPECT["pressed"] and iw.get("mode_after") == "two",
+                "code": bool(re.match(r"^1[A-Za-z0-9_-]{12}$", iw.get("my_code") or "")) and iw.get("my_sum") == IW_EXPECT["pressed"],
+                "compare": iw.get("receipt_on") is True and rc.get("carried") == IW_EXPECT["carried"]
+                           and rc.get("unowned") == IW_EXPECT["unowned"] and rc.get("overlap") == IW_EXPECT["overlap"],
+                "handover": rc.get("handover") == IW_EXPECT["handover"] and iw.get("hand_cards") == 5,
+                "no_name": "QZ" not in (iw.get("drawn_off") or "QZ") and "QZ" in (iw.get("drawn_on") or ""),
+                "png": (iw.get("png") or 0) > 30000,
+                "print80": 0 < (p80.get("w") or 0) <= MM80_PX + 2 and p80.get("over") == 0 and p80.get("wide") == 0,
+                "printA4": (iw.get("printA4") or {}).get("cards") == 6 and (iw.get("printA4") or {}).get("shown") is True,
+                "link": (iw.get("link") or {}).get("filled") == iw.get("my_code") and (iw.get("link") or {}).get("banner") is True
+                        and (iw.get("link") or {}).get("mode") == "two",
+                "link_guard": "체크해 주세요" in (iw.get("link_empty") or "") and iw.get("link_still_off") is True,
+                "link_compare": iw.get("link_rc") == {"carried": IW_EXPECT["pressed"] + 1, "unowned": 0, "overlap": 1},
+            }
+            iw_bad = [k for k, v in iw_checks.items() if not v]
+            if iw and iw_bad:
+                failures.append("INVISIBLE: flow failed %s (tasks=%r buttons=%r pressed=%r/%r count=%r code=%r rc=%r cards=%r p80=%r a4=%r link=%r empty=%r link_rc=%r)"
+                                % (iw_bad, iw.get("tasks"), iw.get("buttons"), iw.get("pressed"), iw.get("pressed_after"),
+                                   iw.get("count"), iw.get("my_code"), rc, iw.get("hand_cards"), p80, iw.get("printA4"),
+                                   iw.get("link"), iw.get("link_empty"), iw.get("link_rc")))
+            if iw_errs:
+                failures.append("INVISIBLE: %d console/page error(s): %s" % (len(iw_errs), short_err(iw_errs[0])))
+            detail["invisible"] = {"ok": bool(iw) and not iw_bad and not iw_errs, "checks": iw_checks, "got": iw,
+                                   "errors": [short_err(e) for e in iw_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -1536,8 +1682,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 7:
-                    failures.append("CARDS %dpx: found %s cards, expected 7" % (width, rec.get("count")))
+                if rec.get("count", 0) < 8:
+                    failures.append("CARDS %dpx: found %s cards, expected 8" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"

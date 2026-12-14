@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="집안일은 설거지만이 아닙니다. 알아차리고, 계획하고, 실행하는 36가지 일을 두 사람이 각자 체크하고 코드로 비교하면 이름도 판정도 없는 영수증이 나옵니다. 넘길 일 5개와 기준 카드까지. 무료·로그인·서버 없음.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="마음 노동 영수증 — 집안의 보이지 않는 일 36가지 · MonoMint">
+<meta property="og:description" content="각자 체크하고 코드로 합치면, 이름도 판정도 없는 영수증이 나옵니다. 주인 없는 일, 넘길 일 5개까지.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/invisible-work/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="마음 노동 영수증 — 보이지 않는 집안일 36가지 · MonoMint">
+<meta name="twitter:description" content="두 사람이 각자 체크하고 코드로 비교하는 마음 노동 체크리스트. 무료·서버 없음.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>마음 노동 영수증 — 집안의 보이지 않는 일 36가지 체크 | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/invisible-work/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://monomint-lab.github.io/Monomint.Services/apps/invisible-work/#app",
+      "name": "마음 노동 영수증 — Invisible Work Receipt",
+      "url": "https://monomint-lab.github.io/Monomint.Services/apps/invisible-work/",
+      "description": "집안의 보이지 않는 일 36가지를 두 사람이 각자 체크하고 코드로 비교해, 이름과 판정 없는 영수증과 넘길 일 5개를 만드는 무료 도구.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any web browser (mobile or desktop)",
+      "softwareVersion": "1.0.0",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/Monomint.Services/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "마음 노동 영수증", "item": "https://monomint-lab.github.io/Monomint.Services/apps/invisible-work/" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 체크·코드·이니셜은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로" data-i18n-aria-label="brand.aria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.16 · RECEIPT</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<main id="main">
+  <section>
+    <p class="eyebrow" data-i18n="eyebrow">INVISIBLE WORK RECEIPT · 마음 노동 영수증</p>
+    <h1 class="mm-h1" id="iwH1" data-i18n-html="h1">집은 아무도 안 보는 일로 돌아갑니다.<br><span>세어 봅시다. 비난 없이.</span></h1>
+    <p class="lede mm-body" data-i18n-html="lede">36가지 일을 <b>각자 따로</b> 체크하고, 코드 하나로 합치면 영수증이 나옵니다. 이름도, 순위도 찍히지 않아요.</p>
+    <ul class="facts">
+      <li data-i18n="fact.items">36가지 일 · 6영역</li>
+      <li data-i18n="fact.two">두 기기 비교</li>
+      <li data-i18n="fact.free">무료 · 서버 없음</li>
+    </ul>
+  </section>
+
+  <!-- 1. Who -->
+  <section class="card" id="who" aria-label="누가 체크하나요" data-i18n-aria-label="who.aria">
+    <h2 class="mm-h2 sec-title" data-i18n="who.title">누가 체크하나요?</h2>
+    <p class="pack-banner" id="packIn" data-i18n="who.packIn" hidden>상대 코드가 링크에 들어 있어요. 내 체크를 마친 뒤 아래에서 ‘비교하기’를 누르세요.</p>
+    <div class="mode-row">
+      <button class="mode" type="button" id="modeTwo" data-mode="two" aria-pressed="false" data-i18n="who.two">둘이서 · 각자 폰으로</button>
+      <button class="mode" type="button" id="modeAlone" data-mode="alone" aria-pressed="false" data-i18n="who.alone">나 혼자</button>
+    </div>
+    <p class="small" id="modeNote" hidden></p>
+  </section>
+
+  <!-- 2. Check -->
+  <section class="card" id="check" aria-label="36가지 일 체크" data-i18n-aria-label="check.aria" hidden>
+    <div class="chk-head">
+      <h2 class="mm-h2 sec-title" data-i18n="check.title">내가 하는 단계를 누르세요</h2>
+      <p class="chk-count"><span data-i18n="check.progress">체크한 일</span> <b id="doneNum">0</b> / 36</p>
+    </div>
+    <div class="d-bar" role="progressbar" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0" id="doneBar"><i id="doneFill"></i></div>
+    <p class="sec-lede" data-i18n="check.lede">한 가지 일에도 단계가 있어요. 내가 하는 단계만 누르면 됩니다. 아무것도 안 눌러도 괜찮아요.</p>
+    <dl class="legend">
+      <div><dt data-i18n="step.notice">알아차림</dt><dd data-i18n="step.noticeHelp">필요하다는 걸 먼저 안다</dd></div>
+      <div><dt data-i18n="step.plan">계획함</dt><dd data-i18n="step.planHelp">언제·어떻게를 정한다</dd></div>
+      <div><dt data-i18n="step.do">실행함</dt><dd data-i18n="step.doHelp">직접 한다</dd></div>
+    </dl>
+    <div id="areas"></div>
+    <div class="btn-row">
+      <button class="btn-sm" type="button" id="wipeBtn" data-i18n="check.wipe">이 기기 체크 지우기</button>
+    </div>
+  </section>
+
+  <!-- 3. Compare -->
+  <section class="card" id="compare" aria-label="코드로 비교" data-i18n-aria-label="cmp.aria" hidden>
+    <h2 class="mm-h2 sec-title" data-i18n="cmp.title">코드로 합치기</h2>
+    <div id="twoBox">
+      <label class="lbl" for="myCode" data-i18n="cmp.myCode">내 코드</label>
+      <div class="code-row">
+        <input class="input mono" id="myCode" type="text" readonly value="">
+        <button class="mm-btn mm-btn--ghost" type="button" id="copyBtn" data-i18n="cmp.copy">내 코드 링크 복사</button>
+      </div>
+      <p class="small" data-i18n="cmp.codeNote">코드에는 일마다 체크한 단계의 개수만 담겨요. 이름·어떤 단계인지는 들어가지 않습니다.</p>
+      <label class="lbl" for="theirCode" data-i18n="cmp.their">상대 코드</label>
+      <input class="input mono" id="theirCode" type="text" autocomplete="off" spellcheck="false" placeholder="상대가 보낸 코드나 링크를 붙여 넣으세요" data-i18n-placeholder="cmp.theirPh">
+      <label class="check"><input type="checkbox" id="initOn"> <span data-i18n="cmp.initials">영수증에 이니셜 넣기 (선택)</span></label>
+      <div id="initBox" hidden>
+        <input class="input mono init" id="initIn" type="text" maxlength="2" autocomplete="off" placeholder="예: JK" data-i18n-placeholder="cmp.initialsPh" aria-label="이니셜" data-i18n-aria-label="cmp.initAria">
+      </div>
+      <p class="small" data-i18n="cmp.initialsNote">기본은 이름 없이 A·B로만 찍혀요.</p>
+    </div>
+    <p class="rec-msg" id="cmpMsg" role="status" hidden></p>
+    <div class="btn-row">
+      <button class="mm-btn" type="button" id="compareBtn" data-i18n="cmp.go">비교하기</button>
+      <button class="mm-btn mm-btn--ghost" type="button" id="receiptBtn" disabled data-i18n="cmp.receipt">영수증 보기</button>
+    </div>
+    <p class="hint" id="receiptHint" data-i18n="cmp.receiptHint">비교하거나 ‘혼자 영수증 보기’를 누르면 켜집니다.</p>
+  </section>
+
+  <!-- 4. Receipt -->
+  <section class="card" id="receipt" aria-label="영수증" data-i18n-aria-label="rc.aria" tabindex="-1" hidden>
+    <h2 class="mm-h2 sec-title" data-i18n="rc.title">보이지 않는 일 영수증</h2>
+    <p class="sec-lede" data-i18n="rc.lede">누가 몇 개를 했는지가 아니라, 우리 집에 어떤 일이 있는지 보여 주는 영수증이에요.</p>
+    <div class="totals" id="totals"></div>
+    <h3 class="sub-h" data-i18n="rc.areas">영역별 단계</h3>
+    <div class="area-bars" id="areaBars"></div>
+    <h3 class="sub-h" id="listTitle"></h3>
+    <ul class="plain-list" id="unownedList"></ul>
+    <div class="card-prev">
+      <canvas id="receiptCanvas" width="1080" height="1350" aria-hidden="true"></canvas>
+      <p data-i18n="rc.cardNote">1080×1350 · 이 브라우저에서 그립니다. 이름은 들어가지 않아요.</p>
+    </div>
+    <div class="btn-row">
+      <button class="mm-btn" type="button" id="saveBtn" data-i18n="rc.save">영수증 저장 (PNG)</button>
+      <button class="mm-btn mm-btn--ghost" type="button" id="shareBtn" data-i18n="rc.share" hidden>영수증 공유</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn-sm" type="button" id="printA4" data-i18n="rc.printA4">A4 인쇄</button>
+      <button class="btn-sm" type="button" id="print80" data-i18n="rc.print80">80mm 영수증 인쇄</button>
+    </div>
+  </section>
+
+  <!-- 5. Hand over 5 -->
+  <section class="card" id="handover" aria-label="넘길 일 5개" data-i18n-aria-label="ho.aria" hidden>
+    <h2 class="mm-h2 sec-title" data-i18n="ho.title">통째로 넘길 일 5개</h2>
+    <p class="sec-lede" id="hoLede"></p>
+    <ol class="ho-list" id="hoList"></ol>
+    <h3 class="sub-h" data-i18n="ho.starters">이렇게 말을 꺼내 보세요</h3>
+    <ul class="starters" id="starters"></ul>
+    <div class="btn-row">
+      <a class="mm-btn mm-btn--ghost" id="packBtn" href="#" target="_blank" rel="noopener" data-i18n="pack.btn" hidden>인쇄용 팩 (주간 점검표·인수인계 카드)</a>
+    </div>
+  </section>
+
+  <aside class="notes">
+    <h2 data-i18n="note.title">먼저 읽어 주세요</h2>
+    <ul>
+      <li data-i18n="note.1">체크는 이 브라우저에만 저장됩니다. 서버로 보내지 않고, 코드에도 이름은 들어가지 않아요.</li>
+      <li data-i18n="note.2">이 영수증은 누가 잘하고 못하는지를 재는 도구가 아닙니다. 집에 있는 일을 함께 보려는 대화의 시작이에요.</li>
+      <li data-i18n="note.3">관계가 힘든 상황이라면 이 도구보다 믿을 수 있는 사람이나 상담의 도움을 먼저 받으세요.</li>
+    </ul>
+  </aside>
+
+  <section class="tools" aria-label="함께 쓰는 도구" data-i18n-aria-label="tools.aria">
+    <h2 class="mm-h2" data-i18n="tools.title">함께 보면 좋은 것</h2>
+    <div class="tool-grid">
+      <a class="tool-card mm-card" href="guide.html">
+        <b data-i18n="tools.guide">마음 노동이란 무엇인가 · 36가지 전체</b>
+        <span data-i18n="tools.guideDesc">여섯 영역의 일 36가지, 세 단계의 뜻, 두 기기 비교 방법, 자주 묻는 질문을 가이드에 정리했습니다.</span>
+      </a>
+      <a class="tool-card mm-card" href="../../apps/11-life-leak-quiz/">
+        <b data-i18n="tools.leak">내 돈·시간 누수 유형 30초 테스트</b>
+        <span data-i18n="tools.leakDesc">줄어든 저녁 시간이 어디로 새는지, 5문항으로 확인해 보세요.</span>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="mm-foot">
+  <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 마음 노동 영수증 v1.0.0 · 체크는 이 기기에만 남습니다.</p>
+  <p class="mm-foot-links">
+    <a href="guide.html" data-i18n="foot.guide">가이드</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html" data-i18n="foot.privacy">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html" data-i18n="foot.terms">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../" data-i18n="foot.portal">포털</a>
+  </p>
+</footer>
+</div>
+<div id="printSheet" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="i18n.js?v=1.0.0"></script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script src="tasks.js?v=1.0.0"></script>
+<script src="audit.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>

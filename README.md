@@ -17,6 +17,7 @@ MonoMint의 **도구**만 모은 사이트입니다. 게임은 [Monomint.Web-Arc
 | 11 | 내 돈·시간 누수 유형 30초 테스트 | `/apps/11-life-leak-quiz/` | v1.0.0 |
 | 12 | 부모님 인터뷰 질문 (Before It’s Too Late) | `/apps/12-before-too-late/` | v1.0.0 |
 | 13 | 카드 영상 메이커 (글 카드 → 9:16·1:1·4:5 영상) | `/apps/13-card-video-maker/` | v1.0.0 |
+| 16 | 마음 노동 영수증 (보이지 않는 집안일 36가지 · 판정 없는 영수증) | `/apps/invisible-work/` | v1.0.0 |
 
 ## 구조
 
@@ -39,6 +40,7 @@ python3 tools/qa.py           # 로컬 (http.server 자동 기동)
 python3 tools/qa.py --live    # 라이브 GitHub Pages
 node --test apps/12-before-too-late/tests/   # NO.12 질문 엔진 단위 테스트 (설치 없음)
 node --test apps/13-card-video-maker/tests/engine.test.js   # NO.13 카드 영상 엔진 단위 테스트 (설치 없음)
+node --test apps/invisible-work/tests/invisible.test.js     # NO.16 코드·영수증 계산 단위 테스트 (설치 없음)
 ```
 
 통과 조건은 게임 사이트와 같습니다: 모든 페이지 HTTP 200 · 콘솔 에러 0 · 가로 스크롤 0 ·
