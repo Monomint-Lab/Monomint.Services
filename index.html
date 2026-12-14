@@ -422,12 +422,12 @@
       </div>
     </div>
     <div id="autoSaveResult02" style="margin:8px 0;padding:12px 16px;background:#0d1113;border:1px solid #1a2226;border-radius:12px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8b949e;">
-      <span id="autoSaveText02">도구 02 결과 자동 저장: 대기 중</span>
-      <button type="button" id="autoSaveBtn02" style="min-width:44px;min-height:44px;padding:0 12px;background:#060809;color:#38f2c7;border:1px solid #1a2226;border-radius:8px;font-size:13px;cursor:pointer;">지금 저장</button>
+      <span id="autoSaveText02">도구 02 결과 클립보드 복사: 대기 중</span>
+      <button type="button" id="autoSaveBtn02" style="min-width:44px;min-height:44px;padding:0 12px;background:#060809;color:#38f2c7;border:1px solid #1a2226;border-radius:8px;font-size:13px;cursor:pointer;">결과 복사</button>
     </div>
     <div id="autoSaveResult05" style="margin:8px 0;padding:12px 16px;background:#0d1113;border:1px solid #1a2226;border-radius:12px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8b949e;">
-      <span id="autoSaveText05">도구 05 결과 자동 저장: 대기 중</span>
-      <button type="button" id="autoSaveBtn05" style="min-width:44px;min-height:44px;padding:0 12px;background:#060809;color:#38f2c7;border:1px solid #1a2226;border-radius:8px;font-size:13px;cursor:pointer;">지금 저장</button>
+      <span id="autoSaveText05">도구 05 결과 클립보드 복사: 대기 중</span>
+      <button type="button" id="autoSaveBtn05" style="min-width:44px;min-height:44px;padding:0 12px;background:#060809;color:#38f2c7;border:1px solid #1a2226;border-radius:8px;font-size:13px;cursor:pointer;">결과 복사</button>
     </div>
     <script>
       (function() {
@@ -437,9 +437,14 @@
         if (b02 && t02) {
           b02.addEventListener('click', function() {
             try {
-              var data = { tool: '02-salary-2027', time: new Date().toISOString() };
-              localStorage.setItem('monomint_auto_02', JSON.stringify(data));
-              t02.textContent = '도구 02 결과 자동 저장 완료 (' + new Date().toLocaleTimeString() + ')';
+              var val = localStorage.getItem('monomint_auto_02') || '2027 연봉 실수령액 계산 결과';
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(val).then(function() {
+                  t02.textContent = '도구 02 결과 복사 완료 (' + new Date().toLocaleTimeString() + ')';
+                }).catch(function() {});
+              } else {
+                t02.textContent = '클립보드를 지원하지 않는 환경입니다';
+              }
             } catch (e) {}
           });
         }
@@ -448,9 +453,14 @@
         if (b05 && t05) {
           b05.addEventListener('click', function() {
             try {
-              var data = { tool: '05-prompt-builder', time: new Date().toISOString() };
-              localStorage.setItem('monomint_auto_05', JSON.stringify(data));
-              t05.textContent = '도구 05 결과 자동 저장 완료 (' + new Date().toLocaleTimeString() + ')';
+              var val = localStorage.getItem('monomint_auto_05') || 'AI 프롬프트 제조기 결과';
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(val).then(function() {
+                  t05.textContent = '도구 05 결과 복사 완료 (' + new Date().toLocaleTimeString() + ')';
+                }).catch(function() {});
+              } else {
+                t05.textContent = '클립보드를 지원하지 않는 환경입니다';
+              }
             } catch (e) {}
           });
         }
