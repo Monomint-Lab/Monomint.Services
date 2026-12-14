@@ -16,6 +16,7 @@ MonoMint의 **도구**만 모은 사이트입니다. 게임은 [Monomint.Web-Arc
 | 10 | 퇴직금·연차수당 계산기 | `/apps/10-severance-leave/` | v1.0.0 |
 | 11 | 내 돈·시간 누수 유형 30초 테스트 | `/apps/11-life-leak-quiz/` | v1.0.0 |
 | 12 | 부모님 인터뷰 질문 (Before It’s Too Late) | `/apps/12-before-too-late/` | v1.0.0 |
+| 13 | 카드 영상 메이커 (글 카드 → 9:16·1:1·4:5 영상) | `/apps/13-card-video-maker/` | v1.0.0 |
 
 ## 구조
 
@@ -37,6 +38,7 @@ tools/qa.py           배포 전 검증 (Playwright)
 python3 tools/qa.py           # 로컬 (http.server 자동 기동)
 python3 tools/qa.py --live    # 라이브 GitHub Pages
 node --test apps/12-before-too-late/tests/   # NO.12 질문 엔진 단위 테스트 (설치 없음)
+node --test apps/13-card-video-maker/tests/engine.test.js   # NO.13 카드 영상 엔진 단위 테스트 (설치 없음)
 ```
 
 통과 조건은 게임 사이트와 같습니다: 모든 페이지 HTTP 200 · 콘솔 에러 0 · 가로 스크롤 0 ·
@@ -44,6 +46,7 @@ node --test apps/12-before-too-late/tests/   # NO.12 질문 엔진 단위 테스
 2027년 2,604,590원) · 프롬프트 조립기 프리셋·복사 동작 · 시험지 생성기 2단계 화면·시험지 생성 ·
 퇴직금·연차수당 회귀(5년 근속 → 세전 18,760,273원 / 실수령 18,485,013원, 연차만 정산 → 574,164원) ·
 누수 유형 테스트 흐름(5답 → 사인부터 하는 호구, 도구 3링크, 결과 카드 캔버스, `#a=` 복원, 다시 하기) ·
+카드 영상 메이커 흐름(예시 5장 9:16 영상이 총 길이+3초 안에 파일로, 빈 카드·81자 막힘, 전환 3종×비율 3종 각 1회 생성, MediaRecorder 없으면 PNG 저장 안내) ·
 포털 카드 5장의 칩 3개·3줄 설명·같은 높이 · 영어 모드(18뷰).
 
 ## 웹 아케이드에서 옮겨 온 앱

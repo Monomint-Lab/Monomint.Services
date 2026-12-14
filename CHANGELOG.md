@@ -5,6 +5,34 @@
 
 ## [Unreleased]
 
+### 2026-12-14 — NO.13 카드 영상 메이커 신규 (`13-card-video-maker` v1.0.0) · 포털 v1.5.0
+
+노션 `뮤즈 작업 기록` 2026-12-14 09:06 [배정→🌸 소피1](쪼꼬)으로, 소피2 [기획] 스펙(카드 영상 메이커)대로 만들었습니다. 새 라이브러리 0 · 외부 요청 0 · 서버 0 · 이미지 파일 0.
+
+#### Added
+- **`apps/13-card-video-maker/` — 글 카드 → 세로 영상 (v1.0.0)** — `index.html` · `guide.html` · `i18n.js` · `engine.js` · `app.js` · `tests/engine.test.js`.
+  - **흐름** — 비율(9:16 기본·1:1·4:5) → 카드(제목+본문 **카드당 80자**, **3~7장**, ↑↓ 순서·✕ 삭제·+ 추가) → 스타일(테마 민트 다크·페이퍼·코랄 · 전환 페이드·슬라이드·줌 · 카드당 2·3·4초 · 워터마크 기본 켬 “monomint”) → 미리보기(canvas, 영상과 같은 그림) → **[영상 만들기]**.
+  - **엔진** (`engine.js`, `window.CardVideo`, DOM 없음) — 1080×1920 / 1080×1080 / 1080×1350, 스토리형 진행 막대 + `01 / 05` 번호, 제목 4줄·본문 5줄 안으로 글자 크기 자동 축소, 띄어쓰기 없는 긴 단어도 줄바꿈, 전환 0.45초.
+  - **녹화** — `canvas.captureStream(30)` + `MediaRecorder`, MP4(avc1)를 지원하면 MP4, 아니면 WebM. 실시간 녹화라 5장×3초 = 약 15초. 결과 화면에 미리보기 영상·형식·길이·용량, **파일 받기**(`monomint-card-video-YYYYMMDD.mp4|webm`), 파일 공유를 지원하는 기기에서만 **공유하기**(Web Share files), 다시 만들기.
+  - **막힘** — 빈 카드는 [영상 만들기]에서 “N번 카드가 비어 있어요” + 해당 카드 표시, 80자를 넘는 입력은 잘리고 안내 토스트, 3장 미만 삭제·7장 초과 추가 막힘.
+  - **폴백** — `MediaRecorder`·`captureStream`이 없거나 녹화가 실패하면 안내 1줄 + **카드 PNG로 저장**(카드마다 PNG 1장).
+  - **신뢰 문구** — “파일이 서버로 올라가지 않아요. 영상은 이 브라우저 안에서 만들어집니다.”를 본문 맨 위에 고정.
+  - **교차 유입** — 결과 화면에 NO.11 누수 유형 테스트 · NO.05 AI 프롬프트 제조기.
+  - **저장** — `localStorage 'monomint.cardvideo.v1'`(카드 글·설정, 영상 파일 제외). 처음 연 사람은 예시 카드 5장(KO/EN)으로 시작하고, 예시 그대로면 언어를 바꿀 때 예시도 바뀝니다.
+  - **계측** — GA4 `cvm_start`·`cvm_export`·`cvm_share`, 파라미터는 `app_id`뿐(카드 글·파일·크기 미전송). 홍보 링크용 UTM(`?utm_source=threads|instagram|facebook&utm_medium=social&utm_campaign=cvm_launch`)은 GA4가 그대로 읽습니다.
+  - **KO/EN** — 공용 `assets/i18n.js`, `?lang=en`에서 예시 카드까지 영어.
+- **`guide.html`** — H2 6개(도구 소개 / 만드는 순서 / 비율·테마·전환 표 / 파일 형식과 기기별 저장 / 잘 읽히는 카드 쓰는 법 / FAQ 5). FAQPage JSON-LD와 화면 FAQ 글자 일치.
+- **포털 카드 NO.13 (`index.html` · `i18n.js`, 포털 v1.5.0)** — 같은 카드 형식(겹친 9:16 카드 + 재생 표시 CSS 그림 · 설명 3줄 · 칩 3개 · 알약 2). 포털 제목·설명·lede에 KO/EN 추가, `sitemap.xml` 2 URL 추가.
+
+#### Changed
+- **`privacy.html`** — 저장 항목 `monomint.cardvideo.v1`, GA4 보내는 항목에 NO.13 버튼 이벤트(카드 글·파일 미전송)를 같은 커밋에서 추가했습니다.
+- **`tools/qa.py` — NO.13 검사 신설** — 페이지 2개(pill v1.0.0)·포털 pill v1.5.0·포털 카드 기준 6→**7장**·NO.13 카드 필수·`?lang=en` 대상 추가, **`CARDVIDEO` 흐름(P0)**: 첫 화면(예시 5장·9:16·3초·워터마크 켬·신뢰 문구 상단) · 예시 그대로 [영상 만들기] → **15+3초 안에** blob 파일·`monomint-card-video-YYYYMMDD.(mp4|webm)` 다운로드 · 결과의 교차 도구 2개 · 빈 카드 막힘 메시지 · 81자 입력 → 80자 · **비율 3종 × 전환 3종 9회 녹화**(크기 일치·총 길이+3초 안) · `MediaRecorder` 없음 → 안내 + `monomint-card-01.png`.
+- `README.md`·`CLAUDE.md` 도구 표·지도 갱신.
+
+#### QA
+- `node --test apps/13-card-video-maker/tests/engine.test.js` **10/10 통과**(예시 카드 KO/EN 80자 이내 · 사전 키 KO=EN · 빈 카드/81자/3장 미만/7장 초과 막힘 · 80자 자르기(이모지 1자) · 타임라인 · 줄바꿈 · 비율 3 × 전환 3 프레임 그리기 · 워터마크 끄기 · 긴 제목 4줄 · MP4 우선 선택·파일명).
+- `python3 tools/qa.py`는 이 작업 컨테이너에 Chromium을 설치할 수 없어 PR의 CI(`.github/workflows/ci.yml`)에서 돌립니다.
+
 ### 2026-12-13 — NO.12 부모님 인터뷰 질문 신규 (`12-before-too-late` v1.0.0) · 포털 v1.4.0
 
 Carpe.diem 님 직접 지시(노션 `뮤즈 작업 기록` 2026-12-13 09:00 「다음 대형 백로그 2종」 ①)로, `monomint-lab.github.io/docs/specs/2026-12-13-creative-viral-5.md` **§5 3호 Before It’s Too Late**(§2 공통 규칙·§10 금지선 포함) 스펙대로 만들었습니다. 스펙의 경로 `apps/before-too-late/`는 노션 지시대로 이 저장소 번호 체계에 맞춘 `apps/12-before-too-late/`를 썼습니다.
