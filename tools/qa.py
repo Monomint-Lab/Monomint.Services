@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.4.0"},
+    {"path": "", "label": "/", "pill": "v1.5.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.2.0"},
@@ -58,6 +58,8 @@ PAGES = (
     {"path": "apps/11-life-leak-quiz/guide.html", "label": "/apps/11-life-leak-quiz/guide.html", "pill": "v1.0.0"},
     {"path": "apps/12-before-too-late/", "label": "/apps/12-before-too-late/", "pill": "v1.0.0"},
     {"path": "apps/12-before-too-late/guide.html", "label": "/apps/12-before-too-late/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/13-card-video-maker/", "label": "/apps/13-card-video-maker/", "pill": "v1.0.0"},
+    {"path": "apps/13-card-video-maker/guide.html", "label": "/apps/13-card-video-maker/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -71,6 +73,11 @@ EM_PATH = "apps/06-exam-maker/"
 SEV_PATH = "apps/10-severance-leave/"
 LEAK_PATH = "apps/11-life-leak-quiz/"
 BEFORE_PATH = "apps/12-before-too-late/"
+CVM_PATH = "apps/13-card-video-maker/"
+# NO.13 (P0). The five example cards at 9:16 x 3 s are a 15 s video that must be
+# a file within the total length + 3 s; each shape is drawn at its own size.
+CVM_DIMS = {"9:16": (1080, 1920), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+CVM_TRANSITIONS = ("fade", "slide", "zoom")
 # NO.12 regression (P0). Default setup (엄마 · 70대 · 12문항 · seed 0) always
 # builds this set; sensitive questions are capped at 2 and come last.
 BEFORE_IDS = ["child-03", "child-04", "me-06", "me-07", "love-01", "love-02",
@@ -104,6 +111,7 @@ EN_TARGETS = (
     ("apps/10-severance-leave/guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
     (LEAK_PATH + "?lang=en", "#qTitle", "On the way to work, what comes to mind first?"),
     (BEFORE_PATH + "?lang=en", "#startBtn", "Start the interview"),
+    (CVM_PATH + "?lang=en", "#makeBtn", "Make the video"),
 )
 
 JS_TAPS = r"""
@@ -263,6 +271,54 @@ JS_LIVE12 = r"""
   const g = document.querySelector('a.card-guide[href="apps/12-before-too-late/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
 }
+"""
+
+JS_LIVE13 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/13-card-video-maker/"]');
+  const g = document.querySelector('a.card-guide[href="apps/13-card-video-maker/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.13: the first screen as a visitor gets it (fresh storage).
+JS_CVM_INIT = r"""
+() => {
+  const trust = document.getElementById('trust');
+  const st = window.CardVideoApp ? window.CardVideoApp.state() : {};
+  return {
+    cards: document.querySelectorAll('#cardList .ce').length,
+    trust: !!trust && trust.getBoundingClientRect().top < 220 && /서버/.test(trust.innerText),
+    rec: !!(window.CardVideoApp && window.CardVideoApp.canRecord()),
+    ratio: st.ratio, sec: st.sec, watermark: st.watermark,
+    w: document.getElementById('stage').width, h: document.getElementById('stage').height,
+    gtag: typeof window.gtag === 'function',
+    adsense: !!document.querySelector('script[src*="adsbygoogle"]')
+  };
+}
+"""
+JS_CVM_RESULT = r"""
+() => {
+  const a = document.getElementById('dlLink');
+  const m = document.getElementById('resMeta');
+  return {
+    shown: !document.getElementById('result').hidden,
+    href: a.href.slice(0, 5), name: a.getAttribute('download'),
+    size: Number(m.getAttribute('data-size')), ms: Number(m.getAttribute('data-ms')),
+    meta: m.textContent,
+    tools: Array.from(document.querySelectorAll('#resTools a')).map(x => x.getAttribute('href'))
+  };
+}
+"""
+JS_CVM_VIDEO = r"""
+() => new Promise(r => {
+  const v = document.getElementById('resVideo');
+  const done = () => r({w: v.videoWidth, h: v.videoHeight});
+  if (v.readyState >= 1) return done();
+  v.addEventListener('loadedmetadata', done, {once: true});
+  v.addEventListener('error', () => r({err: true}), {once: true});
+  setTimeout(done, 4000);
+})
 """
 
 # Reads the NO.11 result the way a visitor sees it: the type name, the two
@@ -614,6 +670,7 @@ def run(live=False):
             live10 = None
             live11 = None
             live12 = None
+            live13 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -623,6 +680,7 @@ def run(live=False):
                 live10 = page.evaluate(JS_LIVE10)
                 live11 = page.evaluate(JS_LIVE11)
                 live12 = page.evaluate(JS_LIVE12)
+                live13 = page.evaluate(JS_LIVE13)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -644,6 +702,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 11-life-leak-quiz card (main link + guide pill)")
             if not live12:
                 failures.append("PORTAL: no live 12-before-too-late card (main link + guide pill)")
+            if not live13:
+                failures.append("PORTAL: no live 13-card-video-maker card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -1242,6 +1302,112 @@ def run(live=False):
             detail["before"] = {"ok": bool(bf) and not bad and not bf_errs, "checks": checks, "got": bf,
                                 "errors": [short_err(e) for e in bf_errs]}
 
+            # 6f. 13-card-video-maker — the five example cards (9:16 x 3 s) become
+            #     a real video file within the total length + 3 s and download
+            #     under monomint-card-video-YYYYMMDD; an empty card stops the
+            #     make with a message and the 81st character is refused; every
+            #     shape x transition records once at its own size; a browser
+            #     without MediaRecorder gets the one-line note and PNG cards.
+            cv = {}
+            cv_errs = []
+            def cv_page(c, url):
+                pg = c.new_page()
+                pg.on("console", lambda m: cv_errs.append(m.text) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: cv_errs.append(str(e)))
+                pg.goto(url, wait_until="load", timeout=30000)
+                pg.wait_for_timeout(300)
+                return pg
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE, accept_downloads=True)
+                ctx.add_init_script("try { if (!sessionStorage.getItem('qa')) { localStorage.clear(); sessionStorage.setItem('qa', '1'); } } catch (e) {}")
+                page = cv_page(ctx, base + CVM_PATH)
+                cv["init"] = page.evaluate(JS_CVM_INIT)
+                page.locator("#makeBtn").click()
+                page.wait_for_selector("#result:not([hidden])", timeout=40000)
+                cv["res"] = page.evaluate(JS_CVM_RESULT)
+                cv["video"] = page.evaluate(JS_CVM_VIDEO)
+                with page.expect_download(timeout=15000) as dl:
+                    page.locator("#dlLink").click()
+                cv["download"] = dl.value.suggested_filename
+                page.locator("#againBtn").click()
+                second = page.locator("#cardList .ce").nth(1)
+                second.locator(".ce-title").fill("")
+                second.locator(".ce-body").fill("")
+                page.locator("#makeBtn").click()
+                page.wait_for_timeout(250)
+                cv["empty"] = page.evaluate("() => ({msg: document.getElementById('makeMsg').textContent,"
+                                            " shown: !document.getElementById('makeMsg').hidden,"
+                                            " bad: document.querySelectorAll('.ce.is-bad').length,"
+                                            " recording: !document.getElementById('progress').hidden})")
+                second.locator(".ce-body").fill("\uac00" * 81)
+                page.wait_for_timeout(150)
+                cv["long"] = page.evaluate("() => { const li = document.querySelectorAll('#cardList .ce')[1];"
+                                           " return {len: Array.from(li.querySelector('.ce-body').value).length,"
+                                           " count: li.querySelector('.ce-count').textContent}; }")
+                matrix = []
+                for ratio in ("9:16", "1:1", "4:5"):
+                    for tr in CVM_TRANSITIONS:
+                        r = page.evaluate("([r, t]) => window.CardVideoApp.exportOnce(r, t, 2)", [ratio, tr])
+                        r.update({"ratio": ratio, "transition": tr})
+                        matrix.append(r)
+                cv["matrix"] = matrix
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("CARDVIDEO: could not observe (%s)" % short_err(str(e)))
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE, accept_downloads=True)
+                ctx.add_init_script("try { localStorage.clear(); window.MediaRecorder = undefined; } catch (e) {}")
+                page = cv_page(ctx, base + CVM_PATH)
+                page.locator("#makeBtn").click()
+                page.wait_for_timeout(200)
+                cv["fallback"] = page.evaluate("() => ({shown: !document.getElementById('fallback').hidden,"
+                                               " text: document.getElementById('fallback').innerText,"
+                                               " result: !document.getElementById('result').hidden})")
+                with page.expect_download(timeout=15000) as dl:
+                    page.locator("#pngBtn").click()
+                cv["png"] = dl.value.suggested_filename
+                page.wait_for_timeout(2200)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("CARDVIDEO fallback: could not observe (%s)" % short_err(str(e)))
+            init = cv.get("init") or {}
+            res = cv.get("res") or {}
+            mtx = cv.get("matrix") or []
+            cv_checks = {
+                "heads": init.get("gtag") is True and init.get("adsense") is True,
+                "start": init.get("cards") == 5 and init.get("trust") is True and init.get("rec") is True
+                         and init.get("ratio") == "9:16" and init.get("sec") == 3 and init.get("watermark") is True
+                         and (init.get("w"), init.get("h")) == CVM_DIMS["9:16"],
+                "export": res.get("shown") is True and res.get("href") == "blob:" and (res.get("size") or 0) > 20000
+                          and 0 < (res.get("ms") or 0) <= (15 + 3) * 1000
+                          and bool(re.match(r"^(MP4|WEBM) · 15초 · ", res.get("meta") or "")),
+                "file": bool(re.match(r"^monomint-card-video-\d{8}\.(mp4|webm)$", cv.get("download") or "")),
+                "cross": res.get("tools") == ["../../apps/11-life-leak-quiz/", "../../apps/05-prompt-builder/"],
+                "empty": (cv.get("empty") or {}).get("shown") is True and "2번 카드가 비어 있어요" in ((cv.get("empty") or {}).get("msg") or "")
+                         and (cv.get("empty") or {}).get("bad") == 1 and (cv.get("empty") or {}).get("recording") is False,
+                "limit": cv.get("long") == {"len": 80, "count": "80/80"},
+                "matrix": len(mtx) == 9 and all((m.get("size") or 0) > 10000 and (m.get("w"), m.get("h")) == CVM_DIMS[m["ratio"]]
+                                                and 0 < (m.get("ms") or 0) <= (m.get("total", 6) + 3) * 1000 for m in mtx),
+                "fallback": (cv.get("fallback") or {}).get("shown") is True and (cv.get("fallback") or {}).get("result") is False
+                            and "지원하지 않아요" in ((cv.get("fallback") or {}).get("text") or "")
+                            and cv.get("png") == "monomint-card-01.png",
+            }
+            cv_bad = [k for k, v in cv_checks.items() if not v]
+            if cv and cv_bad:
+                failures.append("CARDVIDEO: flow failed %s (init=%r res=%r file=%r empty=%r long=%r matrix=%r fallback=%r png=%r)"
+                                % (cv_bad, init, res, cv.get("download"), cv.get("empty"), cv.get("long"),
+                                   [(m.get("ratio"), m.get("transition"), m.get("w"), m.get("h"), m.get("size"), m.get("ms")) for m in mtx],
+                                   cv.get("fallback"), cv.get("png")))
+            vid = cv.get("video") or {}
+            if cv and (vid.get("w"), vid.get("h")) != CVM_DIMS["9:16"]:
+                warnings.append("CARDVIDEO: the result <video> reports %r (expected 1080x1920 metadata)" % (vid,))
+            if cv_errs:
+                failures.append("CARDVIDEO: %d console/page error(s): %s" % (len(cv_errs), short_err(cv_errs[0])))
+            detail["cardvideo"] = {"ok": bool(cv) and not cv_bad and not cv_errs, "checks": cv_checks, "got": cv,
+                                   "errors": [short_err(e) for e in cv_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -1358,8 +1524,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 6:
-                    failures.append("CARDS %dpx: found %s cards, expected 6" % (width, rec.get("count")))
+                if rec.get("count", 0) < 7:
+                    failures.append("CARDS %dpx: found %s cards, expected 7" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
@@ -1424,6 +1590,7 @@ def run(live=False):
         "severance": detail.get("severance", {}),
         "leakquiz": detail.get("leakquiz", {}),
         "before": detail.get("before", {}),
+        "cardvideo": detail.get("cardvideo", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -1459,6 +1626,8 @@ def print_table(rep):
     lines.append("LEAKQUIZ 11          %s" % ("ok" if lq.get("ok") else "FAIL"))
     bq = rep.get("before", {})
     lines.append("BEFORE 12            %s" % ("ok" if bq.get("ok") else "FAIL"))
+    cvr = rep.get("cardvideo", {})
+    lines.append("CARDVIDEO 13         %s" % ("ok" if cvr.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None

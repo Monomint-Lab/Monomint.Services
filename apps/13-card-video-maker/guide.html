@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="카드 영상 메이커로 글 카드 3~7장을 9:16·1:1·4:5 영상으로 만드는 순서, 비율별 쓰임새, 테마와 전환, MP4·WebM 차이와 아이폰 저장법, 개인정보와 자주 묻는 질문 5가지를 정리했습니다.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="카드 영상 메이커 가이드 — 만드는 순서와 파일 형식 · MonoMint">
+<meta property="og:description" content="만드는 순서 5단계, 비율별 쓰임새, 테마·전환, MP4·WebM 차이, 아이폰 저장법, FAQ 5가지.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/guide.html">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="카드 영상 메이커 가이드 — 만드는 순서와 파일 형식 · MonoMint">
+<meta name="twitter:description" content="만드는 순서 5단계, 비율별 쓰임새, 테마·전환, MP4·WebM 차이, 아이폰 저장법, FAQ 5가지.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>카드 영상 메이커 가이드 — 만드는 순서와 파일 형식 (2026) | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/guide.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "카드 영상 메이커 가이드 — 만드는 순서와 파일 형식 (2026)",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": { "@type": "Person", "name": "Carpe.diem" },
+      "publisher": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/Monomint.Services/" },
+      "mainEntityOfPage": "https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "카드 영상 메이커", "item": "https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/" },
+        { "@type": "ListItem", "position": 3, "name": "가이드", "item": "https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/guide.html" }
+      ]
+    }
+  ]
+}
+</script>
+<!-- FAQPage — the same five questions and answers as the visible FAQ in section 06. -->
+<script type="application/ld+json" id="faqLd">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "영상 파일이 서버로 올라가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "올라가지 않습니다. 카드 글과 영상은 모두 이 브라우저 안에서 만들어지고, 파일 받기를 누르면 기기의 다운로드 폴더에 바로 저장됩니다. 사이트는 파일을 받지도 보관하지도 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영상은 MP4로 나오나요, WebM으로 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "브라우저가 MP4 녹화를 지원하면 MP4로, 아니면 WebM으로 만들어집니다. 아이폰·아이패드 사파리와 최신 크롬은 대부분 MP4, 일부 크롬·파이어폭스는 WebM입니다. 결과 화면에 형식이 함께 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영상을 만드는 데 얼마나 걸리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미리보기와 같은 속도로 실시간 녹화하므로, 카드 수 × 카드당 시간만큼 걸립니다. 기본값인 카드 5장 × 3초는 약 15초입니다. 녹화하는 동안에는 탭을 열어 두세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "왜 카드 한 장에 80자까지인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세로 영상에서 2~4초 안에 읽을 수 있는 분량이 그 정도이기 때문입니다. 제목과 본문을 합쳐 80자를 넘으면 더 입력되지 않고, 빈 카드가 있으면 영상을 만들기 전에 알려 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영상 녹화가 안 되는 브라우저에서는 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "녹화 기능이 없는 브라우저에서는 ‘카드 PNG로 저장’ 버튼이 나타납니다. 카드를 한 장씩 PNG 이미지로 저장해 SNS의 슬라이드 게시물이나 다른 영상 앱에서 쓸 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<style>
+  /* 13-card-video-maker · guide — v1.0.0 (layout only; brand.css owns the shell) */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  .glow {
+    position: fixed; inset: -20% -30% auto -30%; height: 46vh;
+    background: radial-gradient(46% 54% at 50% 16%, rgba(56, 242, 199, .09), transparent 74%);
+    filter: blur(34px); pointer-events: none; z-index: 0;
+  }
+  a { color: var(--mm-mint); }
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 40;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  @media (max-width: 400px) { .mm-brand-txt i { display: none; } }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 720px; margin: 0 auto;
+    padding: 24px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 40px calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+  }
+  .eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--mm-mint); }
+  .mm-h1 span { color: var(--mm-mint); }
+  .lede { margin: 12px 0 0; color: var(--mm-soft); }
+
+  .en-note {
+    margin: 18px 0 0; padding: 12px 14px;
+    border: 1px solid rgba(56, 242, 199, .35); border-radius: 14px;
+    background: rgba(56, 242, 199, .07);
+    font-size: 13px; line-height: 1.65; color: #dfe7e4;
+  }
+
+  section { margin-top: 30px; }
+  .guide-sec > h2 { display: flex; align-items: baseline; gap: 10px; }
+  .guide-sec > h2 .no {
+    font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--mm-mint);
+    font-variant-numeric: tabular-nums;
+  }
+  .guide-sec p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.78; color: #c3cdca; }
+  .guide-sec p strong, .guide-sec li strong { color: var(--mm-ink); }
+  .guide-sec ul, .guide-sec ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 7px; }
+  .guide-sec li { font-size: 14px; line-height: 1.72; color: #c3cdca; }
+  .guide-sec h3 { margin: 20px 0 0; font-size: 15px; font-weight: 800; color: var(--mm-ink); }
+
+  .tbl { margin: 14px 0 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.6; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--mm-line); text-align: left; vertical-align: top; }
+  th { font-weight: 800; color: var(--mm-mint); font-size: 11.5px; letter-spacing: .02em; background: rgba(56, 242, 199, .06); }
+  td { color: #c3cdca; }
+  td b { color: var(--mm-ink); }
+  td:first-child { width: 34%; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 14px 0 0; }
+  @media (min-width: 560px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .type-card { padding: 14px 15px; border: 1px solid var(--mm-line); border-radius: 16px; background: rgba(255, 255, 255, .025); }
+  .type-card b { display: block; font-size: 14.5px; color: var(--mm-ink); }
+  .type-card .code { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: #8e9997; }
+  .type-card p { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: #b6c1be; }
+  .type-card .leak { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--mm-mint); }
+
+  .faq { margin: 14px 0 0; display: grid; gap: 8px; }
+  .faq details { border: 1px solid var(--mm-line); border-radius: 14px; background: rgba(255, 255, 255, .022); }
+  .faq summary {
+    display: flex; align-items: center; min-height: var(--mm-tap);
+    padding: 11px 14px; cursor: pointer; list-style: none;
+    font-size: 14px; font-weight: 700; color: var(--mm-ink);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; padding-left: 10px; color: var(--mm-mint); font-weight: 800; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .a { margin: 0; padding: 0 14px 13px; font-size: 13.5px; line-height: 1.75; color: #c3cdca; }
+
+  .cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 22px 0 0; }
+  .cta-row .mm-btn { padding: 0 8px; font-size: 13.5px; min-height: 48px; }
+
+  .note { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--mm-line-2); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .025); font-size: 13px; line-height: 1.7; color: #b6c1be; }
+  footer.mm-foot { margin-top: 32px; }
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 카드 글·영상 파일은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.13 · CARD VIDEO</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink mm-navlink--mint" href="index.html" data-i18n="guide.nav.app">영상 만들기</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="main">
+
+  <p class="eyebrow">GUIDE · 카드 영상 메이커</p>
+  <h1 class="mm-h1">글 카드로 만드는<br><span>세로 영상 가이드</span></h1>
+  <p class="lede mm-body">카드를 어떻게 쓰면 잘 읽히는지, 비율은 어디에 맞추는지, 파일은 어떤 형식으로 나오고 아이폰에서는 어떻게 저장하는지 정리했습니다. 읽는 데 3분, 영상은 카드 5장 기준 약 15초면 만들어집니다.</p>
+  <div class="cta-row">
+    <a class="mm-btn" href="index.html">영상 만들기</a>
+    <a class="mm-btn mm-btn--ghost" href="../../">도구함 전체 보기</a>
+  </div>
+  <p class="en-note" id="enNote" hidden>This guide is in Korean for now. The maker itself runs in English too — <a href="index.html?lang=en">open the card video maker in English</a>.</p>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">01</span>이 도구는 무엇인가</h2>
+    <p>릴스·쇼츠·스토리에 올릴 영상을 만들고 싶은데 편집 앱을 열 시간은 없을 때 쓰는 도구입니다. <strong>제목과 한두 줄 본문을 카드 3~7장에 적으면</strong>, 카드가 한 장씩 넘어가는 세로 영상이 만들어집니다.</p>
+    <p>사진·음악·자막 편집은 없습니다. 대신 설치와 로그인이 필요 없고, <strong>파일이 서버로 올라가지 않습니다</strong>. 영상은 이 브라우저 안에서 그려지고 녹화됩니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">02</span>만드는 순서</h2>
+    <ol>
+      <li><strong>비율 고르기</strong> — 기본은 9:16 세로입니다. 정사각(1:1)이나 피드용(4:5)으로 바꿀 수 있습니다.</li>
+      <li><strong>카드 쓰기</strong> — 카드마다 제목과 본문을 적습니다. 한 장에 제목+본문 합쳐 <strong>80자</strong>까지, 카드는 <strong>3~7장</strong>입니다. ↑↓로 순서를 바꾸고 ✕로 지웁니다.</li>
+      <li><strong>스타일 고르기</strong> — 테마 3종, 전환 3종, 카드당 2·3·4초 중에서 고릅니다. 오른쪽 아래 작은 워터마크는 끌 수 있습니다.</li>
+      <li><strong>미리보기</strong> — ‘미리보기 재생’으로 영상과 똑같은 움직임을 먼저 봅니다.</li>
+      <li><strong>영상 만들기</strong> — 누르면 미리보기와 같은 속도로 녹화됩니다. 끝나면 ‘파일 받기’로 저장하고, 지원되는 기기에서는 ‘공유하기’로 바로 보낼 수 있습니다.</li>
+    </ol>
+    <p class="note">쓰던 카드와 설정은 이 브라우저에 자동으로 저장되어, 다음에 열어도 그대로 이어서 고칠 수 있습니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">03</span>비율·테마·전환</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>비율</th><th>크기와 쓰임새</th></tr></thead>
+        <tbody>
+          <tr><td><b>9:16 세로</b></td><td class="num">1080×1920 · 릴스, 쇼츠, 틱톡, 스토리</td></tr>
+          <tr><td><b>1:1 정사각</b></td><td class="num">1080×1080 · 피드 게시물, 카카오톡·밴드 공유</td></tr>
+          <tr><td><b>4:5 피드</b></td><td class="num">1080×1350 · 인스타그램 피드에서 가장 크게 보이는 세로 비율</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>테마</h3>
+    <ul>
+      <li><strong>민트 다크</strong> — 검은 바탕에 흰 글씨, 민트 강조색. 기본값입니다.</li>
+      <li><strong>페이퍼</strong> — 밝은 바탕에 검은 글씨. 낮에 보는 피드에서 눈에 잘 띕니다.</li>
+      <li><strong>코랄</strong> — 어두운 바탕에 코랄 강조색. 경고·팁·할인 같은 내용에 어울립니다.</li>
+    </ul>
+    <h3>전환</h3>
+    <ul>
+      <li><strong>페이드</strong> — 다음 카드가 서서히 나타납니다. 가장 무난합니다.</li>
+      <li><strong>슬라이드</strong> — 다음 카드가 오른쪽에서 밀려 들어옵니다. 순서가 있는 팁에 어울립니다.</li>
+      <li><strong>줌</strong> — 다음 카드가 살짝 커지며 나타납니다. 강조하고 싶은 문장에 좋습니다.</li>
+    </ul>
+    <p>전환은 카드가 바뀔 때 약 0.45초 동안 움직이고, 위쪽 진행 막대와 ‘01 / 05’ 번호는 움직이지 않고 그대로 있습니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">04</span>파일 형식과 저장</h2>
+    <p>영상은 브라우저의 녹화 기능으로 만들어서, 브라우저마다 나오는 형식이 다릅니다. 결과 화면에 형식과 길이, 용량이 함께 표시됩니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>기기·브라우저</th><th>나오는 형식과 저장</th></tr></thead>
+        <tbody>
+          <tr><td><b>아이폰·아이패드 사파리</b></td><td>MP4. ‘공유하기’ → ‘비디오 저장’을 누르면 사진 앱에 들어갑니다.</td></tr>
+          <tr><td><b>안드로이드 크롬</b></td><td>MP4 또는 WebM. ‘파일 받기’로 다운로드 폴더에 저장되고, 갤러리·SNS 앱에서 열립니다.</td></tr>
+          <tr><td><b>PC 크롬·엣지</b></td><td>MP4 또는 WebM. 다운로드 폴더에 저장됩니다.</td></tr>
+          <tr><td><b>녹화를 지원하지 않는 브라우저</b></td><td>영상 대신 ‘카드 PNG로 저장’ 버튼이 나타나 카드를 이미지로 한 장씩 저장합니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>WebM이 올라가지 않는 앱이 있다면, MP4를 지원하는 브라우저(아이폰 사파리나 최신 크롬)에서 다시 만들어 주세요. 소리는 들어가지 않는 무음 영상입니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">05</span>잘 읽히는 카드 쓰는 법</h2>
+    <ul>
+      <li><strong>첫 카드는 약속</strong> — “월요일 아침 10분 정리법”처럼 끝까지 보면 무엇을 얻는지 적습니다.</li>
+      <li><strong>한 카드에 한 가지</strong> — 번호를 붙여 하나씩 나누면 2~3초 안에 읽힙니다.</li>
+      <li><strong>마지막 카드는 다음 행동</strong> — 저장, 댓글, 프로필 링크처럼 보는 사람이 할 일을 적습니다.</li>
+      <li><strong>카드당 시간</strong> — 본문이 짧으면 2초, 두 줄이 넘으면 3~4초가 편합니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">06</span>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>영상 파일이 서버로 올라가나요?</summary>
+        <p class="a">올라가지 않습니다. 카드 글과 영상은 모두 이 브라우저 안에서 만들어지고, 파일 받기를 누르면 기기의 다운로드 폴더에 바로 저장됩니다. 사이트는 파일을 받지도 보관하지도 않습니다.</p>
+      </details>
+      <details>
+        <summary>영상은 MP4로 나오나요, WebM으로 나오나요?</summary>
+        <p class="a">브라우저가 MP4 녹화를 지원하면 MP4로, 아니면 WebM으로 만들어집니다. 아이폰·아이패드 사파리와 최신 크롬은 대부분 MP4, 일부 크롬·파이어폭스는 WebM입니다. 결과 화면에 형식이 함께 표시됩니다.</p>
+      </details>
+      <details>
+        <summary>영상을 만드는 데 얼마나 걸리나요?</summary>
+        <p class="a">미리보기와 같은 속도로 실시간 녹화하므로, 카드 수 × 카드당 시간만큼 걸립니다. 기본값인 카드 5장 × 3초는 약 15초입니다. 녹화하는 동안에는 탭을 열어 두세요.</p>
+      </details>
+      <details>
+        <summary>왜 카드 한 장에 80자까지인가요?</summary>
+        <p class="a">세로 영상에서 2~4초 안에 읽을 수 있는 분량이 그 정도이기 때문입니다. 제목과 본문을 합쳐 80자를 넘으면 더 입력되지 않고, 빈 카드가 있으면 영상을 만들기 전에 알려 드립니다.</p>
+      </details>
+      <details>
+        <summary>영상 녹화가 안 되는 브라우저에서는 어떻게 하나요?</summary>
+        <p class="a">녹화 기능이 없는 브라우저에서는 ‘카드 PNG로 저장’ 버튼이 나타납니다. 카드를 한 장씩 PNG 이미지로 저장해 SNS의 슬라이드 게시물이나 다른 영상 앱에서 쓸 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="cta-row">
+    <a class="mm-btn" href="index.html">영상 만들기</a>
+    <a class="mm-btn mm-btn--ghost" href="../../apps/05-prompt-builder/">프롬프트 제조기</a>
+  </div>
+
+</main>
+
+<footer class="mm-foot">
+  <p class="mm-foot-line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note">MonoMint by Carpe.diem · 카드 영상 메이커 가이드 v1.0.0 · 파일은 서버로 올라가지 않습니다.</p>
+  <p class="mm-foot-links">
+    <a href="index.html">영상 만들기</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../">포털</a>
+  </p>
+</footer>
+
+</div>
+<script src="i18n.js?v=1.0.0"></script>
+<script>
+  /* The guide shares the app dictionary; its own title and description replace
+     the app's before the shared KO/EN switch reads them. */
+  (function () {
+    var D = window.MM_I18N;
+    if (!D) return;
+    ['ko', 'en'].forEach(function (l) {
+      if (!D[l]) return;
+      D[l]['doc.title'] = D[l]['guide.doc.title'];
+      D[l]['doc.description'] = D[l]['guide.doc.description'];
+    });
+  })();
+</script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script>
+/* The guide stays Korean; when the shared switch is on English (a visitor who
+   came from the English maker), show the banner that points back at ?lang=en. */
+(function () {
+  'use strict';
+  function reflect() {
+    var en = window.MonoMintI18n && window.MonoMintI18n.lang === 'en';
+    var note = document.getElementById('enNote');
+    if (note) note.hidden = !en;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reflect);
+  document.addEventListener('monomint:langchange', reflect);
+  reflect();
+})();
+</script>
+</body>
+</html>

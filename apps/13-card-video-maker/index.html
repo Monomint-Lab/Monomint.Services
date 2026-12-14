@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="제목과 본문만 넣으면 카드 3~7장이 9:16·1:1·4:5 영상으로. 테마 3종, 페이드·슬라이드·줌 전환, 카드당 2~4초. 파일은 서버로 올라가지 않고 브라우저 안에서 MP4 또는 WebM으로 만들어집니다. 로그인 없음.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="카드 영상 메이커 — 글 카드로 릴스·쇼츠 세로 영상 · MonoMint">
+<meta property="og:description" content="제목과 본문만 넣으면 카드 3~7장이 9:16·1:1·4:5 영상으로. 테마 3종, 페이드·슬라이드·줌 전환, 카드당 2~4초. 파일은 서버로 올라가지 않고 브라우저 안에서 MP4 또는 WebM으로 만들어집니다. 로그인 없음.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="카드 영상 메이커 · MonoMint">
+<meta name="twitter:description" content="제목과 본문만 넣으면 카드 3~7장이 9:16·1:1·4:5 영상으로. 테마 3종, 페이드·슬라이드·줌 전환, 카드당 2~4초. 파일은 서버로 올라가지 않고 브라우저 안에서 MP4 또는 WebM으로 만들어집니다. 로그인 없음.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>카드 영상 메이커 — 글 카드로 릴스·쇼츠 세로 영상 무료 만들기 | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/#app",
+      "name": "카드 영상 메이커",
+      "url": "https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/",
+      "description": "제목과 본문을 적은 카드 3~7장을 9:16·1:1·4:5 영상으로 만드는 무료 도구. 테마 3종과 전환 3종을 고르고, 영상은 브라우저 안에서 MP4 또는 WebM으로 만들어져 서버로 올라가지 않습니다.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any web browser (mobile or desktop)",
+      "softwareVersion": "1.0.0",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoMint",
+        "url": "https://monomint-lab.github.io/Monomint.Services/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "카드 영상 메이커", "item": "https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<style>
+  /* 13-card-video-maker — v1.0.0
+     Layout only; colour, type and the shell come from assets/brand.css (--mm-*). */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  .glow {
+    position: fixed;
+    inset: -20% -30% auto -30%;
+    height: 52vh;
+    background: radial-gradient(46% 54% at 50% 18%, rgba(56, 242, 199, .10), transparent 74%);
+    filter: blur(34px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  a { color: var(--mm-mint); }
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 40;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  @media (max-width: 400px) { .mm-brand-txt i { display: none; } }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 40px calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+  }
+  /* The promise that nothing leaves the device sits first, above the title. */
+  .trust {
+    display: flex; align-items: center; gap: 9px;
+    margin: 0 0 18px; padding: 10px 14px;
+    border: 1px solid rgba(56, 242, 199, .35); border-radius: 14px;
+    background: rgba(56, 242, 199, .07);
+    font-size: 13px; font-weight: 700; line-height: 1.55; color: #dfe7e4;
+  }
+  .trust svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--mm-mint); }
+  .eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--mm-mint); }
+  .mm-h1 span { color: var(--mm-mint); }
+  .lede { margin: 12px 0 0; color: var(--mm-soft); }
+  .lede b { color: var(--mm-ink); }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .facts li {
+    display: inline-flex; align-items: center; min-height: 30px; padding: 3px 11px;
+    border: 1px solid var(--mm-line-2); border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: #c3cdca; background: rgba(255, 255, 255, .03);
+  }
+  .facts li:first-child { border-color: rgba(56, 242, 199, .4); color: var(--mm-mint); background: rgba(56, 242, 199, .08); }
+
+  .card {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid var(--mm-line);
+    border-radius: 20px;
+    background: var(--mm-card);
+    scroll-margin-top: calc(var(--mm-bar-min) + 16px);
+  }
+  .step-h { margin: 0; font-size: var(--mm-fs-h3); font-weight: 800; color: var(--mm-ink); }
+  .help { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: #a9b4b1; }
+  .lbl { display: block; margin: 16px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #c3cdca; }
+  .lbl:first-of-type { margin-top: 12px; }
+
+  /* ---------- chips ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+  .chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--mm-tap); min-width: 44px; padding: 0 14px;
+    border: 1px solid var(--mm-line-2); border-radius: 999px;
+    background: rgba(255, 255, 255, .03); color: #dfe7e4;
+    font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .chip:hover { border-color: rgba(56, 242, 199, .45); }
+  .chip[aria-pressed="true"] { border-color: var(--mm-mint); background: rgba(56, 242, 199, .14); color: var(--mm-mint); }
+  .chip:focus-visible, .ce-btn:focus-visible { outline: 2px solid var(--mm-mint); outline-offset: 2px; }
+  .chip:disabled { opacity: .55; cursor: default; }
+
+  /* ---------- card editor ---------- */
+  .ce-list { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .ce {
+    padding: 10px 12px 12px;
+    border: 1px solid var(--mm-line); border-radius: 16px;
+    background: rgba(255, 255, 255, .025);
+  }
+  .ce.is-bad { border-color: var(--mm-coral); box-shadow: 0 0 0 1px rgba(255, 122, 107, .35) inset; }
+  .ce-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ce-no { font-size: 13px; font-weight: 800; color: var(--mm-mint); }
+  .ce-count { font-size: 12px; font-weight: 700; color: #a9b4b1; font-variant-numeric: tabular-nums; }
+  .ce-count.is-full { color: var(--mm-coral-ink); }
+  .ce-tools { display: flex; gap: 4px; margin-left: auto; }
+  .ce-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--mm-line-2); border-radius: 12px;
+    background: transparent; color: #dfe7e4; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .ce-btn:disabled { opacity: .35; cursor: default; }
+  .ce-btn--del { color: var(--mm-coral-ink); }
+  .ce-title, .ce-body {
+    display: block; width: 100%; margin: 8px 0 0; padding: 10px 12px;
+    border: 1px solid var(--mm-line-2); border-radius: 12px;
+    background: rgba(0, 0, 0, .28); color: var(--mm-ink);
+    font: inherit; font-size: 16px; line-height: 1.5;
+  }
+  .ce-title { min-height: var(--mm-tap); font-weight: 700; }
+  .ce-body { resize: vertical; min-height: 66px; font-size: 15px; }
+  .ce-title:focus, .ce-body:focus { outline: none; border-color: var(--mm-mint); box-shadow: 0 0 0 1px var(--mm-mint) inset; }
+  .ce-title::placeholder, .ce-body::placeholder { color: #8b9693; }
+  .add { width: 100%; margin-top: 10px; }
+
+  .wm {
+    display: flex; align-items: center; gap: 10px;
+    min-height: var(--mm-tap); margin: 14px 0 0;
+    font-size: 14px; font-weight: 700; color: #dfe7e4; cursor: pointer;
+  }
+  .wm input { width: 22px; height: 22px; margin: 0; accent-color: var(--mm-mint); }
+
+  /* ---------- preview ---------- */
+  .stage-box {
+    display: flex; justify-content: center;
+    margin: 12px 0 0; padding: 12px;
+    border-radius: 16px; background: rgba(0, 0, 0, .35);
+  }
+  #stage {
+    display: block; max-width: 100%; max-height: 62vh; width: auto; height: auto;
+    border-radius: 10px; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .9);
+    background: #060809;
+  }
+  .stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; }
+  .stage-bar .mm-btn { min-height: var(--mm-tap); }
+  .len { font-size: 12.5px; font-weight: 700; color: #a9b4b1; font-variant-numeric: tabular-nums; }
+
+  /* ---------- make ---------- */
+  .make { width: 100%; min-height: 54px; margin-top: 14px; font-size: 16px; }
+  .make-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: #a9b4b1; }
+  .msg {
+    margin: 10px 0 0; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid rgba(255, 122, 107, .45); background: rgba(255, 122, 107, .08);
+    font-size: 13.5px; font-weight: 700; color: var(--mm-coral-ink);
+  }
+  .prog { height: 8px; margin: 10px 0 0; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+  .prog i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9dffe9, #17a184); transition: width .12s linear; }
+  .fallback {
+    margin: 14px 0 0; padding: 12px 14px;
+    border-left: 3px solid var(--mm-coral); border-radius: 0 12px 12px 0;
+    background: rgba(255, 122, 107, .06);
+  }
+  .fallback p { margin: 0; font-size: 13px; line-height: 1.65; color: #dfe7e4; }
+  .fallback .mm-btn { width: 100%; margin-top: 10px; min-height: 48px; }
+
+  /* ---------- result ---------- */
+  #resTitle { outline: none; }
+  .res-video {
+    display: block; width: auto; max-width: 100%; max-height: 60vh; margin: 12px auto 0;
+    border-radius: 12px; background: #000;
+  }
+  .res-meta { margin: 10px 0 0; text-align: center; font-size: 13px; font-weight: 800; color: var(--mm-mint); font-variant-numeric: tabular-nums; }
+  .res-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+  .res-actions .mm-btn { padding: 0 8px; font-size: 14px; min-height: 48px; }
+  .res-actions .wide { grid-column: 1 / -1; }
+  .res-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.65; color: #a9b4b1; }
+  .res-h3 { margin: 18px 0 0; font-size: 14px; font-weight: 800; color: var(--mm-ink); }
+
+  .tools { margin-top: 28px; }
+  .tool-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  @media (min-width: 560px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tool-card { display: block; min-height: var(--mm-tap); padding: 16px 18px; text-decoration: none; color: inherit; }
+  .tool-card b { display: block; font-size: 15px; color: var(--mm-ink); }
+  .tool-card span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.6; color: #a9b4b1; }
+  .tool-card:hover { border-color: var(--mm-line-2); }
+
+  @media (max-width: 360px) {
+    .card { padding: 14px; }
+    .ce { padding: 8px 10px 10px; }
+  }
+
+  footer.mm-foot { margin-top: 26px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 50;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--mm-mint);
+    color: var(--mm-mint-ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .7);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+  }
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 카드 글·영상 파일은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로" data-i18n-aria-label="brand.aria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.13 · CARD VIDEO</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="main">
+
+  <p class="trust" id="trust">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.2-7 9.5-4.1-1.3-7-5.2-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span data-i18n="trust">파일이 서버로 올라가지 않아요. 영상은 이 브라우저 안에서 만들어집니다.</span>
+  </p>
+
+  <section>
+    <p class="eyebrow" data-i18n="eyebrow">CARD VIDEO · 세로 영상</p>
+    <h1 class="mm-h1" data-i18n-html="h1">글 카드 몇 장으로<br><span>세로 영상 한 편</span></h1>
+    <p class="lede mm-body" data-i18n-html="lede">제목과 한두 줄 본문을 카드 <b>3~7장</b>에 적으면, 릴스·쇼츠에 바로 올릴 <b>9:16 영상</b>이 됩니다. 예시 카드 그대로 눌러 봐도 돼요.</p>
+    <ul class="facts">
+      <li data-i18n="fact.free">무료 · 로그인 없음</li>
+      <li data-i18n="fact.ratio">9:16 · 1:1 · 4:5</li>
+      <li data-i18n="fact.upload">업로드 0</li>
+    </ul>
+  </section>
+
+  <section class="card" id="step1" aria-labelledby="s1h">
+    <h2 class="step-h" id="s1h" data-i18n="s1.title">1. 비율</h2>
+    <div class="chips" id="ratioChips" role="group" aria-label="영상 비율" data-i18n-aria-label="s1.aria"></div>
+  </section>
+
+  <section class="card" id="step2" aria-labelledby="s2h">
+    <h2 class="step-h" id="s2h" data-i18n="s2.title">2. 카드</h2>
+    <p class="help" data-i18n="s2.help">카드당 제목+본문 80자, 3~7장. 화살표로 순서를 바꿉니다.</p>
+    <ol class="ce-list" id="cardList"></ol>
+    <button class="mm-btn mm-btn--ghost add" id="addBtn" type="button" data-i18n="card.add">+ 카드 추가</button>
+  </section>
+
+  <section class="card" id="step3" aria-labelledby="s3h">
+    <h2 class="step-h" id="s3h" data-i18n="s3.title">3. 스타일</h2>
+    <span class="lbl" id="themeLbl" data-i18n="theme.label">테마</span>
+    <div class="chips" id="themeChips" role="group" aria-labelledby="themeLbl"></div>
+    <span class="lbl" id="transLbl" data-i18n="trans.label">전환</span>
+    <div class="chips" id="transChips" role="group" aria-labelledby="transLbl"></div>
+    <span class="lbl" id="secLbl" data-i18n="sec.label">카드당 시간</span>
+    <div class="chips" id="secChips" role="group" aria-labelledby="secLbl"></div>
+    <label class="wm"><input type="checkbox" id="wmToggle" checked> <span data-i18n="wm.label">워터마크 넣기 (monomint)</span></label>
+  </section>
+
+  <section class="card" id="step4" aria-labelledby="s4h">
+    <h2 class="step-h" id="s4h" data-i18n="s4.title">4. 미리보기</h2>
+    <div class="stage-box">
+      <canvas id="stage" width="1080" height="1920" role="img" aria-label="영상 미리보기" data-i18n-aria-label="stage.aria"></canvas>
+    </div>
+    <div class="stage-bar">
+      <button class="mm-btn mm-btn--ghost" id="playBtn" type="button" aria-pressed="false" data-i18n="play">▶ 미리보기 재생</button>
+      <span class="len" id="lenTxt">총 15초 · 카드 5장</span>
+    </div>
+    <button class="mm-btn make" id="makeBtn" type="button" data-i18n="make">영상 만들기</button>
+    <div class="prog" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i id="progFill"></i></div>
+    <p class="make-hint" data-i18n="make.hint">미리보기와 같은 속도로 녹화돼요. 다 될 때까지 이 탭을 열어 두세요.</p>
+    <p class="msg" id="makeMsg" role="alert" hidden></p>
+    <div class="fallback" id="fallback" hidden>
+      <p data-i18n="fb.note">이 브라우저는 영상 녹화를 지원하지 않아요. 카드를 PNG 이미지로 한 장씩 저장할 수 있어요.</p>
+      <button class="mm-btn mm-btn--ghost mm-btn--mint" id="pngBtn" type="button" data-i18n="fb.btn">카드 PNG로 저장</button>
+    </div>
+  </section>
+
+  <section class="card" id="result" aria-labelledby="resTitle" hidden>
+    <h2 class="mm-h2" id="resTitle" tabindex="-1" data-i18n="res.title">영상이 준비됐어요</h2>
+    <video class="res-video" id="resVideo" controls playsinline muted loop aria-label="만든 영상" data-i18n-aria-label="res.video.aria"></video>
+    <p class="res-meta" id="resMeta"></p>
+    <div class="res-actions">
+      <a class="mm-btn" id="dlLink" href="#" download data-i18n="res.dl">파일 받기</a>
+      <button class="mm-btn mm-btn--ghost mm-btn--mint" id="shareBtn" type="button" data-i18n="res.share" hidden>공유하기</button>
+      <button class="mm-btn mm-btn--ghost" id="againBtn" type="button" data-i18n="res.again">다시 만들기</button>
+    </div>
+    <p class="res-note" data-i18n="res.note">MP4는 아이폰 사진 앱과 대부분의 SNS에서 바로 열려요. WebM은 PC와 안드로이드 크롬에서 재생됩니다.</p>
+    <h3 class="res-h3" data-i18n="res.tools">다음에 쓰기 좋은 도구</h3>
+    <div class="tool-grid" id="resTools">
+      <a class="tool-card mm-card" href="../../apps/11-life-leak-quiz/">
+        <b data-i18n="tools.leak">내 돈·시간 누수 유형 30초 테스트</b>
+        <span data-i18n="tools.leakDesc">5문항으로 나오는 결과 카드도 그대로 SNS에 올릴 수 있어요.</span>
+      </a>
+      <a class="tool-card mm-card" href="../../apps/05-prompt-builder/">
+        <b data-i18n="tools.pb">AI 프롬프트 제조기</b>
+        <span data-i18n="tools.pbDesc">카드에 넣을 문장을 AI에게 부탁할 프롬프트를 5칸으로 조립합니다.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="tools" aria-label="더 보기" data-i18n-aria-label="more.aria">
+    <h2 class="mm-h2" data-i18n="more.title">함께 보기</h2>
+    <div class="tool-grid">
+      <a class="tool-card mm-card" href="guide.html">
+        <b data-i18n="more.guide">만드는 법과 파일 형식</b>
+        <span data-i18n="more.guideDesc">비율별 쓰임새, MP4·WebM 차이, 아이폰에서 저장하는 법, 자주 묻는 질문을 정리했습니다.</span>
+      </a>
+      <a class="tool-card mm-card" href="../../">
+        <b data-i18n="more.portal">MonoMint 도구함</b>
+        <span data-i18n="more.portalDesc">월급 계산기, 시험지 생성기, 부모님 인터뷰 질문까지 무료 도구 전체 보기.</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mm-foot">
+  <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 카드 영상 메이커 v1.0.0 · 카드 글은 이 브라우저에만 저장됩니다.</p>
+  <p class="mm-foot-links">
+    <a href="guide.html" data-i18n="foot.guide">가이드</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html" data-i18n="foot.privacy">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html" data-i18n="foot.terms">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../" data-i18n="foot.portal">포털</a>
+  </p>
+</footer>
+
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="i18n.js?v=1.0.0"></script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script src="engine.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
