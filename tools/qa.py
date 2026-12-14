@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.10.0"},
+    {"path": "", "label": "/", "pill": "v1.11.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.3.0"},
@@ -62,6 +62,8 @@ PAGES = (
     {"path": "apps/13-card-video-maker/guide.html", "label": "/apps/13-card-video-maker/guide.html", "pill": "v1.0.0"},
     {"path": "apps/14-demo-recorder/", "label": "/apps/14-demo-recorder/", "pill": "v1.0.0"},
     {"path": "apps/14-demo-recorder/guide.html", "label": "/apps/14-demo-recorder/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/15-ai-tool-router/", "label": "/apps/15-ai-tool-router/", "pill": "v1.0.0"},
+    {"path": "apps/15-ai-tool-router/guide.html", "label": "/apps/15-ai-tool-router/guide.html", "pill": "v1.0.0"},
     {"path": "apps/invisible-work/", "label": "/apps/invisible-work/", "pill": "v1.0.0"},
     {"path": "apps/invisible-work/guide.html", "label": "/apps/invisible-work/guide.html", "pill": "v1.0.1"},
     {"path": "apps/pension-tax-refund/", "label": "/apps/pension-tax-refund/", "pill": "v1.0.0"},
@@ -85,6 +87,7 @@ LEAK_PATH = "apps/11-life-leak-quiz/"
 BEFORE_PATH = "apps/12-before-too-late/"
 CVM_PATH = "apps/13-card-video-maker/"
 DR_PATH = "apps/14-demo-recorder/"
+RT_PATH = "apps/15-ai-tool-router/"
 IW_PATH = "apps/invisible-work/"
 PTR_PATH = "apps/pension-tax-refund/"
 CYS_PATH = "apps/cheongyak-score/"
@@ -136,6 +139,8 @@ EN_TARGETS = (
     (CVM_PATH + "?lang=en", "#makeBtn", "Make the video"),
     (DR_PATH + "?lang=en", "#makeBtn", "Make the video"),
     (DR_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Record"),
+    (RT_PATH + "?lang=en", '#purposeBtns [data-purpose="write"]', "Writing"),
+    (RT_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Get picks"),
     (IW_PATH + "?lang=en", "#modeAlone", "Just me"),
     (PTR_PATH + "?lang=en", "#copyBtn", "Copy the result"),
     (PTR_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
@@ -309,6 +314,46 @@ JS_LIVE13 = r"""
   const a = document.querySelector('a.card-main[href="apps/13-card-video-maker/"]');
   const g = document.querySelector('a.card-guide[href="apps/13-card-video-maker/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+JS_LIVE15 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/15-ai-tool-router/"]');
+  const g = document.querySelector('a.card-guide[href="apps/15-ai-tool-router/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.15: what the result shows now — the picks, the notes around them and
+# the comparison table.
+JS_RT_READ = r"""
+() => {
+  const vis = (id) => { const e = document.getElementById(id); return !!e && !e.hidden && e.offsetParent !== null; };
+  const picks = Array.from(document.querySelectorAll('li.pick')).map(li => {
+    const a = li.querySelector('a.pk-link');
+    return {id: li.getAttribute('data-id'), date: !!(li.querySelector('.pk-date') || {}).textContent,
+            stale: !!li.querySelector('.pk-stale'), link: a ? a.href : null, blank: a ? a.target : null};
+  });
+  const rows = Array.from(document.querySelectorAll('#cmpBody tr[data-id]')).map(r => r.getAttribute('data-id'));
+  return {empty: vis('outEmpty'), basis: vis('outBasis'), basisText: (document.getElementById('outBasis') || {}).textContent || '',
+          picks: picks, rows: rows, api: window.RouterApp ? window.RouterApp.picks() : null};
+}
+"""
+
+# NO.15: every purpose x budget gives at least one pick, and budget 0 gives
+# only free plans.
+JS_RT_GRID = r"""
+() => {
+  const out = [];
+  const ps = Array.from(document.querySelectorAll('#purposeBtns [data-purpose]'));
+  const bs = Array.from(document.querySelectorAll('#budgetSeg [data-budget]'));
+  ps.forEach(p => { p.click(); bs.forEach(b => { b.click();
+    const k = window.RouterApp.picks();
+    out.push({p: p.getAttribute('data-purpose'), b: b.getAttribute('data-budget'), n: k.length,
+              kinds: k.map(x => x.kind), ids: k.map(x => x.id)});
+  }); });
+  return out;
 }
 """
 
@@ -857,6 +902,7 @@ def run(live=False):
             live17 = None
             live18 = None
             live19 = None
+            live15 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -868,6 +914,7 @@ def run(live=False):
                 live12 = page.evaluate(JS_LIVE12)
                 live13 = page.evaluate(JS_LIVE13)
                 live14 = page.evaluate(JS_LIVE14)
+                live15 = page.evaluate(JS_LIVE15)
                 live16 = page.evaluate(JS_LIVE16)
                 live17 = page.evaluate(JS_LIVE17)
                 live18 = page.evaluate(JS_LIVE18)
@@ -897,6 +944,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 13-card-video-maker card (main link + guide pill)")
             if not live14:
                 failures.append("PORTAL: no live 14-demo-recorder card (main link + guide pill)")
+            if not live15:
+                failures.append("PORTAL: no live 15-ai-tool-router card (main link + guide pill)")
             if not live16:
                 failures.append("PORTAL: no live invisible-work card (main link + guide pill)")
             if not live17:
@@ -2093,6 +2142,92 @@ def run(live=False):
             detail["demo"] = {"ok": bool(dr) and not dr_bad and not dr_errs, "checks": dr_checks, "got": dr,
                               "errors": [short_err(e) for e in dr_errs]}
 
+            # 6l. 15-ai-tool-router — before a purpose nothing is picked; 글쓰기 ·
+            #     0원 shows three free picks (claude, gemini, chatgpt), each with
+            #     a checked date and an https official link in a new tab, under
+            #     the "가격은 기준일 기준" note; every purpose x budget gives at
+            #     least one pick and 0원 only free plans; 이미지 · 3만 원 이하
+            #     reaches midjourney; a date 60+ days later marks picks stale;
+            #     the table filters to free plans and sorts by name; copy shows
+            #     the toast; no horizontal scroll at 320.
+            rt = {}
+            rt_errs = []
+            try:
+                ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE)
+                page = ctx.new_page()
+                page.on("console", lambda m: rt_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: rt_errs.append(str(e)))
+                page.goto(base + RT_PATH, wait_until="load", timeout=30000)
+                page.wait_for_selector('html[data-ready="1"]', timeout=10000)
+                rt["first"] = page.evaluate(JS_RT_READ)
+                page.locator('#purposeBtns [data-purpose="write"]').click()
+                page.wait_for_timeout(150)
+                rt["write"] = page.evaluate(JS_RT_READ)
+                rt["grid"] = page.evaluate(JS_RT_GRID)
+                page.locator('#purposeBtns [data-purpose="image"]').click()
+                page.locator('#budgetSeg [data-budget="30k"]').click()
+                page.wait_for_timeout(100)
+                rt["image30"] = page.evaluate("() => window.RouterApp.picks().map(x => x.id)")
+                page.locator('#purposeBtns [data-purpose="write"]').click()
+                page.locator('#budgetSeg [data-budget="free"]').click()
+                page.evaluate("() => window.RouterApp.setToday('2027-03-01')")
+                page.wait_for_timeout(100)
+                rt["stale"] = page.evaluate(JS_RT_READ)
+                page.evaluate("() => window.RouterApp.setToday(new Date().toISOString().slice(0, 10))")
+                page.locator("#scopeSel").select_option("all")
+                page.wait_for_timeout(100)
+                rt["all"] = page.evaluate("() => document.querySelectorAll('#cmpBody tr[data-id]').length")
+                page.locator("#freeOnly").check()
+                page.wait_for_timeout(100)
+                rt["free_rows"] = page.evaluate("() => Array.from(document.querySelectorAll('#cmpBody tr[data-id]')).map(r => r.getAttribute('data-id'))")
+                page.locator('#sortSeg [data-sort="name"]').click()
+                page.wait_for_timeout(100)
+                rt["name_rows"] = page.evaluate("() => Array.from(document.querySelectorAll('#cmpBody tr[data-id] th')).map(t => t.textContent.trim())")
+                rt["name_want"] = page.evaluate("(n) => n.slice().sort((x, y) => x.localeCompare(y, 'ko'))", rt["name_rows"])
+                rt["paid_ids"] = page.evaluate("() => window.RouterApp.data().tools.filter(t => !(t.free && t.free.has)).map(t => t.id)")
+                page.locator("#copyBtn").click()
+                page.wait_for_timeout(300)
+                rt["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                rt["text"] = page.evaluate("() => window.RouterApp.text()")
+                rt["scroll"] = page.evaluate(JS_SCROLL)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("ROUTER: could not observe (%s)" % short_err(str(e)))
+            r1 = rt.get("first") or {}
+            rw = rt.get("write") or {}
+            rs = rt.get("stale") or {}
+            grid = rt.get("grid") or []
+            names = rt.get("name_rows") or []
+            rt_checks = {
+                "empty_first": r1.get("empty") is True and not r1.get("picks"),
+                "write_free": [p.get("id") for p in rw.get("picks", [])] == ["claude", "gemini", "chatgpt"]
+                              and [k.get("kind") for k in (rw.get("api") or [])] == ["free"] * 3,
+                "basis": rw.get("basis") is True and "기준일" in rw.get("basisText", ""),
+                "dated_links": len(rw.get("picks", [])) == 3 and all(p.get("date") and (p.get("link") or "").startswith("https://")
+                                                                      and p.get("blank") == "_blank" for p in rw.get("picks", [])),
+                "grid_all": len(grid) == 24 and all(c.get("n", 0) >= 1 for c in grid),
+                "grid_free": all(set(c.get("kinds", [])) <= {"free"} for c in grid if c.get("b") == "free"),
+                "image30": "midjourney" in (rt.get("image30") or []),
+                "stale": bool(rs.get("picks")) and all(p.get("stale") for p in rs.get("picks", [])),
+                "table": (rt.get("all") or 0) >= 14 and bool(rt.get("free_rows"))
+                         and not set(rt.get("free_rows") or []) & set(rt.get("paid_ids") or []),
+                "sort_name": bool(names) and names == rt.get("name_want"),
+                "toast": bool(rt.get("toast")),
+                "text": "claude" in (rt.get("text") or "").lower() or "Claude" in (rt.get("text") or ""),
+                "scroll": bool(rt.get("scroll")) and rt["scroll"][0] <= rt["scroll"][1] + 1,
+            }
+            rt_bad = [k for k, v in rt_checks.items() if not v]
+            if rt and rt_bad:
+                failures.append("ROUTER: flow failed %s (write=%r grid_short=%r image30=%r rows=%r names=%r toast=%r scroll=%r)"
+                                % (rt_bad, [p.get("id") for p in rw.get("picks", [])],
+                                   [c for c in grid if c.get("n", 0) < 1][:3], rt.get("image30"),
+                                   rt.get("free_rows"), names, rt.get("toast"), rt.get("scroll")))
+            if rt_errs:
+                failures.append("ROUTER: %d console/page error(s): %s" % (len(rt_errs), short_err(rt_errs[0])))
+            detail["router"] = {"ok": bool(rt) and not rt_bad and not rt_errs, "checks": rt_checks, "got": rt,
+                                "errors": [short_err(e) for e in rt_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -2209,8 +2344,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 12:
-                    failures.append("CARDS %dpx: found %s cards, expected 12" % (width, rec.get("count")))
+                if rec.get("count", 0) < 13:
+                    failures.append("CARDS %dpx: found %s cards, expected 13" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"

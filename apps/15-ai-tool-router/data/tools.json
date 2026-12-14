@@ -1,0 +1,156 @@
+{
+  "version": "2026-12-14",
+  "note": "가격·무료 한도는 각 도구 공식 페이지에서 checked 날짜에 확인한 값입니다. 공식 페이지에서 찾지 못한 값은 null로 두고 화면에 '미확인'으로 보여 줍니다. 갱신: 월 1회 공식 페이지를 다시 확인해 값과 checked를 고친 뒤 PR.",
+  "fx": {
+    "USD": 1450,
+    "EUR": 1700,
+    "note": "예산 비교에만 쓰는 계산용 환율입니다. 실제 환율보다 조금 높게 잡아, 예산을 넘는 도구가 예산 안으로 들어오지 않게 했습니다."
+  },
+  "purposes": ["write", "translate", "image", "code", "summary", "meeting"],
+  "budgets": [
+    { "id": "free", "max": 0 },
+    { "id": "10k", "max": 10000 },
+    { "id": "30k", "max": 30000 },
+    { "id": "any", "max": null }
+  ],
+  "stale_days": 60,
+  "tools": [
+    {
+      "id": "chatgpt", "name": "ChatGPT", "vendor": "OpenAI",
+      "purposes": ["write", "summary", "translate", "code"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": null, "en": null } },
+      "paid": { "plan": "Go", "price": 8, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "미국 기준 월 8달러", "en": "US price, $8 a month" } },
+      "source": "https://openai.com/index/introducing-chatgpt-go/",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "claude", "name": "Claude", "vendor": "Anthropic",
+      "purposes": ["write", "summary", "code"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": "5시간·주 단위 사용량 제한", "en": "Usage limits every 5 hours and every week" } },
+      "paid": { "plan": "Pro", "price": 20, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "월 결제 기준, 연 결제는 월 17달러", "en": "Billed monthly; $17 a month billed yearly" } },
+      "source": "https://claude.com/pricing",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "gemini", "name": "Gemini", "vendor": "Google",
+      "purposes": ["write", "summary", "translate", "image"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": "Google 계정으로 무료, 이미지 생성·편집 포함", "en": "Free with a Google account, image making included" } },
+      "paid": { "plan": "Google AI Plus", "price": 4.99, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "무료의 2배 사용량", "en": "Twice the free usage" } },
+      "source": "https://gemini.google/subscriptions?hl=en",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "deepl", "name": "DeepL", "vendor": "DeepL",
+      "purposes": ["translate"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": "월 50,000자, 파일 번역 월 1개(5MB)", "en": "50,000 characters a month, 1 file a month (5 MB)" } },
+      "paid": { "plan": "Individual", "price": 7.49, "currency": "EUR", "billing": "yearly",
+                "note": { "ko": "연 결제 시 월 7.49유로(VAT 포함)", "en": "€7.49 a month billed yearly, VAT included" } },
+      "source": "https://www.deepl.com/en-us/pro",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "google-translate", "name": "Google 번역", "name_en": "Google Translate", "vendor": "Google",
+      "purposes": ["translate"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": "한 번에 5,000자", "en": "5,000 characters at a time" } },
+      "paid": null,
+      "source": "https://support.google.com/translate/answer/6142478?hl=en",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "midjourney", "name": "Midjourney", "vendor": "Midjourney",
+      "purposes": ["image"],
+      "ko": null,
+      "free": { "has": false, "limit": { "ko": "무료 플랜 없음", "en": "No free plan" } },
+      "paid": { "plan": "Basic", "price": 10, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "빠른 GPU 월 3.3시간, 연 결제 시 월 8달러", "en": "3.3 fast GPU hours a month; $8 a month billed yearly" } },
+      "source": "https://docs.midjourney.com/docs/plans",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "ideogram", "name": "Ideogram", "vendor": "Ideogram",
+      "purposes": ["image"],
+      "ko": null,
+      "free": { "has": false, "limit": { "ko": "새 계정은 무료 크레딧 0(일부 기존 계정만 주 30)", "en": "New accounts get 0 free credits (some older accounts get 30 a week)" } },
+      "paid": { "plan": "Plus", "price": 20, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "월 2,400크레딧, 연 결제 시 월 15달러", "en": "2,400 credits a month; $15 a month billed yearly" } },
+      "source": "https://docs.ideogram.ai/plans-and-billing/available-plans",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "canva", "name": "Canva", "vendor": "Canva",
+      "purposes": ["image"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": "AI 사용량 제한적(횟수 공개 안 함)", "en": "Limited AI use (number not published)" } },
+      "paid": { "plan": "Pro", "price": null, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "가격 페이지를 읽지 못해 미확인", "en": "Pricing page could not be read" } },
+      "source": "https://www.canva.com/help/ai-access/",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "copilot", "name": "GitHub Copilot", "vendor": "GitHub",
+      "purposes": ["code"],
+      "ko": null,
+      "free": { "has": true, "limit": { "ko": "코드 자동완성 월 2,000회", "en": "2,000 code completions a month" } },
+      "paid": { "plan": "Pro", "price": 10, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "일부 학생·오픈소스 관리자는 무료", "en": "Free for some students and maintainers" } },
+      "source": "https://docs.github.com/en/copilot/concepts/billing/individual-plans",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "gemini-code-assist", "name": "Gemini Code Assist", "vendor": "Google",
+      "purposes": ["code"],
+      "ko": null,
+      "free": { "has": true, "limit": { "ko": null, "en": null } },
+      "paid": null,
+      "source": "https://developers.google.com/gemini-code-assist/resources/faqs",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "perplexity", "name": "Perplexity", "vendor": "Perplexity",
+      "purposes": ["summary"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": "하루 사용량 제한(횟수 공개 안 함)", "en": "Limited daily use (number not published)" } },
+      "paid": { "plan": "Pro", "price": 17, "currency": "USD", "billing": "yearly",
+                "note": { "ko": "연 결제 시 월 17달러", "en": "$17 a month billed yearly" } },
+      "source": "https://www.perplexity.ai/hub/pricing",
+      "checked": "2026-10-27"
+    },
+    {
+      "id": "gemini-notebook", "name": "Gemini Notebook", "vendor": "Google",
+      "purposes": ["summary", "meeting"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": "노트북 100개, 노트북당 자료 50개", "en": "100 notebooks, 50 sources each" } },
+      "paid": { "plan": "Google AI Plus", "price": 4.99, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "노트북 200개, 자료 100개로 늘어남", "en": "Raises it to 200 notebooks, 100 sources each" } },
+      "source": "https://support.google.com/notebooklm/answer/16213268?hl=en",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "clova-note", "name": "클로바노트", "name_en": "CLOVA Note", "vendor": "NAVER",
+      "purposes": ["meeting"],
+      "ko": true,
+      "free": { "has": true, "limit": { "ko": null, "en": null } },
+      "paid": null,
+      "source": "https://www.navercorp.com/media/pressReleasesDetail?seq=2318",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "otter", "name": "Otter.ai", "vendor": "Otter.ai",
+      "purposes": ["meeting"],
+      "ko": false,
+      "free": { "has": null, "limit": { "ko": null, "en": null } },
+      "paid": { "plan": "Pro", "price": null, "currency": "USD", "billing": "monthly",
+                "note": { "ko": "공식 도움말이 가격 페이지로만 안내해 미확인", "en": "The help page only points to the pricing page" } },
+      "source": "https://help.otter.ai/hc/en-us/articles/360048593553-Upgrade-to-a-paid-subscription",
+      "checked": "2026-12-14"
+    }
+  ]
+}

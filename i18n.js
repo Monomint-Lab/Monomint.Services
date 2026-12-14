@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.10.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.11.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -92,6 +92,15 @@ window.MM_I18N = {
     'card.14.cta': '녹화하기',
     'card.14.guide': '가이드·줌 잡는 법',
     'card.14.short': '영상 파일로 꾸미기',
+    'card.15.kicker': 'NO.15 · ROUTER',
+    'card.15.title': 'AI 도구 최저가 추천기',
+    'card.15.desc': '하려는 일과 예산을 고르면 무료 플랜부터 쓸 AI 도구 3개를 골라 줘요. 가격마다 확인 날짜가 붙어 있어요.',
+    'card.15.tag1': '목적 6가지',
+    'card.15.tag2': '무료부터',
+    'card.15.tag3': '기준일 표시',
+    'card.15.cta': '추천 받기',
+    'card.15.guide': '가이드·요금표 읽기',
+    'card.15.short': '비교표 바로 보기',
     'card.16.kicker': 'NO.16 · HOME',
     'card.16.title': '마음 노동 영수증',
     'card.16.desc': '보이지 않는 집안일 36가지를 각자 체크하고 코드로 합치면, 판정 없는 영수증과 넘길 일 5개가 나와요.',
@@ -229,6 +238,15 @@ window.MM_I18N = {
     'card.14.cta': 'Record',
     'card.14.guide': 'Guide · placing zooms',
     'card.14.short': 'Style a video file',
+    'card.15.kicker': 'NO.15 · ROUTER',
+    'card.15.title': 'AI tool price picker',
+    'card.15.desc': 'Pick a task and a budget and get three AI tools to try, free plans first. Every price shows the date it was checked.',
+    'card.15.tag1': '6 tasks',
+    'card.15.tag2': 'Free first',
+    'card.15.tag3': 'Dated prices',
+    'card.15.cta': 'Get picks',
+    'card.15.guide': 'Guide · reading pricing',
+    'card.15.short': 'Open the comparison',
     'card.16.kicker': 'NO.16 · HOME',
     'card.16.title': 'Invisible work receipt',
     'card.16.desc': 'Check 36 unseen home tasks each, join them with a code, and get a no-blame receipt plus five tasks to hand over.',
