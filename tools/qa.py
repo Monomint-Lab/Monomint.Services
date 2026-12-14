@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.8.0"},
+    {"path": "", "label": "/", "pill": "v1.9.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.3.0"},
@@ -66,6 +66,8 @@ PAGES = (
     {"path": "apps/pension-tax-refund/guide.html", "label": "/apps/pension-tax-refund/guide.html", "pill": "v1.0.0"},
     {"path": "apps/cheongyak-score/", "label": "/apps/cheongyak-score/", "pill": "v1.0.0"},
     {"path": "apps/cheongyak-score/guide.html", "label": "/apps/cheongyak-score/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/gift-money/", "label": "/apps/gift-money/", "pill": "v1.0.0"},
+    {"path": "apps/gift-money/guide.html", "label": "/apps/gift-money/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -83,6 +85,7 @@ CVM_PATH = "apps/13-card-video-maker/"
 IW_PATH = "apps/invisible-work/"
 PTR_PATH = "apps/pension-tax-refund/"
 CYS_PATH = "apps/cheongyak-score/"
+GM_PATH = "apps/gift-money/"
 # NO.16 regression (P0). This device presses every stage of all 36 tasks (93);
 # the other person's code says they notice the six planning tasks only. So:
 # carried 99, unowned 0, overlap 6, and the five to hand over are the first
@@ -133,6 +136,8 @@ EN_TARGETS = (
     (PTR_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
     (CYS_PATH + "?lang=en", "#copyBtn", "Copy the result"),
     (CYS_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
+    (GM_PATH + "?lang=en", "#shareBtn", "Share"),
+    (GM_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "See amounts"),
 )
 
 JS_TAPS = r"""
@@ -324,6 +329,31 @@ JS_LIVE18 = r"""
   const g = document.querySelector('a.card-guide[href="apps/cheongyak-score/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
 }
+"""
+
+JS_LIVE19 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/gift-money/"]');
+  const g = document.querySelector('a.card-guide[href="apps/gift-money/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.19: the gift money screen, read straight from the page.
+JS_GM_READ = r"""
+() => ({
+  range: document.getElementById('outRange').textContent.trim(),
+  pick: document.getElementById('outPick').textContent.trim(),
+  note: document.getElementById('outNote').hidden ? '' : document.getElementById('outNote').textContent.trim(),
+  greets: document.querySelectorAll('#greets li').length,
+  env: document.getElementById('envFront').textContent.trim(),
+  rel: document.getElementById('relSel').value,
+  rows: document.querySelectorAll('#relTable tbody tr').length,
+  mine: document.querySelectorAll('#relTable td.mine').length,
+  attendRow: !document.getElementById('attendRow').hidden,
+  peopleRow: !document.getElementById('peopleRow').hidden,
+  card: document.getElementById('scAmt').textContent.trim()
+})
 """
 
 # NO.18: the score screen, read straight from the page.
@@ -748,6 +778,7 @@ def run(live=False):
             live16 = None
             live17 = None
             live18 = None
+            live19 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -761,6 +792,7 @@ def run(live=False):
                 live16 = page.evaluate(JS_LIVE16)
                 live17 = page.evaluate(JS_LIVE17)
                 live18 = page.evaluate(JS_LIVE18)
+                live19 = page.evaluate(JS_LIVE19)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -790,6 +822,8 @@ def run(live=False):
                 failures.append("PORTAL: no live pension-tax-refund card (main link + guide pill)")
             if not live18:
                 failures.append("PORTAL: no live cheongyak-score card (main link + guide pill)")
+            if not live19:
+                failures.append("PORTAL: no live gift-money card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -1770,6 +1804,76 @@ def run(live=False):
             detail["cheongyak"] = {"ok": bool(cys) and not cys_bad and not cys_errs, "checks": cys_checks, "got": cys,
                                    "errors": [short_err(e) for e in cys_errs]}
 
+            # 6j. gift-money — the example (결혼식 · 직장 동료 · 친함 · 참석 1명)
+            #     shows 10만원; a close friend with one more person shows
+            #     15만~25만원 (추천 20만원); 봉투만 drops to 5만~10만원 and hides
+            #     the head count; 장례식 shows 賻儀 and hides both rows; 설날
+            #     용돈 for 3 elementary children totals 9만~15만원 (12만원); a
+            #     greeting copy shows the toast; the share card and text carry
+            #     the amount; reset returns 10만원; nothing is stored.
+            gm = {}
+            gm_errs = []
+            try:
+                ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE)
+                page = ctx.new_page()
+                page.on("console", lambda m: gm_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: gm_errs.append(str(e)))
+                page.goto(base + GM_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                gm["first"] = page.evaluate(JS_GM_READ)
+                page.locator("#relSel").select_option("friend")
+                page.locator("#peoplePlus").click()
+                page.wait_for_timeout(100)
+                gm["friend"] = page.evaluate(JS_GM_READ)
+                page.locator("#attendNo").click()
+                page.wait_for_timeout(100)
+                gm["envonly"] = page.evaluate(JS_GM_READ)
+                page.locator('.occ button[data-occ="funeral"]').click()
+                page.wait_for_timeout(100)
+                gm["funeral"] = page.evaluate(JS_GM_READ)
+                page.locator('.occ button[data-occ="seol"]').click()
+                page.locator("#peopleIn").fill("3")
+                page.wait_for_timeout(100)
+                gm["seol"] = page.evaluate(JS_GM_READ)
+                gm["share"] = page.evaluate("() => window.GiftApp.shareText()")
+                page.locator("#greets button").first.click()
+                page.wait_for_timeout(250)
+                gm["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                page.locator("#resetBtn").click()
+                page.wait_for_timeout(100)
+                gm["reset"] = page.evaluate(JS_GM_READ)
+                gm["stored"] = page.evaluate("() => Object.keys(localStorage).filter(k => k.indexOf('gift') >= 0)")
+                gm["scroll"] = page.evaluate(JS_SCROLL)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("GIFT: could not observe (%s)" % short_err(str(e)))
+            f = gm.get("first") or {}
+            g = lambda k: gm.get(k) or {}
+            gm_checks = {
+                "first": f.get("range") == "10만원" and f.get("pick") == "추천 10만원" and f.get("greets") == 3
+                         and f.get("env") == "祝 結婚" and f.get("attendRow") is True and f.get("card") == "10만원",
+                "table": f.get("rows") == 5 and f.get("mine") == 1 and g("seol").get("rows") == 6,
+                "friend": g("friend").get("range") == "15만~25만원" and g("friend").get("pick") == "추천 20만원",
+                "envonly": g("envonly").get("range") == "5만~10만원" and g("envonly").get("peopleRow") is False,
+                "funeral": g("funeral").get("env") == "賻儀" and not g("funeral").get("attendRow") and not g("funeral").get("peopleRow"),
+                "seol": g("seol").get("range") == "9만~15만원" and "12만원" in (g("seol").get("pick") or "") and g("seol").get("rel") == "elem",
+                "share": "9만~15만원" in (gm.get("share") or "") and "gift-money" in (gm.get("share") or ""),
+                "toast": bool(gm.get("toast")),
+                "reset": g("reset").get("range") == "10만원" and g("reset").get("env") == "祝 結婚",
+                "no_store": gm.get("stored") == [],
+                "scroll": bool(gm.get("scroll")) and gm["scroll"][0] <= gm["scroll"][1] + 1,
+            }
+            gm_bad = [k for k, v in gm_checks.items() if not v]
+            if gm and gm_bad:
+                failures.append("GIFT: flow failed %s (first=%r friend=%r envonly=%r funeral=%r seol=%r toast=%r scroll=%r)"
+                                % (gm_bad, f, g("friend").get("range"), g("envonly").get("range"), g("funeral").get("env"),
+                                   g("seol"), gm.get("toast"), gm.get("scroll")))
+            if gm_errs:
+                failures.append("GIFT: %d console/page error(s): %s" % (len(gm_errs), short_err(gm_errs[0])))
+            detail["gift"] = {"ok": bool(gm) and not gm_bad and not gm_errs, "checks": gm_checks, "got": gm,
+                              "errors": [short_err(e) for e in gm_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -1886,8 +1990,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 10:
-                    failures.append("CARDS %dpx: found %s cards, expected 10" % (width, rec.get("count")))
+                if rec.get("count", 0) < 11:
+                    failures.append("CARDS %dpx: found %s cards, expected 11" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
