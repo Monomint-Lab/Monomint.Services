@@ -1,5 +1,6 @@
 /* pension-tax-refund — v1.0.0
    Layout only; colour, type and the shell come from assets/brand.css (--mm-*). */
+*, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; }
