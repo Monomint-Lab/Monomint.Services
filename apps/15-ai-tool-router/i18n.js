@@ -44,7 +44,7 @@ window.MM_I18N = {
     'out.aria': '추천 결과',
     'out.title': '추천 3개',
     'out.empty': '위에서 하려는 일을 고르면 추천이 나와요.',
-    'out.basis': '가격은 확인한 날짜 기준이에요. 결제 전에 공식 페이지에서 꼭 다시 확인하세요.',
+    'out.basis': '가격은 기준일(확인한 날짜) 기준이에요. 결제 전에 공식 페이지에서 최종 확인하세요.',
     'out.sum': '{purpose} · {budget} · {priority} 우선',
     'out.few': '조건에 맞는 도구가 {n}개뿐이에요.',
     'pick.cost.free': '0원으로 시작 (무료 플랜)',
