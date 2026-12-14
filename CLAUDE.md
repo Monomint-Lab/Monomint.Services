@@ -95,6 +95,7 @@ apps/13-card-video-maker/      카드 영상 메이커 (index·guide·i18n·engi
 apps/invisible-work/          마음 노동 영수증 (index·guide·style·i18n·tasks·audit·app·tests)
 apps/pension-tax-refund/      연금저축·IRP·ISA 절세 환급 계산기 (index·guide·style·i18n·calc·app·tests)
 apps/cheongyak-score/         청약 가점 계산기 (index·guide·style·i18n·calc·app·tests)
+apps/gift-money/              경조사비·명절 용돈 가이드 (index·guide·style·i18n·calc·app·tests)
 assets/                        brand.css · portal.css · legal.css · i18n.js · 아이콘
 tools/qa.py                    배포 전 검증 (Playwright)
 privacy.html · terms.html      개인정보처리방침·이용약관

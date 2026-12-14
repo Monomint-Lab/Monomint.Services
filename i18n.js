@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.8.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.9.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -110,6 +110,15 @@ window.MM_I18N = {
     'card.18.cta': '가점 계산',
     'card.18.guide': '가이드·점수표',
     'card.18.short': '예시로 계산',
+    'card.19.kicker': 'NO.19 · GIFT',
+    'card.19.title': '경조사비·명절 용돈 가이드',
+    'card.19.desc': '결혼·장례·돌잔치·설·추석에 관계별로 흔히 쓰는 금액과 바로 쓰는 인사말, 봉투 문구가 나와요.',
+    'card.19.tag1': '관계별 금액',
+    'card.19.tag2': '인사말 복사',
+    'card.19.tag3': '공유 카드',
+    'card.19.cta': '금액 보기',
+    'card.19.guide': '가이드·예절',
+    'card.19.short': '결혼식 예시',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -229,6 +238,15 @@ window.MM_I18N = {
     'card.18.cta': 'Work it out',
     'card.18.guide': 'Guide · points',
     'card.18.short': 'Try the example',
+    'card.19.kicker': 'NO.19 · GIFT',
+    'card.19.title': 'Gift money guide',
+    'card.19.desc': 'See common amounts for weddings, funerals, first birthdays and holidays, with greetings and envelope wording.',
+    'card.19.tag1': 'By relationship',
+    'card.19.tag2': 'Greetings',
+    'card.19.tag3': 'Share card',
+    'card.19.cta': 'See amounts',
+    'card.19.guide': 'Guide · etiquette',
+    'card.19.short': 'Wedding example',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',
