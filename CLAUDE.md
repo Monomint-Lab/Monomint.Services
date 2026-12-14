@@ -93,6 +93,7 @@ apps/11-life-leak-quiz/        누수 유형 30초 테스트 (index·guide·i18n
 apps/12-before-too-late/       부모님 인터뷰 질문 (index·guide·i18n·questions·engine·recorder·app·style·tests)
 apps/13-card-video-maker/      카드 영상 메이커 (index·guide·i18n·engine·app·tests)
 apps/14-demo-recorder/         데모 녹화 메이커 (index·guide·i18n·engine·app·tests)
+apps/15-ai-tool-router/        AI 도구 최저가 추천기 (index·guide·style·i18n·engine·app·data/tools.json·tests)
 apps/invisible-work/          마음 노동 영수증 (index·guide·style·i18n·tasks·audit·app·tests)
 apps/pension-tax-refund/      연금저축·IRP·ISA 절세 환급 계산기 (index·guide·style·i18n·calc·app·tests)
 apps/cheongyak-score/         청약 가점 계산기 (index·guide·style·i18n·calc·app·tests)
