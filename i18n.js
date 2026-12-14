@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.6.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.7.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -92,6 +92,15 @@ window.MM_I18N = {
     'card.16.cta': '체크 시작',
     'card.16.guide': '가이드·36가지',
     'card.16.short': '혼자 먼저 해 보기',
+    'card.17.kicker': 'NO.17 · TAX',
+    'card.17.title': '연금저축·IRP 절세 환급 계산기',
+    'card.17.desc': '총급여와 올해 넣은 금액만 적으면 연말정산 세액공제 환급액과 한도까지 남은 금액이 바로 나와요.',
+    'card.17.tag1': '2026년 귀속',
+    'card.17.tag2': '900만원 한도',
+    'card.17.tag3': 'ISA 전환',
+    'card.17.cta': '환급액 계산',
+    'card.17.guide': '가이드·한도표',
+    'card.17.short': '예시로 계산',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -193,6 +202,15 @@ window.MM_I18N = {
     'card.16.cta': 'Start checking',
     'card.16.guide': 'Guide · all 36',
     'card.16.short': 'Try it on your own',
+    'card.17.kicker': 'NO.17 · TAX',
+    'card.17.title': 'Pension tax refund calculator',
+    'card.17.desc': 'Enter your pay and what you put into pension savings and IRP to see the year-end tax back and the room left.',
+    'card.17.tag1': '2026 tax year',
+    'card.17.tag2': '9M won limit',
+    'card.17.tag3': 'ISA move',
+    'card.17.cta': 'Work it out',
+    'card.17.guide': 'Guide · limits',
+    'card.17.short': 'Try the example',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',

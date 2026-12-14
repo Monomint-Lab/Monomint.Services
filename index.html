@@ -130,6 +130,17 @@
   .cv-stack u { display: block; height: 5px; margin-top: 8px; border-radius: 2px; background: rgba(255, 255, 255, .75); text-decoration: none; }
   .cv-stack s { display: block; width: 70%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .4); text-decoration: none; }
   .cv-play { width: 0; height: 0; border-top: 14px solid transparent; border-bottom: 14px solid transparent; border-left: 22px solid var(--mint); filter: drop-shadow(0 0 10px rgba(56, 242, 199, .55)); }
+  /* v1.7.0 — NO.17 pension-tax-refund artwork: four rising bars (money
+     paid in) with the top one in mint, beside a coin marked with a won sign
+     coming back. Pure CSS. */
+  .card-art--ptr { display: flex; align-items: flex-end; justify-content: center; gap: 22px; padding: 0 24px 22px; }
+  .ptr-bars { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+  .ptr-bars i { display: block; width: 14px; border-radius: 4px 4px 0 0; background: rgba(255, 255, 255, .22); }
+  .ptr-bars i:nth-child(1) { height: 26%; }
+  .ptr-bars i:nth-child(2) { height: 48%; }
+  .ptr-bars i:nth-child(3) { height: 70%; }
+  .ptr-bars i:nth-child(4) { height: 100%; background: var(--mint); box-shadow: 0 0 14px rgba(56, 242, 199, .4); }
+  .ptr-coin { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 22px; border-radius: 50%; border: 2px solid var(--mint); background: rgba(56, 242, 199, .1); color: var(--mint); font-size: 22px; font-weight: 900; line-height: 1; }
   /* v1.6.0 — NO.16 invisible-work artwork: a receipt strip with a torn
      edge, its total line in mint, beside two small tick marks. Pure CSS. */
   .card-art--iw { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 0 24px; }
@@ -166,7 +177,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.6.0</span>
+      <span class="mm-pill">v1.7.0</span>
       <a class="mm-navlink" href="https://monomint-lab.github.io/Monomint.Web-Arcade/" data-i18n="nav.arcade">게임</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -516,6 +527,37 @@
     </div>
     <!--/MM:CARD:invisible-work-->
 
+    <!--MM:CARD:pension-tax-refund-->
+    <div class="card card--live">
+      <a class="card-main" href="apps/pension-tax-refund/" data-app-id="pension-tax-refund">
+        <div class="card-art card-art--ptr" aria-hidden="true">
+          <span class="ptr-bars"><i></i><i></i><i></i><i></i></span>
+          <span class="ptr-coin">₩</span>
+        </div>
+        <div class="card-body">
+          <p class="kicker"><span class="dot"></span><span data-i18n="card.17.kicker">NO.17 · TAX</span></p>
+          <h2 data-i18n="card.17.title">연금저축·IRP 절세 환급 계산기</h2>
+          <p class="desc" data-i18n="card.17.desc">총급여와 올해 넣은 금액만 적으면 연말정산 세액공제 환급액과 한도까지 남은 금액이 바로 나와요.</p>
+          <div class="tags">
+            <span data-i18n="card.17.tag1">2026년 귀속</span><span data-i18n="card.17.tag2">900만원 한도</span><span data-i18n="card.17.tag3">ISA 전환</span>
+          </div>
+          <span class="cta"><span id="cta17" data-i18n="card.17.cta">환급액 계산</span> <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div class="card-aux">
+        <a class="card-guide mm-btn mm-btn--ghost mm-btn--chip" href="apps/pension-tax-refund/guide.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.6-.9 5-.9 7.5.6v13c-2.5-1.5-4.9-1.5-7.5-.6zM19.5 5.2c-2.6-.9-5-.9-7.5.6v13c2.5-1.5 4.9-1.5 7.5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="card.17.guide">가이드·한도표</span>
+        </a>
+        <a class="card-daily" href="apps/pension-tax-refund/">
+          <span data-i18n="card.17.short">예시로 계산</span> <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+    <!--/MM:CARD:pension-tax-refund-->
+
     <div style="margin:16px 0;padding:12px 16px;background:#0d1113;border:1px solid #1a2226;border-radius:12px;display:flex;gap:12px;align-items:center;justify-content:space-between">
       <span style="color:#8b949e;font-size:13px">연관 계산 도구 이동</span>
       <div style="display:flex;gap:8px">
@@ -635,7 +677,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=1.6.0"></script>
+<script src="i18n.js?v=1.7.0"></script>
 <script src="assets/i18n.js?v=1.9.1"></script>
 <script>
 /* Tool-card clicks → GA4 'select_app'. Wrapped so an ad blocker or a blocked
