@@ -10,6 +10,8 @@
 //   3. 공유 링크를 intoss:// 로 — 비게임 출시 가이드 "공유 기능에서 … intoss:// 스킴을 사용해요"
 //   4. 핀치 줌 막기          — WebView의 속성 제어하기 "확대·축소 막기"
 //   5. 라이트 테마(web/toss-light.css) — 비게임 출시 가이드 "미니앱 테마는 라이트 모드로 구현돼 있어요"
+//   6. 결과 카드 저장·링크 공유 — 토스 앱 안에서는 공식 File.saveBase64 · Share.createLink/sendMessage
+//   7. 문구(앱인토스 사본만) — 유형 이름 "사인부터 하는 직진러", 복사 실패 안내
 //
 // 각 치환은 정확히 1번 맞아야 합니다. 원본이 바뀌어 맞지 않으면 빌드를 멈춥니다(조용히 넘어가지 않음).
 
@@ -39,6 +41,36 @@ function once(html, label, find, replace) {
 
 let html = readFileSync(join(SRC, 'index.html'), 'utf8');
 
+// 공식 SDK(@apps-in-toss/web-framework) 파일을 번들러 없이 브라우저에서 불러오기 위한 import map.
+// 6. 결과 카드 저장 → File.saveBase64, 링크 공유 → Share.createLink + Share.sendMessage (토스 앱 안에서만)
+const NM = join(PKG, 'node_modules');
+const VENDOR = [
+  // [dist/vendor 안 이름, 원본 경로, import 이름]
+  ['web-framework.js', join(NM, '@apps-in-toss', 'web-framework', 'dist', 'index.js'), '@apps-in-toss/web-framework'],
+  ['webview-bridge-web.js', join(NM, '@webview-bridge', 'web', 'dist', 'index.js'), '@webview-bridge/web'],
+  ['webview-bridge-utils.js', join(NM, '@webview-bridge', 'utils', 'dist', 'index.js'), '@webview-bridge/utils'],
+  ['valibot.js', join(NM, 'valibot', 'dist', 'index.mjs'), 'valibot'],
+  ['semver.js', join(PKG, 'web', 'semver-shim.mjs'), 'semver'],
+];
+const IMPORTS = Object.fromEntries(VENDOR.map(([name, , spec]) => [spec, './vendor/' + name]));
+const BRIDGE_TAGS =
+  '<script type="importmap">' + JSON.stringify({ imports: IMPORTS }) + '</script>\n' +
+  '<script type="module" src="toss-bridge.js?v=0.2.0"></script>\n';
+
+// 문구(앱인토스용에서만): 유형 이름 · 복사 실패 안내. 원본 사전은 그대로 두고 dist 사본만 바꿉니다.
+const RENAME = [['사인부터 하는 호구', '사인부터 하는 직진러']];
+const COPY_FAIL = [
+  ["'toast.copyFail': '복사가 막혔어요. 주소창의 링크를 직접 복사해 주세요'", "'toast.copyFail': '복사가 막혔어요. 잠시 뒤 다시 눌러 주세요'"],
+  ["'toast.copyFail': 'Copy was blocked — copy the link from the address bar'", "'toast.copyFail': 'Copy was blocked. Please tap again in a moment'"],
+];
+function renameAll(text, label) {
+  for (const [from, to] of RENAME) {
+    if (!text.includes(from)) fail(`${label}: "${from}"이 없습니다. 원본이 바뀌었는지 확인하세요.`);
+    text = text.split(from).join(to);
+  }
+  return text;
+}
+
 // 1. 광고·통계 태그
 html = once(html, 'GA4', /\s*<!-- GA4[^\n]*-->\s*<script async src="https:\/\/www\.googletagmanager\.com[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/, '');
 html = once(html, 'AdSense', /\s*<!-- AdSense[^\n]*-->\s*<meta name="google-adsense-account"[^>]*>\s*<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>/, '');
@@ -62,7 +94,7 @@ html = once(html, 'brand.css',
   '<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">',
   '<link rel="stylesheet" href="assets/brand.css?v=1.9.1">');
 // 라이트 테마는 원본 인라인 <style>보다 뒤에 와야 덮어쓸 수 있습니다.
-html = once(html, '</head>', '</head>', '<link rel="stylesheet" href="toss-light.css?v=0.1.0">\n</head>');
+html = once(html, '</head>', '</head>', '<link rel="stylesheet" href="toss-light.css?v=0.2.0">\n' + BRIDGE_TAGS + '</head>');
 html = once(html, 'assets/i18n.js',
   '<script src="../../assets/i18n.js?v=1.9.1"></script>',
   '<script src="assets/i18n.js?v=1.9.1"></script>');
@@ -89,6 +121,28 @@ html = once(html, 'shareUrl',
   /function shareUrl\(answers\) \{\n    var url = new URL\(window\.location\.href\);\n    url\.hash = 'a=' \+ answers\.join\('\.'\);\n    return url\.toString\(\);\n  \}/,
   `function shareUrl() { return 'intoss://${APP_NAME}'; }`);
 
+// 6. 결과 카드 저장 · 링크 공유: 토스 앱 안이면 공식 기능, 아니면 원본 동작
+html = once(html, 'downloadCard SDK',
+  "    var a = document.createElement('a');\n    a.href = url;",
+  "    if (window.MMToss && window.MMToss.inToss) {\n" +
+  "      window.MMToss.saveImage(url, 'monomint-leak-' + state.lastType + '.png').then(\n" +
+  "        function () { toast(t('toast.saved')); track('card_save', { type: state.lastType }); },\n" +
+  "        function () { toast(t('toast.cardFail')); });\n" +
+  "      return;\n" +
+  "    }\n" +
+  "    var a = document.createElement('a');\n    a.href = url;");
+html = once(html, 'linkBtn SDK',
+  "      var url = shareUrl(state.answers);\n",
+  "      var url = shareUrl(state.answers);\n" +
+  "      if (window.MMToss && window.MMToss.inToss) {\n" +
+  "        window.MMToss.shareLink(t('share.title')).then(function () { track('link_share', { method: 'toss' }); }, function () {\n" +
+  "          copyText(url).then(function () { toast(t('toast.linkCopied')); }, function () { toast(t('toast.copyFail')); });\n" +
+  "        });\n" +
+  "        return;\n" +
+  "      }\n");
+
+html = renameAll(html, 'index.html');
+
 // 남으면 안 되는 것 — 하나라도 있으면 실패
 const FORBIDDEN = [
   ['googletagmanager', /googletagmanager/],
@@ -105,9 +159,19 @@ for (const [label, re] of FORBIDDEN) if (re.test(html)) fail(`dist/index.html에
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, 'assets'), { recursive: true });
 writeFileSync(join(DIST, 'index.html'), html);
-copyFileSync(join(SRC, 'i18n.js'), join(DIST, 'i18n.js'));
+let dict = renameAll(readFileSync(join(SRC, 'i18n.js'), 'utf8'), 'i18n.js');
+for (const [from, to] of COPY_FAIL) dict = once(dict, 'copyFail', from, to);
+writeFileSync(join(DIST, 'i18n.js'), dict);
+mkdirSync(join(DIST, 'vendor'), { recursive: true });
+for (const [name, src] of VENDOR) copyFileSync(src, join(DIST, 'vendor', name));
+copyFileSync(join(PKG, 'web', 'toss-bridge.mjs'), join(DIST, 'toss-bridge.js'));
 copyFileSync(join(ROOT, 'assets', 'i18n.js'), join(DIST, 'assets', 'i18n.js'));
 copyFileSync(join(ROOT, 'assets', 'brand.css'), join(DIST, 'assets', 'brand.css'));
 copyFileSync(join(PKG, 'web', 'toss-light.css'), join(DIST, 'toss-light.css'));
 
-console.log('make-web: dist/ 준비 완료 (index.html · i18n.js · toss-light.css · assets/brand.css · assets/i18n.js)');
+// 묶음 전체에 '호구'가 남으면 실패
+for (const f of ['index.html', 'i18n.js', 'toss-bridge.js', 'toss-light.css', 'assets/i18n.js', 'assets/brand.css', ...VENDOR.map(v => 'vendor/' + v[0])]) {
+  if (readFileSync(join(DIST, f), 'utf8').includes('호구')) fail(`dist/${f}에 '호구'가 남았습니다.`);
+}
+
+console.log('make-web: dist/ 준비 완료 (index.html · i18n.js · toss-bridge.js · vendor/ 5개 · toss-light.css · assets/)');

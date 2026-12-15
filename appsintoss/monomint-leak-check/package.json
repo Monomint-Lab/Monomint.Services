@@ -1,6 +1,6 @@
 {
   "name": "monomint-leak-check",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "앱인토스 미니앱 묶음 — 원본: apps/11-life-leak-quiz (원본 화면은 고치지 않고 빌드 때 복사·변환)",
   "type": "module",

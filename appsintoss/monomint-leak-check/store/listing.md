@@ -1,4 +1,4 @@
-# 생활누수진단기 — 앱인토스 콘솔 입력 초안 (v0.1.0)
+# 생활누수진단기 — 앱인토스 콘솔 입력 초안 (v0.2.0)
 
 > 초안입니다. 콘솔 입력·검토 요청·출시는 대표님이 직접 합니다.
 > 항목 이름과 규칙은 앱인토스 공식 문서 「미니앱 등록하기」(2026-12-15 확인) 기준입니다.
@@ -19,9 +19,9 @@
 
 생활누수진단기를 열면 첫 화면에 바로 1번 질문이 나와요. "출근길 지하철, 머릿속에 가장 먼저 뜨는 생각은?"처럼 일상 질문 5개에 보기 4개 중 하나를 누르면 다음 질문으로 넘어가요. 잘못 눌렀다면 '이전 질문'으로 돌아가 다시 고를 수 있어요.
 
-5번째 답을 고르면 같은 화면에서 결과가 나와요. 회의실 지박령, 사인부터 하는 호구, 연봉 착시 중독자, 도구 수집가, 칼퇴 마스터, 환승 3회 왕복 선수 중 내 유형과 함께, 한 주에 새는 시간(예: 15시간)과 그 시간을 시급 2만 5천 원으로 환산한 한 달 금액(예: 163만 원)을 보여 줘요. 내가 고른 답 5개가 칩으로 정리되고, '이번 주 한 가지'에서 이번 주에 바로 막을 한 곳을 알려 줘요.
+5번째 답을 고르면 같은 화면에서 결과가 나와요. 회의실 지박령, 사인부터 하는 직진러, 연봉 착시 중독자, 도구 수집가, 칼퇴 마스터, 환승 3회 왕복 선수 중 내 유형과 함께, 한 주에 새는 시간(예: 15시간)과 그 시간을 시급 2만 5천 원으로 환산한 한 달 금액(예: 163만 원)을 보여 줘요. 내가 고른 답 5개가 칩으로 정리되고, '이번 주 한 가지'에서 이번 주에 바로 막을 한 곳을 알려 줘요.
 
-결과는 1080×1080 이미지 카드로 만들어지고, 결과 문구를 복사해 친구에게 보낼 수 있어요. 로그인 없이 30초면 끝나고, 고른 답은 이 기기에만 저장돼요. 금액은 재미로 보는 어림값이며 실제 급여·세금 계산이 아니에요.
+결과는 1080×1080 이미지 카드로 기기에 저장할 수 있고, '링크 복사'를 누르면 토스 공유 링크를 친구에게 보낼 수 있어요. 로그인 없이 30초면 끝나고, 고른 답은 이 기기에만 저장돼요. 금액은 재미로 보는 어림값이며 실제 급여·세금 계산이 아니에요.
 
 ### English
 
@@ -29,22 +29,22 @@ LeakCheck opens straight on question 1. Answer five everyday questions — for e
 
 After the fifth answer the result appears on the same screen: one of six types (Meeting ghost, Sign-first softie, Salary mirage, Tool hoarder, Clock-out pro, Commute athlete), the hours a week that type tends to lose (e.g. 15 hours), and that time turned into a monthly amount at an assumed ₩25,000 an hour (e.g. ₩1,630,000). Your five answers are listed as chips, and "One thing this week" names the one leak to fix first.
 
-The result is drawn as a 1080×1080 image card, and you can copy the result text to send to a friend. No login, about 30 seconds, and your answers stay on this device. The amounts are a playful estimate, not a pay or tax calculation.
+You can save the result as a 1080×1080 image card on your device, and "Copy link" sends a Toss share link to a friend. No login, about 30 seconds, and your answers stay on this device. The amounts are a playful estimate, not a pay or tax calculation.
 
-## 출시 노트 (v0.1.0 · 첫 출시)
+## 출시 노트 (첫 출시)
 
 ### 한국어
 
 - 첫 출시예요. 5문항에 답하면 6가지 돈·시간 누수 유형 중 내 유형을 알려 줘요.
 - 결과에서 한 주에 새는 시간, 한 달 환산 금액, 이번 주에 막을 한 가지를 함께 보여 줘요.
-- 결과 문구 복사, 1080×1080 결과 카드 만들기를 지원해요.
+- 결과 카드(1080×1080)를 기기에 저장하고, 토스 공유 링크로 친구에게 보낼 수 있어요.
 - 로그인 없이 쓸 수 있고, 답은 이 기기에만 저장돼요.
 
 ### English
 
 - First release. Answer five questions to find your type among six time-and-money leak types.
 - The result shows the hours lost per week, the monthly estimate, and one thing to fix this week.
-- Copy the result text or make a 1080×1080 result card.
+- Save the 1080×1080 result card to your device, or send a Toss share link to a friend.
 - No login; your answers stay on this device.
 
 ## 콘솔에서 대표님이 확인할 것

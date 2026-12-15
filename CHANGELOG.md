@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+### 2026-12-16 — 생활누수진단기 앱인토스 묶음 v0.2.0 (`appsintoss/monomint-leak-check`)
+
+노션 `뮤즈 작업 기록` [배정→여왕1] 1216-1로 고쳤습니다. 원본 `apps/11-life-leak-quiz`는 그대로이고, 새 라이브러리는 없습니다(GA4는 계속 넣지 않음).
+
+#### Changed
+- **결과 카드 저장·링크 공유** — 토스 앱 안에서는 공식 `File.saveBase64`, `Share.createLink` + `Share.sendMessage`를 씁니다. 번들러 없이 공식 도구의 파일을 `dist/vendor/`로 복사해 import map으로 불러오고, CommonJS인 `semver`는 SDK가 쓰는 두 함수만 직접 쓴 `web/semver-shim.mjs`로 대신합니다. 일반 브라우저에서는 원본 동작 그대로입니다.
+- **문구(앱인토스 사본만)** — 유형 이름 "사인부터 하는 호구" → "사인부터 하는 직진러"(화면·설명·공유 문구·`store/listing.md`, 영문 그대로). 묶음에 '호구'가 남으면 빌드가 멈춥니다. 복사 실패 안내 → "복사가 막혔어요. 잠시 뒤 다시 눌러 주세요" / "Copy was blocked. Please tap again in a moment".
+
 ### 2026-12-15 — 앱인토스 1호 생활누수진단기 `.ait` 묶음 (`appsintoss/monomint-leak-check` v0.1.0)
 
 노션 「여왕1·2 시작 안내 (1월 8일까지)」의 여왕1 지시문으로 만들었습니다. 원본 `apps/11-life-leak-quiz`는 한 글자도 고치지 않았고, 추가한 패키지는 공식 도구 `@apps-in-toss/web-framework` 3.13.0 하나입니다(서버·다른 라이브러리·이미지 파일 0).

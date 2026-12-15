@@ -1,4 +1,4 @@
-# 앱인토스 1호 · 생활누수진단기 (`monomint-leak-check`) v0.1.0
+# 앱인토스 1호 · 생활누수진단기 (`monomint-leak-check`) v0.2.0
 
 원본 웹 화면 `apps/11-life-leak-quiz/`를 **고치지 않고**, 빌드할 때 복사·변환해서 앱인토스 앱 번들(`.ait`)을 만듭니다.
 추가한 패키지는 공식 도구 `@apps-in-toss/web-framework`(3.13.0) 하나뿐입니다. 서버·다른 라이브러리는 없습니다.
@@ -34,15 +34,28 @@ npm run build
 | 어두운 테마 | 라이트 모드로 구현 | 비게임 출시 가이드 "미니앱 테마는 라이트 모드로 구현돼 있어요" | `web/toss-light.css`로 색만 덮어씀(글자 대비 최저 4.75:1, 실측) |
 | iframe·SSR·eval | 사용 불가 | 비게임 출시 가이드 보안 | 원본에 없음, 빌드 검사로 막음 |
 
+| 결과 카드 저장(`<a download>`) | 공식 기능 있음: `File.saveBase64` (토스앱 Android 5.218.0, iOS 5.216.0 이상) | SDK 「File.saveBase64」 | **토스 앱 안에서만** 공식 기능으로 저장, 일반 브라우저는 원본 동작 |
+| 링크 공유(`navigator.share` → 클립보드) | 공식 기능 있음: `Share.createLink`(intoss:// → 토스 공유 링크) + `Share.sendMessage`(네이티브 공유 시트) | SDK 「Share.createLink」「Share.sendMessage」, 「미니앱 공유 링크」 | **토스 앱 안에서만** 공식 기능으로 공유, 실패하면 클립보드 복사로 대신함 |
+| 유형 이름 "사인부터 하는 호구" | '호구'가 "비속어, 은어" 항목에 걸릴 수 있음 | 비게임 출시 가이드 서비스 이용 동작 | 앱인토스 사본만 "사인부터 하는 직진러"로(화면·설명·공유 문구). 영문은 그대로. 묶음에 '호구'가 남으면 빌드 실패 |
+| 복사 실패 안내 "주소창의 링크를…" | 미니앱엔 주소창이 없음 | — | "복사가 막혔어요. 잠시 뒤 다시 눌러 주세요" / "Copy was blocked. Please tap again in a moment" |
+
+### 공식 SDK를 번들러 없이 쓰는 방법
+
+새 라이브러리(번들러)를 넣지 않으려고, 빌드 때 공식 도구의 브라우저용 파일을 `dist/vendor/`로 복사하고 `<script type="importmap">`으로 이어 붙입니다.
+
+- `web-framework.js` ← `@apps-in-toss/web-framework/dist/index.js`
+- `webview-bridge-web.js`, `webview-bridge-utils.js`, `valibot.js` ← 공식 도구가 함께 설치한 의존 패키지
+- `semver.js` ← `web/semver-shim.mjs`(직접 작성). `semver`는 CommonJS라 브라우저에서 바로 못 불러서, SDK가 쓰는 `coerce`·`gte` 두 함수만 같은 뜻으로 씀
+
+`web/toss-bridge.mjs`가 `window.ReactNativeWebView`가 있을 때(토스 앱 안)만 `window.MMToss.inToss = true`로 두고, 앱 코드는 그때만 공식 기능을 부릅니다.
+
 권한: 결과 문구 복사에 `navigator.clipboard`를 쓰므로 `permissions`에 `clipboard: write`만 선언했습니다.
 
 ## 아직 확인하지 못한 것
 
-- **토스 앱 실기기 동작** — 콘솔 업로드·QR 테스트는 콘솔 로그인이 필요해 대표님 몫입니다. 특히 아래 셋은 WebView에서만 알 수 있습니다.
-  - `결과 카드 저장`(캔버스 → `<a download>`): 토스 WebView에서 파일 저장이 되는지 미확인.
-  - `링크 복사`(`navigator.share` → 안 되면 클립보드): 동작 미확인.
-  - 클립보드가 막혔을 때 나오는 안내 "주소창의 링크를 직접 복사해 주세요"는 미니앱에 주소창이 없어 맞지 않습니다(원본 문구 그대로, 이번엔 고치지 않음).
-- **문구 검수** — 유형 이름 "사인부터 하는 호구"의 '호구'가 출시 가이드 "비속어, 은어, 과도한 유행어" 항목에 걸릴 수 있습니다. 원본 문구라 고치지 않았습니다.
+- **토스 앱 실기기 동작** — 콘솔 업로드·QR 테스트는 콘솔 로그인이 필요해 대표님 몫입니다.
+  - 결과 카드 저장·링크 공유: 가짜 `ReactNativeWebView`로 흉내 낸 환경에서 `saveBase64Data`·`getTossShareLink` 호출이 브리지로 나가는 것까지만 확인했습니다. 실제 저장·공유 시트가 뜨는지는 실기기에서만 알 수 있습니다.
+  - `semver` 대체 함수가 실제 토스 앱 버전 문자열에서 맞게 비교하는지도 실기기 확인 대상입니다.
 - **내비게이션 바·뒤로가기** — 기본값을 그대로 씁니다. 첫 화면 뒤로가기 시 종료 등은 실기기에서 확인해야 합니다.
 - **콘솔 로고 규격** — 지시문 기준 600×600 SVG로 그렸고, 콘솔이 요구하는 형식(PNG 여부 등)은 문서에서 찾지 못했습니다.
 
@@ -54,6 +67,8 @@ appsintoss/monomint-leak-check/
   apps-in-toss.config.ts               appName · 권한 · webBundleDir
   scripts/make-web.mjs                 원본 → dist/ 변환 + 금지 항목 검사
   web/toss-light.css                   라이트 테마 색
+  web/toss-bridge.mjs                  토스 앱 안에서만 공식 저장·공유 기능 연결
+  web/semver-shim.mjs                  SDK가 쓰는 semver 두 함수 대체
   store/listing.md                     콘솔 입력 초안(KO/EN 소개 · 출시 노트)
   store/logo-600.svg                   600×600 로고(SVG 직접 작성)
 ```
