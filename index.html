@@ -185,6 +185,18 @@
     background: var(--mint); box-shadow: 0 0 12px rgba(56, 242, 199, .5); }
   .gm-env--back { position: absolute; transform: translate(26px, -14px) rotate(8deg); opacity: .35; }
   .gm-stack { position: relative; width: 140px; height: 96px; display: flex; align-items: center; justify-content: center; }
+  /* v1.12.0 — NO.20 post-precheck artwork: a short post card (three text
+     lines and a tag chip) beside a score ring (CSS only). */
+  .card-art--pp { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 24px; }
+  .pp-post { display: flex; flex-direction: column; gap: 7px; width: 86px; padding: 12px 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+  .pp-post i { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .5); }
+  .pp-post i:first-child { height: 6px; background: var(--mint); }
+  .pp-post i:nth-child(3) { width: 70%; }
+  .pp-post b { display: block; width: 44%; height: 9px; border-radius: 999px; border: 1.5px solid rgba(56, 242, 199, .6); }
+  .pp-ring { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%;
+    background: conic-gradient(var(--mint) 0 82%, rgba(255, 255, 255, .14) 82% 100%); }
+  .pp-ring b { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+    background: #0b0f10; font-size: 15px; font-weight: 900; color: var(--mint); font-variant-numeric: tabular-nums; }
   /* v1.6.0 — NO.16 invisible-work artwork: a receipt strip with a torn
      edge, its total line in mint, beside two small tick marks. Pure CSS. */
   .card-art--iw { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 0 24px; }
@@ -221,7 +233,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.11.1</span>
+      <span class="mm-pill">v1.12.0</span>
       <a class="mm-navlink" href="https://monomint-lab.github.io/Monomint.Web-Arcade/" data-i18n="nav.arcade">게임</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -639,6 +651,37 @@
       </div>
     </div>
     <!--/MM:CARD:gift-money-->
+
+    <!--MM:CARD:16-post-precheck-->
+    <div class="card card--live">
+      <a class="card-main" href="apps/16-post-precheck/" data-app-id="16-post-precheck">
+        <div class="card-art card-art--pp" aria-hidden="true">
+          <span class="pp-post"><i></i><i></i><i></i><b></b></span>
+          <span class="pp-ring"><b>82</b></span>
+        </div>
+        <div class="card-body">
+          <p class="kicker"><span class="dot"></span><span data-i18n="card.20.kicker">NO.20 · POST</span></p>
+          <h2 data-i18n="card.20.title">SNS 글 점검기</h2>
+          <p class="desc" data-i18n="card.20.desc">스레드·인스타·유튜브·블로그 글을 붙여 넣으면 100점 참고 점수와 고칠 점이 바로 나와요.</p>
+          <div class="tags">
+            <span data-i18n="card.20.tag1">4개 채널</span><span data-i18n="card.20.tag2">공식 출처</span><span data-i18n="card.20.tag3">문장 3개</span>
+          </div>
+          <span class="cta"><span id="cta20" data-i18n="card.20.cta">글 점검</span> <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div class="card-aux">
+        <a class="card-guide mm-btn mm-btn--ghost mm-btn--chip" href="apps/16-post-precheck/guide.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.6-.9 5-.9 7.5.6v13c-2.5-1.5-4.9-1.5-7.5-.6zM19.5 5.2c-2.6-.9-5-.9-7.5.6v13c2.5-1.5 4.9-1.5 7.5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="card.20.guide">가이드·기준</span>
+        </a>
+        <a class="card-daily" href="apps/16-post-precheck/">
+          <span data-i18n="card.20.short">예시로 점검</span> <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+    <!--/MM:CARD:16-post-precheck-->
     <div class="card-rel">
       <p class="card-rel-title">연관 계산 도구</p>
       <div class="card-rel-links">
@@ -672,7 +715,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=1.11.0"></script>
+<script src="i18n.js?v=1.12.0"></script>
 <script src="assets/i18n.js?v=1.9.1"></script>
 <script>
 /* Tool-card clicks → GA4 'select_app'. Wrapped so an ad blocker or a blocked

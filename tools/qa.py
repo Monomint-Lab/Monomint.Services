@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.11.1"},
+    {"path": "", "label": "/", "pill": "v1.12.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.0"},
@@ -72,6 +72,8 @@ PAGES = (
     {"path": "apps/cheongyak-score/guide.html", "label": "/apps/cheongyak-score/guide.html", "pill": "v1.0.0"},
     {"path": "apps/gift-money/", "label": "/apps/gift-money/", "pill": "v1.0.0"},
     {"path": "apps/gift-money/guide.html", "label": "/apps/gift-money/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/16-post-precheck/", "label": "/apps/16-post-precheck/", "pill": "v1.0.0"},
+    {"path": "apps/16-post-precheck/guide.html", "label": "/apps/16-post-precheck/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -92,6 +94,10 @@ IW_PATH = "apps/invisible-work/"
 PTR_PATH = "apps/pension-tax-refund/"
 CYS_PATH = "apps/cheongyak-score/"
 GM_PATH = "apps/gift-money/"
+PP_PATH = "apps/16-post-precheck/"
+# NO.20: the example total for each channel (KO and EN dictionaries).
+PP_EXPECT = {"threads": "66", "instagram": "84", "youtube": "88", "blog": "76"}
+PP_EXPECT_EN = {"threads": "56"}
 # NO.16 regression (P0). This device presses every stage of all 36 tasks (93);
 # the other person's code says they notice the six planning tasks only. So:
 # carried 99, unowned 0, overlap 6, and the five to hand over are the first
@@ -148,6 +154,8 @@ EN_TARGETS = (
     (CYS_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Calculate"),
     (GM_PATH + "?lang=en", "#shareBtn", "Share"),
     (GM_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "See amounts"),
+    (PP_PATH + "?lang=en", "#exampleBtn", "Fill an example"),
+    (PP_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Check a post"),
 )
 
 JS_TAPS = r"""
@@ -460,6 +468,34 @@ JS_LIVE19 = r"""
   const g = document.querySelector('a.card-guide[href="apps/gift-money/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
 }
+"""
+
+JS_LIVE20 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/16-post-precheck/"]');
+  const g = document.querySelector('a.card-guide[href="apps/16-post-precheck/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.20: the post pre-check screen, read straight from the page.
+JS_PP_READ = r"""
+() => ({
+  total: document.getElementById('outTotal').textContent.trim(),
+  empty: !document.getElementById('outEmpty').hidden,
+  items: document.querySelectorAll('#items .item').length,
+  bases: [...document.querySelectorAll('#items .basis')].map(e => e.textContent.trim()),
+  fixes: document.querySelectorAll('#fixes li[data-code]').length,
+  codes: [...document.querySelectorAll('#fixes li[data-code]')].map(li => li.getAttribute('data-code')),
+  notes: [...document.querySelectorAll('#notes li')].map(li => li.getAttribute('data-code')),
+  srcs: document.querySelectorAll('#fixes a.src, #notes a.src').length,
+  alts: [...document.querySelectorAll('#alts li p')].map(p => p.textContent.trim()),
+  disclaimer: document.getElementById('outDisclaimer').textContent.trim(),
+  titleRow: !document.getElementById('titleRow').hidden,
+  bodyCnt: document.getElementById('bodyCnt').textContent.trim(),
+  titleCnt: document.getElementById('titleCnt').textContent.trim(),
+  tagsCnt: document.getElementById('tagsCnt').textContent.trim()
+})
 """
 
 # NO.19: the gift money screen, read straight from the page.
@@ -902,6 +938,7 @@ def run(live=False):
             live17 = None
             live18 = None
             live19 = None
+            live20 = None
             live15 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
@@ -919,6 +956,7 @@ def run(live=False):
                 live17 = page.evaluate(JS_LIVE17)
                 live18 = page.evaluate(JS_LIVE18)
                 live19 = page.evaluate(JS_LIVE19)
+                live20 = page.evaluate(JS_LIVE20)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -954,6 +992,8 @@ def run(live=False):
                 failures.append("PORTAL: no live cheongyak-score card (main link + guide pill)")
             if not live19:
                 failures.append("PORTAL: no live gift-money card (main link + guide pill)")
+            if not live20:
+                failures.append("PORTAL: no live 16-post-precheck card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -2019,6 +2059,110 @@ def run(live=False):
             detail["gift"] = {"ok": bool(gm) and not gm_bad and not gm_errs, "checks": gm_checks, "got": gm,
                               "errors": [short_err(e) for e in gm_errs]}
 
+            # 6l. 16-post-precheck — on each channel the example fills the form
+            #     and gives its fixed total (threads 66 · instagram 84 ·
+            #     youtube 88 · blog 76) with 5 items, at least one fix line,
+            #     3 rewrites and the reference-score line; items are labelled
+            #     공식+가정 or 가정 only; the title box shows only on YouTube and
+            #     blog; the Threads counter reads "/ 500자"; the unconfirmed
+            #     Instagram tag cap and Naver rule are notes, not deductions; a
+            #     copy shows the toast; nothing typed is stored or sent (a marker
+            #     never appears in a request), no request leaves for a host other
+            #     than this site or the shared Google ad/analytics tags, and no
+            #     screen text promises reach. ?lang=en gives the English example
+            #     total (56) and the English reference line.
+            pp = {}
+            pp_errs = []
+            pp_reqs = []
+            pp_mark = "mmqamarker7316"
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                page = ctx.new_page()
+                page.on("console", lambda m: pp_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: pp_errs.append(str(e)))
+                page.on("request", lambda r: pp_reqs.append((r.url, r.post_data or "")))
+                page.goto(base + PP_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                pp["first"] = page.evaluate(JS_PP_READ)
+                for ch in ("threads", "instagram", "youtube", "blog"):
+                    page.locator('.chs button[data-ch="%s"]' % ch).click()
+                    page.locator("#exampleBtn").click()
+                    page.wait_for_timeout(150)
+                    pp[ch] = page.evaluate(JS_PP_READ)
+                page.locator('.chs button[data-ch="threads"]').click()
+                page.locator("#clearBtn").click()
+                page.wait_for_timeout(100)
+                pp["cleared"] = page.evaluate(JS_PP_READ)
+                page.locator("#bodyIn").fill(pp_mark + " 처음 3가지\n어떠세요?")
+                page.locator("#tagsIn").fill("#" + pp_mark)
+                page.wait_for_timeout(150)
+                pp["typed"] = page.evaluate(JS_PP_READ)
+                page.locator("#copyBtn").click()
+                page.wait_for_timeout(250)
+                pp["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                pp["stored"] = page.evaluate("(m) => [localStorage, sessionStorage].some(s => Object.keys(s).some(k => (k + (s.getItem(k) || '')).indexOf(m) >= 0))", pp_mark)
+                pp["text"] = page.evaluate("() => document.body.innerText")
+                pp["scroll"] = page.evaluate(JS_SCROLL)
+                page.wait_for_timeout(800)
+                page.close()
+                ctx.close()
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="en-US")
+                page = ctx.new_page()
+                page.on("console", lambda m: pp_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: pp_errs.append(str(e)))
+                page.goto(base + PP_PATH + "?lang=en", wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                page.locator("#exampleBtn").click()
+                page.wait_for_timeout(150)
+                pp["en"] = page.evaluate(JS_PP_READ)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("POSTCHECK: could not observe (%s)" % short_err(str(e)))
+            g = lambda k: pp.get(k) or {}
+            from urllib.parse import urlparse
+            own_host = urlparse(base).hostname
+            google_re = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality)\.[a-z.]+$|\.google$")
+            pp_hosts = sorted(set(urlparse(u).hostname or "" for u, _d in pp_reqs if u.startswith("http")))
+            pp_foreign = [h for h in pp_hosts if h != own_host and not google_re.search(h)]
+            pp_leak = [u[:80] for u, d in pp_reqs if pp_mark in u or pp_mark in d]
+            promise_re = re.compile(r"노출\s*(?:증가|보장|폭발)|조회수\s*(?:폭발|보장|늘려)|떡상|보장합니다|guaranteed|go viral")
+            def pp_ok(k):
+                r = g(k)
+                return (r.get("total") == PP_EXPECT[k] and r.get("items") == 5 and r.get("fixes", 0) >= 1
+                        and len(r.get("alts") or []) == 3 and r.get("disclaimer") == "참고용 점수이며 플랫폼 공식 점수가 아닙니다"
+                        and all(b in ("공식+가정", "가정") for b in (r.get("bases") or [])) and len(r.get("bases") or []) == 5)
+            pp_checks = {
+                "first": g("first").get("empty") is True and g("first").get("total") == "\u2013" and g("first").get("titleRow") is False,
+                "threads": pp_ok("threads") and g("threads").get("titleRow") is False and "/ 500자" in (g("threads").get("bodyCnt") or "")
+                           and "th_tags" in (g("threads").get("codes") or []) and g("threads").get("srcs", 0) >= 1,
+                "instagram": pp_ok("instagram") and g("instagram").get("titleRow") is False and "bait" in (g("instagram").get("codes") or [])
+                             and "ig_tags" in (g("instagram").get("notes") or []),
+                "youtube": pp_ok("youtube") and g("youtube").get("titleRow") is True and "yt_shown" in (g("youtube").get("notes") or [])
+                           and "/ 100자" in (g("youtube").get("titleCnt") or "") and "/ 5,000자" in (g("youtube").get("bodyCnt") or ""),
+                "blog": pp_ok("blog") and g("blog").get("titleRow") is True
+                        and set(["naver_repeat", "tistory"]) <= set(g("blog").get("notes") or []),
+                "cleared": g("cleared").get("empty") is True,
+                "typed": (g("typed").get("total") or "").isdigit() and g("typed").get("empty") is False,
+                "toast": bool(pp.get("toast")),
+                "no_store": pp.get("stored") is False,
+                "no_leak": bool(pp_reqs) and not pp_leak,
+                "hosts": not pp_foreign,
+                "no_promise": bool(pp.get("text")) and not promise_re.search(pp.get("text") or ""),
+                "en": g("en").get("total") == PP_EXPECT_EN["threads"] and g("en").get("disclaimer") == "A reference score, not an official platform score"
+                      and len(g("en").get("alts") or []) == 3,
+                "scroll": bool(pp.get("scroll")) and pp["scroll"][0] <= pp["scroll"][1] + 1,
+            }
+            pp_bad = [k for k, v in pp_checks.items() if not v]
+            if pp and pp_bad:
+                failures.append("POSTCHECK: flow failed %s (totals=%r en=%r foreign=%r leak=%r toast=%r scroll=%r)"
+                                % (pp_bad, [g(k).get("total") for k in ("threads", "instagram", "youtube", "blog")],
+                                   g("en").get("total"), pp_foreign, pp_leak[:2], pp.get("toast"), pp.get("scroll")))
+            if pp_errs:
+                failures.append("POSTCHECK: %d console/page error(s): %s" % (len(pp_errs), short_err(pp_errs[0])))
+            detail["postcheck"] = {"ok": bool(pp) and not pp_bad and not pp_errs, "checks": pp_checks,
+                                   "hosts": pp_hosts, "errors": [short_err(e) for e in pp_errs]}
+
             # 6k. 14-demo-recorder — a refused screen share says so with no
             #     error; a 3 s test video opened as a file reaches the editor;
             #     a second zoom at the same moment is refused, an overlap made
@@ -2359,8 +2503,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 13:
-                    failures.append("CARDS %dpx: found %s cards, expected 13" % (width, rec.get("count")))
+                if rec.get("count", 0) < 14:
+                    failures.append("CARDS %dpx: found %s cards, expected 14" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
@@ -2426,6 +2570,7 @@ def run(live=False):
         "leakquiz": detail.get("leakquiz", {}),
         "before": detail.get("before", {}),
         "cardvideo": detail.get("cardvideo", {}),
+        "postcheck": detail.get("postcheck", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -2463,6 +2608,8 @@ def print_table(rep):
     lines.append("BEFORE 12            %s" % ("ok" if bq.get("ok") else "FAIL"))
     cvr = rep.get("cardvideo", {})
     lines.append("CARDVIDEO 13         %s" % ("ok" if cvr.get("ok") else "FAIL"))
+    ppr = rep.get("postcheck", {})
+    lines.append("POSTCHECK 20         %s" % ("ok" if ppr.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None
