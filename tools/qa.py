@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.11.0"},
+    {"path": "", "label": "/", "pill": "v1.11.1"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.0"},
