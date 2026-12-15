@@ -1,0 +1,113 @@
+// 앱인토스용 웹 묶음(dist/)을 원본 apps/11-life-leak-quiz에서 만듭니다.
+// 원본 파일은 읽기만 하고 고치지 않습니다. 새 라이브러리 없이 Node 기본 모듈만 씁니다.
+//
+// 바꾸는 것(근거: 앱인토스 공식 문서, 2026-12-15 확인)
+//   1. AdSense 제거          — 서비스 오픈 정책 2-3 "외부 광고 네트워크를 통한 광고 연동은 허용되지 않아요"
+//      GA4 제거             — 금지 문구는 없지만 첫 묶음은 외부 스크립트 0으로 냄(README 표 참고)
+//   2. 다른 MonoMint 사이트로 가는 링크 제거(헤더·도구 추천·푸터)
+//                            — 비게임 출시 가이드 UX "링크나 컴포넌트로 자사 서비스 이동… 유도하지 않아요",
+//                              서비스 오픈 정책 2-2 외부 링크 제한
+//   3. 공유 링크를 intoss:// 로 — 비게임 출시 가이드 "공유 기능에서 … intoss:// 스킴을 사용해요"
+//   4. 핀치 줌 막기          — WebView의 속성 제어하기 "확대·축소 막기"
+//   5. 라이트 테마(web/toss-light.css) — 비게임 출시 가이드 "미니앱 테마는 라이트 모드로 구현돼 있어요"
+//
+// 각 치환은 정확히 1번 맞아야 합니다. 원본이 바뀌어 맞지 않으면 빌드를 멈춥니다(조용히 넘어가지 않음).
+
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PKG = join(HERE, '..');
+const ROOT = join(PKG, '..', '..');
+const SRC = join(ROOT, 'apps', '11-life-leak-quiz');
+const DIST = join(PKG, 'dist');
+const APP_NAME = 'monomint-leak-check';
+
+function fail(msg) {
+  console.error('make-web: ' + msg);
+  process.exit(1);
+}
+
+function once(html, label, find, replace) {
+  const n = typeof find === 'string'
+    ? html.split(find).length - 1
+    : (html.match(new RegExp(find.source, find.flags.includes('g') ? find.flags : find.flags + 'g')) || []).length;
+  if (n !== 1) fail(`"${label}" 치환 대상이 ${n}번 나왔습니다(1번이어야 함). 원본 index.html이 바뀌었는지 확인하세요.`);
+  return html.replace(find, replace);
+}
+
+let html = readFileSync(join(SRC, 'index.html'), 'utf8');
+
+// 1. 광고·통계 태그
+html = once(html, 'GA4', /\s*<!-- GA4[^\n]*-->\s*<script async src="https:\/\/www\.googletagmanager\.com[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/, '');
+html = once(html, 'AdSense', /\s*<!-- AdSense[^\n]*-->\s*<meta name="google-adsense-account"[^>]*>\s*<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>/, '');
+
+// 웹 검색용 머리 태그(외부 주소)는 미니앱에서 쓰지 않습니다.
+html = once(html, 'canonical', /\s*<link rel="canonical"[^>]*>/, '');
+html = once(html, 'ld+json', /\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+html = once(html, 'og:url', /\s*<meta property="og:url"[^>]*>/, '');
+html = once(html, 'og:image', /\s*<meta property="og:image"[^>]*>/, '');
+html = once(html, 'twitter:image', /\s*<meta name="twitter:image"[^>]*>/, '');
+
+// 4. 핀치 줌 막기 · 라이트 테마 색
+html = once(html, 'viewport',
+  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+  '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">');
+html = once(html, 'theme-color', '<meta name="theme-color" content="#060809">', '<meta name="theme-color" content="#ffffff">');
+
+// 공용 파일 경로: ../../assets/ → assets/ (dist 안에 함께 넣음). 파비콘은 미니앱에서 쓰지 않음.
+html = html.replace(/\s*<link rel="(?:icon|apple-touch-icon)"[^>]*>/g, '');
+html = once(html, 'brand.css',
+  '<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">',
+  '<link rel="stylesheet" href="assets/brand.css?v=1.9.1">');
+// 라이트 테마는 원본 인라인 <style>보다 뒤에 와야 덮어쓸 수 있습니다.
+html = once(html, '</head>', '</head>', '<link rel="stylesheet" href="toss-light.css?v=0.1.0">\n</head>');
+html = once(html, 'assets/i18n.js',
+  '<script src="../../assets/i18n.js?v=1.9.1"></script>',
+  '<script src="assets/i18n.js?v=1.9.1"></script>');
+
+// 2. 자사 사이트로 가는 링크 제거
+html = once(html, 'header', /<header class="mm-top">[\s\S]*?<\/header>/,
+  '<div class="toss-top"><span class="lang-slot" data-lang-slot></span></div>');
+html = once(html, 'tools section', /\s*<section class="tools"[\s\S]*?<\/section>/, '');
+html = once(html, 'footer links', /\s*<p class="mm-foot-links">[\s\S]*?<\/p>/, '');
+html = once(html, 'result tool list',
+  "      '<h3 class=\"res-h3\">' + esc(t('res.tools')) + '</h3>' +\n      '<div class=\"tools-list\">' + tools + '</div>' +\n",
+  '');
+html = once(html, 'result tool loop',
+  '    for (i = 0; i < picks.length; i++) tools += toolRow(i, picks[i]);\n', '');
+html = once(html, 'toolRow', /  function toolRow\(i, id\) \{[\s\S]*?<\/a>';\n  \}\n/, '');
+html = once(html, 'TOOLS table', /var TOOLS = \{[\s\S]*?\n  \};/, 'var TOOLS = {};');
+// 결과 카드 이미지 아래 웹 주소 → 이름만
+html = once(html, 'card url',
+  "ctx.fillText('monomint-lab.github.io/Monomint.Services', pad, H - 56);",
+  "ctx.fillText('MonoMint', pad, H - 56);");
+
+// 3. 공유 주소는 앱인토스 스킴으로
+html = once(html, 'shareUrl',
+  /function shareUrl\(answers\) \{\n    var url = new URL\(window\.location\.href\);\n    url\.hash = 'a=' \+ answers\.join\('\.'\);\n    return url\.toString\(\);\n  \}/,
+  `function shareUrl() { return 'intoss://${APP_NAME}'; }`);
+
+// 남으면 안 되는 것 — 하나라도 있으면 실패
+const FORBIDDEN = [
+  ['googletagmanager', /googletagmanager/],
+  ['googlesyndication / adsbygoogle', /googlesyndication|adsbygoogle/],
+  ['monomint-lab.github.io 주소', /monomint-lab\.github\.io/],
+  ['상위 폴더 경로(../)', /(?:href|src)="\.\.\//],
+  ['새 탭 링크(target=_blank)', /target="_blank"/],
+  ['iframe', /<iframe/i],
+  ['eval(', /\beval\(/],
+  ['intoss-private:// 공유', /intoss-private:\/\//],
+];
+for (const [label, re] of FORBIDDEN) if (re.test(html)) fail(`dist/index.html에 금지 항목이 남았습니다: ${label}`);
+
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(join(DIST, 'assets'), { recursive: true });
+writeFileSync(join(DIST, 'index.html'), html);
+copyFileSync(join(SRC, 'i18n.js'), join(DIST, 'i18n.js'));
+copyFileSync(join(ROOT, 'assets', 'i18n.js'), join(DIST, 'assets', 'i18n.js'));
+copyFileSync(join(ROOT, 'assets', 'brand.css'), join(DIST, 'assets', 'brand.css'));
+copyFileSync(join(PKG, 'web', 'toss-light.css'), join(DIST, 'toss-light.css'));
+
+console.log('make-web: dist/ 준비 완료 (index.html · i18n.js · toss-light.css · assets/brand.css · assets/i18n.js)');

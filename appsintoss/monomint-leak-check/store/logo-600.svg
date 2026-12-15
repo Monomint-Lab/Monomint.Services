@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <title>생활누수진단기 로고</title>
+  <!-- 꽉 찬 정사각형(투명 없음). 모서리 둥글리기는 표시하는 쪽에 맡깁니다. -->
+  <rect width="600" height="600" fill="#087a60"/>
+  <!-- 동전: 흰 원 + 안쪽 테두리 -->
+  <circle cx="300" cy="262" r="156" fill="#ffffff"/>
+  <circle cx="300" cy="262" r="126" fill="none" stroke="#087a60" stroke-width="14"/>
+  <!-- 동전 가운데 원화(₩) 기호: W자 선 + 가로줄 -->
+  <path d="M232 214 L262 318 L300 238 L338 318 L368 214" fill="none" stroke="#087a60" stroke-width="24"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M220 262 H380" stroke="#087a60" stroke-width="16" stroke-linecap="round"/>
+  <!-- 동전 아래로 새는 물방울 두 개 -->
+  <path d="M300 432 C300 432 268 474 268 496 A32 32 0 0 0 332 496 C332 474 300 432 300 432 Z" fill="#b8f5e4"/>
+  <path d="M300 540 C300 540 288 556 288 564 A12 12 0 0 0 312 564 C312 556 300 540 300 540 Z" fill="#b8f5e4" opacity=".8"/>
+</svg>
