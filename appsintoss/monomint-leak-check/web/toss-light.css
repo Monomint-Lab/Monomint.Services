@@ -1,0 +1,80 @@
+/* 앱인토스용 라이트 테마 — v0.2.0
+   원본(apps/11-life-leak-quiz)은 어두운 테마라서, 비게임 출시 가이드의
+   "미니앱 테마는 라이트 모드" 기준에 맞춰 색만 덮어씁니다. 배치·크기는 원본 그대로.
+   글자색은 흰 바탕에서 대비 4.5:1 이상인 값만 씁니다. */
+
+:root {
+  --mm-bg: #ffffff;
+  --mm-bg-2: #f4f7f6;
+  --mm-ink: #15201d;
+  --mm-dim: #56615e;
+  --mm-soft: #3f4a47;
+  --mm-mint: #087a60;       /* 글자·테두리용 민트(흰 바탕 대비 5:1 이상) */
+  --mm-mint-deep: #066a53;
+  --mm-mint-dim: #0f9474;
+  --mm-mint-ink: #ffffff;   /* 민트 바탕 위 글자 */
+  --mm-line: rgba(21, 32, 29, .10);
+  --mm-line-2: rgba(21, 32, 29, .18);
+  --mm-card: #ffffff;
+  color-scheme: light;
+}
+
+html, body { background: var(--mm-bg); color: var(--mm-ink); }
+.glow { display: none; }
+:focus-visible { outline-color: rgba(8, 122, 96, .6); }
+
+/* 위쪽 줄: 토스 내비게이션 바가 제목을 보여 주므로 언어 버튼만 둡니다. */
+.toss-top {
+  display: flex; justify-content: flex-end; align-items: center;
+  max-width: 760px; margin: 0 auto;
+  padding: 10px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 0 calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+}
+.wrap { padding-top: 8px; }
+#quiz, #result { scroll-margin-top: 16px; }
+
+.mm-h3 { color: var(--mm-ink); }
+.mm-body, .lede { color: var(--mm-soft); }
+.mm-card { background: #ffffff; border-color: var(--mm-line); }
+
+.facts li { color: var(--mm-soft); background: var(--mm-bg-2); border-color: var(--mm-line-2); }
+.facts li:first-child { color: var(--mm-mint); background: rgba(8, 122, 96, .08); border-color: rgba(8, 122, 96, .35); }
+
+.card { background: #ffffff; border-color: var(--mm-line-2); box-shadow: 0 6px 20px -14px rgba(21, 32, 29, .35); }
+.q-bar { background: rgba(21, 32, 29, .08); }
+.q-bar i { background: linear-gradient(90deg, #2bc59f, var(--mm-mint)); box-shadow: none; }
+.q-help, .q-hint { color: var(--mm-dim); }
+
+.opt { background: var(--mm-bg-2); color: var(--mm-ink); border-color: var(--mm-line-2); }
+.opt:hover { background: rgba(8, 122, 96, .06); border-color: rgba(8, 122, 96, .45); }
+.opt .k { color: var(--mm-mint); border-color: rgba(8, 122, 96, .45); }
+.opt[aria-pressed="true"] { background: rgba(8, 122, 96, .10); border-color: var(--mm-mint); }
+.opt[aria-pressed="true"] .k { background: var(--mm-mint); color: #ffffff; }
+
+.q-back { color: var(--mm-soft); border-color: var(--mm-line-2); }
+.q-back:hover { color: var(--mm-ink); border-color: rgba(21, 32, 29, .35); }
+
+.res-code, .stat dd small, .preview p { color: var(--mm-dim); }
+.res-tag, .cure p { color: var(--mm-ink); }
+.res-note, .stat dt { color: var(--mm-soft); }
+.stat { background: rgba(8, 122, 96, .06); border-color: rgba(8, 122, 96, .32); }
+.res-answers li { background: var(--mm-bg-2); color: var(--mm-soft); border-color: var(--mm-line-2); }
+.res-answers li b { color: var(--mm-ink); }
+.cure { background: var(--mm-bg-2); }
+.preview canvas { border-color: var(--mm-line-2); }
+
+.mm-btn { background: var(--mm-mint); border-color: var(--mm-mint); color: #ffffff; box-shadow: none; }
+.mm-btn:hover { background: var(--mm-mint-deep); border-color: var(--mm-mint-deep); }
+.mm-btn--ghost { background: #ffffff; border-color: var(--mm-line-2); color: var(--mm-ink); }
+.mm-btn--ghost:hover { background: var(--mm-bg-2); border-color: rgba(21, 32, 29, .35); color: var(--mm-ink); }
+.mm-btn--ghost.mm-btn--mint { background: rgba(8, 122, 96, .06); border-color: rgba(8, 122, 96, .42); color: var(--mm-mint); }
+
+.disclaimer { background: var(--mm-bg-2); color: var(--mm-soft); border-left-color: var(--mm-line-2); }
+
+.mm-foot { border-top-color: var(--mm-line); }
+.mm-foot-line, .mm-foot-note { color: var(--mm-dim); }
+.mm-foot-line b, .mm-foot-note b { color: var(--mm-soft); }
+
+.mm-lang-btn { background: #ffffff !important; color: var(--mm-dim) !important; border-color: var(--mm-line-2) !important; }
+.mm-lang-btn .is-on { color: var(--mm-mint) !important; }
+
+.toast { background: var(--mm-ink); color: #ffffff; }
