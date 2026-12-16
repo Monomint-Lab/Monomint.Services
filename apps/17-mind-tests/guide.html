@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="말투 유형·충전 방식·여행 스타일 테스트의 결과 유형 12가지와 채점 방법, 결과 카드 저장과 링크 공유 방법, 자주 묻는 질문을 정리했습니다. 재미로 보는 테스트이며 진단이 아닙니다.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="3분 심리테스트 가이드 · MonoMint">
+<meta property="og:description" content="결과 유형 12가지, 채점 방법, 결과 카드 저장·공유 방법, 자주 묻는 질문.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/17-mind-tests/guide.html">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>3분 심리테스트 가이드 — 결과 유형 12가지, 채점 방법, 공유하는 법 | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/17-mind-tests/guide.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "3분 심리테스트 가이드 — 결과 유형 12가지, 채점 방법, 공유하는 법",
+      "inLanguage": "ko",
+      "author": { "@type": "Organization", "name": "MonoMint" },
+      "publisher": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/Monomint.Services/" },
+      "mainEntityOfPage": "https://monomint-lab.github.io/Monomint.Services/apps/17-mind-tests/guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "3분 심리테스트", "item": "https://monomint-lab.github.io/Monomint.Services/apps/17-mind-tests/" },
+        { "@type": "ListItem", "position": 3, "name": "가이드", "item": "https://monomint-lab.github.io/Monomint.Services/apps/17-mind-tests/guide.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "결과가 정확한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "재미로 보는 테스트이며 의학·심리 진단이 아닙니다. 고른 답 8개 중 가장 많이 고른 쪽을 보여 줄 뿐이라, 그날 기분에 따라 결과가 달라질 수 있어요." }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 답을 고르면 결과도 같나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 같은 답이면 언제나 같은 결과가 나옵니다. 그래서 공유 링크를 연 친구도 내가 본 결과를 그대로 봅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "고른 답이 어딘가에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 답은 이 페이지 안에서만 계산하고 저장하거나 서버로 보내지 않습니다. 링크 공유를 누를 때만 주소 # 뒤에 답 번호가 붙고, 그 링크를 누구에게 보낼지는 직접 정합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이름이나 생일을 입력해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이름, 생일, 사진 같은 개인정보는 묻지 않습니다. 로그인도 없습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<style>
+  /* 17-mind-tests · guide — v1.0.0 (layout only; brand.css owns the shell) */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--mm-bg); color: var(--mm-ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.75;
+    word-break: keep-all; overflow-wrap: break-word; overflow-x: hidden;
+  }
+  .glow {
+    position: fixed; inset: -20% -30% auto -30%; height: 46vh;
+    background: radial-gradient(46% 54% at 50% 16%, rgba(56, 242, 199, .09), transparent 74%);
+    filter: blur(34px); pointer-events: none; z-index: 0;
+  }
+  a { color: var(--mm-mint); }
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 40;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  @media (max-width: 400px) { .mm-brand-txt i { display: none; } }
+  .wrap {
+    position: relative; z-index: 1; max-width: 720px; margin: 0 auto;
+    padding: 24px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 40px calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+  }
+  .eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--mm-mint); }
+  .mm-h1 span { color: var(--mm-mint); }
+  .lede { margin: 12px 0 0; color: var(--mm-soft); }
+  .en-note {
+    margin: 18px 0 0; padding: 12px 14px;
+    border: 1px solid rgba(56, 242, 199, .35); border-radius: 14px; background: rgba(56, 242, 199, .07);
+    font-size: 13px; line-height: 1.65; color: #dfe7e4;
+  }
+  .guide-sec { margin-top: 34px; }
+  .guide-sec .no { display: inline-block; margin-right: 8px; color: var(--mm-mint); font-variant-numeric: tabular-nums; }
+  .guide-sec p, .guide-sec li { color: #d3dbd8; font-size: 15px; }
+  .guide-sec ul, .guide-sec ol { padding-left: 20px; }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--mm-line); text-align: left; vertical-align: top; }
+  th { color: #a9b4b1; font-weight: 800; font-size: 12.5px; }
+  td b { color: var(--mm-ink); }
+  .faq details { margin: 10px 0 0; border: 1px solid var(--mm-line); border-radius: 14px; background: rgba(255, 255, 255, .025); }
+  .faq summary { min-height: var(--mm-tap); display: flex; align-items: center; padding: 10px 14px; font-weight: 800; cursor: pointer; }
+  .faq details p { margin: 0; padding: 0 14px 14px; }
+  .cta-box { margin: 34px 0 0; padding: 18px; border: 1px solid rgba(56, 242, 199, .35); border-radius: 18px; background: rgba(56, 242, 199, .06); }
+  .cta-box p { margin: 0 0 12px; color: #dfe7e4; }
+  footer.mm-foot { margin-top: 30px; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로" data-i18n-aria-label="brand.aria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.21 · GUIDE</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink mm-navlink--mint" href="index.html" data-i18n="guide.nav.app">테스트 하기</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<main id="main">
+  <p class="eyebrow">GUIDE · MIND TESTS</p>
+  <h1 class="mm-h1">3분 심리테스트 — <span>결과 유형과 사용법</span></h1>
+  <p class="lede mm-body">말투, 쉬는 법, 여행처럼 가볍게 이야기하기 좋은 주제로 만든 테스트 3종입니다. <b>재미로 보는 테스트이며 의학·심리 진단이 아닙니다.</b> 친구와 결과를 비교하며 이야깃거리로 써 주세요.</p>
+  <p class="en-note" id="enNote" hidden>This guide is in Korean for now. The quizzes run in English — <a href="index.html?lang=en">open them in English</a>.</p>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">01</span>테스트 3종과 결과 유형 12가지</h2>
+    <p>테스트마다 질문 8개, 선택지 4개이고 결과 유형은 4가지입니다. 1분 안에 끝나요.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">테스트</th><th scope="col">결과 유형</th></tr></thead>
+      <tbody>
+        <tr><td><b>내 말투 유형</b></td><td>돌직구 직진형 · 다정 맞장구형 · 분위기 메이커형 · 차분 정리형</td></tr>
+        <tr><td><b>내 충전 방식</b></td><td>혼자 동굴형 · 사람 충전형 · 몸 쓰는 충전형 · 이불 속 충전형</td></tr>
+        <tr><td><b>내 여행 스타일</b></td><td>엑셀 일정형 · 즉흥 골목형 · 맛집 순례형 · 숙소 힐링형</td></tr>
+      </tbody>
+    </table></div>
+    <p>결과 화면에는 유형 이름과 한 줄 설명, "이렇게 해 보세요" 한 가지, 그 유형에게 맞는 MonoMint 무료 도구 하나가 나옵니다.</p>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">02</span>채점 방법</h2>
+    <ul>
+      <li>선택지 하나는 유형 하나에 1점을 줍니다. 8문항이 끝나면 점수가 가장 높은 유형이 결과가 됩니다.</li>
+      <li>점수가 같으면 그중 <b>먼저 고른 유형</b>이 결과가 됩니다. 그래서 같은 답이면 언제나 같은 결과가 나와요.</li>
+      <li>네 유형 모두 어떤 답 조합으로든 나올 수 있습니다. 한 유형이 일부러 잘 안 나오게 만들지 않았어요.</li>
+    </ul>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">03</span>결과 카드 저장과 링크 공유</h2>
+    <ol>
+      <li><b>결과 카드 저장</b>을 누르면 1080×1080 이미지가 이 브라우저에서 그려져 저장됩니다. 인스타 스토리나 카카오톡에 그대로 올릴 수 있어요.</li>
+      <li><b>링크 공유</b>를 누르면 주소 # 뒤에 테스트 이름과 답 번호만 붙은 링크가 만들어집니다. 링크를 연 친구는 같은 결과를 보고, <b>나도 해 보기</b>로 바로 같은 테스트를 시작합니다.</li>
+      <li><b>공유 문구 복사</b>는 결과 한 줄과 링크를 함께 복사합니다.</li>
+    </ol>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">04</span>개인정보와 광고</h2>
+    <p>이름, 생일, 사진은 묻지 않고 로그인도 없습니다. 고른 답은 이 페이지 안에서만 계산하며 저장하거나 서버·통계로 보내지 않습니다. 사이트 공통 방문 통계(GA4)에는 어떤 테스트를 열었는지만 남고, 광고는 결과 아래 자리에만 들어갑니다. 자세한 내용은 <a href="../../privacy.html">개인정보처리방침</a>에 있습니다.</p>
+  </section>
+
+  <section class="guide-sec faq">
+    <h2 class="mm-h2"><span class="no">05</span>자주 묻는 질문</h2>
+    <details><summary>결과가 정확한가요?</summary><p>재미로 보는 테스트이며 의학·심리 진단이 아닙니다. 고른 답 8개 중 가장 많이 고른 쪽을 보여 줄 뿐이라, 그날 기분에 따라 결과가 달라질 수 있어요.</p></details>
+    <details><summary>같은 답을 고르면 결과도 같나요?</summary><p>네. 같은 답이면 언제나 같은 결과가 나옵니다. 그래서 공유 링크를 연 친구도 내가 본 결과를 그대로 봅니다.</p></details>
+    <details><summary>고른 답이 어딘가에 저장되나요?</summary><p>아니요. 답은 이 페이지 안에서만 계산하고 저장하거나 서버로 보내지 않습니다. 링크 공유를 누를 때만 주소 # 뒤에 답 번호가 붙고, 그 링크를 누구에게 보낼지는 직접 정합니다.</p></details>
+    <details><summary>이름이나 생일을 입력해야 하나요?</summary><p>아니요. 이름, 생일, 사진 같은 개인정보는 묻지 않습니다. 로그인도 없습니다.</p></details>
+  </section>
+
+  <div class="cta-box">
+    <p>8문항, 1분. 친구에게 보내기 전에 내 결과부터 확인해 보세요.</p>
+    <a class="mm-btn" href="index.html">테스트 하러 가기</a>
+  </div>
+</main>
+<footer class="mm-foot">
+  <p class="mm-foot-line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note">MonoMint by Carpe.diem · 3분 심리테스트 v1.0.0 · 재미로 보는 테스트, 진단 아님</p>
+  <p class="mm-foot-links">
+    <a href="index.html">테스트 하기</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../">포털</a>
+  </p>
+</footer>
+</div>
+<script src="i18n.js?v=1.0.0"></script>
+<script>
+  /* The guide shares the tool's dictionary; its own title and description win. */
+  (function () {
+    var D = window.MM_I18N;
+    if (!D) return;
+    ['ko', 'en'].forEach(function (l) {
+      if (!D[l]) return;
+      D[l]['doc.title'] = D[l]['guide.doc.title'];
+      D[l]['doc.description'] = D[l]['guide.doc.description'];
+    });
+  })();
+</script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script>
+/* The guide body stays Korean; English visitors get a banner back to ?lang=en. */
+(function () {
+  'use strict';
+  function reflect() {
+    var en = window.MonoMintI18n && window.MonoMintI18n.lang === 'en';
+    var note = document.getElementById('enNote');
+    if (note) note.hidden = !en;
+  }
+  document.addEventListener('monomint:langchange', reflect);
+  reflect();
+})();
+</script>
+</body>
+</html>

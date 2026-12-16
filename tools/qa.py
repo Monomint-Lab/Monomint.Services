@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.12.0"},
+    {"path": "", "label": "/", "pill": "v1.13.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.0"},
@@ -74,6 +74,8 @@ PAGES = (
     {"path": "apps/gift-money/guide.html", "label": "/apps/gift-money/guide.html", "pill": "v1.0.0"},
     {"path": "apps/16-post-precheck/", "label": "/apps/16-post-precheck/", "pill": "v1.0.0"},
     {"path": "apps/16-post-precheck/guide.html", "label": "/apps/16-post-precheck/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/17-mind-tests/", "label": "/apps/17-mind-tests/", "pill": "v1.0.0"},
+    {"path": "apps/17-mind-tests/guide.html", "label": "/apps/17-mind-tests/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -98,6 +100,10 @@ PP_PATH = "apps/16-post-precheck/"
 # NO.20: the example total for each channel (KO and EN dictionaries).
 PP_EXPECT = {"threads": "66", "instagram": "84", "youtube": "88", "blog": "76"}
 PP_EXPECT_EN = {"threads": "56"}
+MT_PATH = "apps/17-mind-tests/"
+# NO.21: answering A on all 8 talk-style questions is a 2:2:2:2 tie, and the
+# type picked first (the straight shooter) wins.
+MT_EXPECT = {"ko": "돌직구 직진형", "en": "Straight Shooter"}
 # NO.16 regression (P0). This device presses every stage of all 36 tasks (93);
 # the other person's code says they notice the six planning tasks only. So:
 # carried 99, unowned 0, overlap 6, and the five to hand over are the first
@@ -156,6 +162,8 @@ EN_TARGETS = (
     (GM_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "See amounts"),
     (PP_PATH + "?lang=en", "#exampleBtn", "Fill an example"),
     (PP_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Check a post"),
+    (MT_PATH + "?lang=en", '.test-card[data-test="talk"] b', "My talk style"),
+    (MT_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Take a quiz"),
 )
 
 JS_TAPS = r"""
@@ -475,6 +483,36 @@ JS_LIVE20 = r"""
   const a = document.querySelector('a.card-main[href="apps/16-post-precheck/"]');
   const g = document.querySelector('a.card-guide[href="apps/16-post-precheck/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+JS_LIVE21 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/17-mind-tests/"]');
+  const g = document.querySelector('a.card-guide[href="apps/17-mind-tests/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.21: the mind-test screen, read straight from the page.
+JS_MT_READ = r"""
+() => {
+  const v = id => { const e = document.getElementById(id); return !!e && !e.hidden; };
+  const txt = id => { const e = document.getElementById(id); return e ? e.textContent.trim() : null; };
+  const c = document.getElementById('shareCard');
+  return {
+    pick: v('pick'), quiz: v('quiz'), result: v('result'),
+    tests: document.querySelectorAll('#tests .test-card').length,
+    num: txt('qNum'), total: txt('qTotal'),
+    opts: document.querySelectorAll('#opts .opt').length,
+    name: txt('resName'), fun: txt('resFun'),
+    shared: !!document.querySelector('#result .res-shared'),
+    tryBtn: !!document.getElementById('tryBtn'),
+    card: c ? [c.width, c.height] : null,
+    tool: (document.getElementById('toolLink') || {}).getAttribute ? document.getElementById('toolLink').getAttribute('href') : null,
+    more: document.querySelectorAll('#result .row-link[data-start]').length,
+    hash: location.hash
+  };
 }
 """
 
@@ -939,6 +977,7 @@ def run(live=False):
             live18 = None
             live19 = None
             live20 = None
+            live21 = None
             live15 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
@@ -957,6 +996,7 @@ def run(live=False):
                 live18 = page.evaluate(JS_LIVE18)
                 live19 = page.evaluate(JS_LIVE19)
                 live20 = page.evaluate(JS_LIVE20)
+                live21 = page.evaluate(JS_LIVE21)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -994,6 +1034,8 @@ def run(live=False):
                 failures.append("PORTAL: no live gift-money card (main link + guide pill)")
             if not live20:
                 failures.append("PORTAL: no live 16-post-precheck card (main link + guide pill)")
+            if not live21:
+                failures.append("PORTAL: no live 17-mind-tests card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -2164,6 +2206,111 @@ def run(live=False):
             detail["postcheck"] = {"ok": bool(pp) and not pp_bad and not pp_errs, "checks": pp_checks,
                                    "hosts": pp_hosts, "errors": [short_err(e) for e in pp_errs]}
 
+            # 6m. 17-mind-tests — the first screen shows three quizzes; the talk
+            #     quiz asks 8 questions with 4 options each; answering A every
+            #     time gives the straight shooter (tie goes to the type picked
+            #     first) with the "just for fun, not a diagnosis" line, a
+            #     1080x1080 card, one tool link inside apps/ and the two other
+            #     quizzes; the share link opened in a fresh page shows the same
+            #     result with the "take this quiz" button, and that button
+            #     starts the same quiz; copy shows the toast; nothing is stored;
+            #     no request leaves for a host other than this site or the
+            #     shared Google ad/analytics tags; no screen text claims to be
+            #     scientific or names a trade-marked test. ?lang=en gives the
+            #     English type name.
+            mt = {}
+            mt_errs = []
+            mt_reqs = []
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                page = ctx.new_page()
+                page.on("console", lambda m: mt_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: mt_errs.append(str(e)))
+                page.on("request", lambda r: mt_reqs.append(r.url))
+                page.goto(base + MT_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                mt["first"] = page.evaluate(JS_MT_READ)
+                page.locator('.test-card[data-test="talk"]').click()
+                page.wait_for_timeout(100)
+                mt["q1"] = page.evaluate(JS_MT_READ)
+                for _i in range(8):
+                    page.locator('#opts .opt[data-opt="0"]').click()
+                    page.wait_for_timeout(60)
+                mt["res"] = page.evaluate(JS_MT_READ)
+                mt["url"] = page.evaluate("() => window.MindApp.shareUrl()")
+                mt["share"] = page.evaluate("() => window.MindApp.shareText()")
+                page.locator("#copyBtn").click()
+                page.wait_for_timeout(250)
+                mt["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                mt["stored"] = page.evaluate("() => localStorage.length + sessionStorage.length")
+                mt["text"] = page.evaluate("() => document.body.innerText")
+                mt["scroll"] = page.evaluate(JS_SCROLL)
+                page.close()
+                page = ctx.new_page()
+                page.on("console", lambda m: mt_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: mt_errs.append(str(e)))
+                page.on("request", lambda r: mt_reqs.append(r.url))
+                page.goto(mt["url"], wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                mt["shared"] = page.evaluate(JS_MT_READ)
+                page.locator("#tryBtn").click()
+                page.wait_for_timeout(100)
+                mt["tried"] = page.evaluate(JS_MT_READ)
+                page.wait_for_timeout(800)
+                page.close()
+                ctx.close()
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="en-US")
+                page = ctx.new_page()
+                page.on("console", lambda m: mt_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: mt_errs.append(str(e)))
+                page.goto(base + MT_PATH + "?lang=en", wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                page.locator('.test-card[data-test="talk"]').click()
+                for _i in range(8):
+                    page.locator('#opts .opt[data-opt="0"]').click()
+                    page.wait_for_timeout(60)
+                mt["en"] = page.evaluate(JS_MT_READ)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("MINDTESTS: could not observe (%s)" % short_err(str(e)))
+            m_ = lambda k: mt.get(k) or {}
+            from urllib.parse import urlparse
+            mt_host = urlparse(base).hostname
+            mt_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality)\.[a-z.]+$|\.google$")
+            mt_hosts = sorted(set(urlparse(u).hostname or "" for u in mt_reqs if u.startswith("http")))
+            mt_foreign = [h for h in mt_hosts if h != mt_host and not mt_google.search(h)]
+            mt_claim = re.compile(r"MBTI|16\s*personalit|애니어그램|에니어그램|enneagram|과학적|scientific|정확히|정확한|정확도", re.I)
+            mt_checks = {
+                "first": m_("first").get("pick") is True and m_("first").get("quiz") is False and m_("first").get("result") is False
+                         and m_("first").get("tests") == 3,
+                "question": m_("q1").get("quiz") is True and m_("q1").get("num") == "1" and m_("q1").get("total") == "8"
+                            and m_("q1").get("opts") == 4,
+                "result": m_("res").get("result") is True and m_("res").get("name") == MT_EXPECT["ko"]
+                          and "진단이 아닙니다" in (m_("res").get("fun") or "") and m_("res").get("shared") is False,
+                "card": m_("res").get("card") == [1080, 1080],
+                "tool": (m_("res").get("tool") or "").startswith("../") and m_("res").get("more") == 2,
+                "share": "#t=talk&a=0.0.0.0.0.0.0.0" in (mt.get("url") or "") and MT_EXPECT["ko"] in (mt.get("share") or ""),
+                "shared_open": m_("shared").get("result") is True and m_("shared").get("name") == MT_EXPECT["ko"]
+                               and m_("shared").get("shared") is True and m_("shared").get("tryBtn") is True,
+                "try": m_("tried").get("quiz") is True and m_("tried").get("num") == "1" and not m_("tried").get("hash"),
+                "toast": bool(mt.get("toast")),
+                "no_store": mt.get("stored") == 0,
+                "hosts": bool(mt_reqs) and not mt_foreign,
+                "no_claim": bool(mt.get("text")) and not mt_claim.search(mt.get("text") or ""),
+                "en": m_("en").get("name") == MT_EXPECT["en"] and "not a medical" in (m_("en").get("fun") or ""),
+                "scroll": bool(mt.get("scroll")) and mt["scroll"][0] <= mt["scroll"][1] + 1,
+            }
+            mt_bad = [k for k, v in mt_checks.items() if not v]
+            if mt and mt_bad:
+                failures.append("MINDTESTS: flow failed %s (name=%r shared=%r en=%r url=%r foreign=%r toast=%r scroll=%r)"
+                                % (mt_bad, m_("res").get("name"), m_("shared").get("name"), m_("en").get("name"),
+                                   (mt.get("url") or "")[-40:], mt_foreign, mt.get("toast"), mt.get("scroll")))
+            if mt_errs:
+                failures.append("MINDTESTS: %d console/page error(s): %s" % (len(mt_errs), short_err(mt_errs[0])))
+            detail["mindtests"] = {"ok": bool(mt) and not mt_bad and not mt_errs, "checks": mt_checks,
+                                   "hosts": mt_hosts, "errors": [short_err(e) for e in mt_errs]}
+
             # 6k. 14-demo-recorder — a refused screen share says so with no
             #     error; a 3 s test video opened as a file reaches the editor;
             #     a second zoom at the same moment is refused, an overlap made
@@ -2504,8 +2651,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 14:
-                    failures.append("CARDS %dpx: found %s cards, expected 14" % (width, rec.get("count")))
+                if rec.get("count", 0) < 15:
+                    failures.append("CARDS %dpx: found %s cards, expected 15" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
@@ -2572,6 +2719,7 @@ def run(live=False):
         "before": detail.get("before", {}),
         "cardvideo": detail.get("cardvideo", {}),
         "postcheck": detail.get("postcheck", {}),
+        "mindtests": detail.get("mindtests", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -2611,6 +2759,8 @@ def print_table(rep):
     lines.append("CARDVIDEO 13         %s" % ("ok" if cvr.get("ok") else "FAIL"))
     ppr = rep.get("postcheck", {})
     lines.append("POSTCHECK 20         %s" % ("ok" if ppr.get("ok") else "FAIL"))
+    mtr = rep.get("mindtests", {})
+    lines.append("MINDTESTS 21         %s" % ("ok" if mtr.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None
