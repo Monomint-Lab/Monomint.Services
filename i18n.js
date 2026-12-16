@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.11.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.12.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -137,6 +137,15 @@ window.MM_I18N = {
     'card.19.cta': '금액 보기',
     'card.19.guide': '가이드·예절',
     'card.19.short': '결혼식 예시',
+    'card.20.kicker': 'NO.20 · POST',
+    'card.20.title': 'SNS 글 점검기',
+    'card.20.desc': '스레드·인스타·유튜브·블로그 글을 붙여 넣으면 100점 참고 점수와 고칠 점이 바로 나와요.',
+    'card.20.tag1': '4개 채널',
+    'card.20.tag2': '공식 출처',
+    'card.20.tag3': '문장 3개',
+    'card.20.cta': '글 점검',
+    'card.20.guide': '가이드·기준',
+    'card.20.short': '예시로 점검',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -283,6 +292,15 @@ window.MM_I18N = {
     'card.19.cta': 'See amounts',
     'card.19.guide': 'Guide · etiquette',
     'card.19.short': 'Wedding example',
+    'card.20.kicker': 'NO.20 · POST',
+    'card.20.title': 'Post Pre-check',
+    'card.20.desc': 'Paste a Threads, Instagram, YouTube or blog post before you publish and get a reference score with fixes.',
+    'card.20.tag1': '4 channels',
+    'card.20.tag2': 'Sources',
+    'card.20.tag3': '3 rewrites',
+    'card.20.cta': 'Check a post',
+    'card.20.guide': 'Guide · rules',
+    'card.20.short': 'Try an example',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',
