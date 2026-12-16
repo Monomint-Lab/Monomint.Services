@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.13.0"},
+    {"path": "", "label": "/", "pill": "v1.14.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.8"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.8"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.0"},
@@ -76,6 +76,8 @@ PAGES = (
     {"path": "apps/16-post-precheck/guide.html", "label": "/apps/16-post-precheck/guide.html", "pill": "v1.0.0"},
     {"path": "apps/17-mind-tests/", "label": "/apps/17-mind-tests/", "pill": "v1.0.0"},
     {"path": "apps/17-mind-tests/guide.html", "label": "/apps/17-mind-tests/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
+    {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -104,6 +106,7 @@ MT_PATH = "apps/17-mind-tests/"
 # NO.21: answering A on all 8 talk-style questions is a 2:2:2:2 tie, and the
 # type picked first (the straight shooter) wins.
 MT_EXPECT = {"ko": "돌직구 직진형", "en": "Straight Shooter"}
+YD_PATH = "apps/18-yearend-docs/"
 # NO.16 regression (P0). This device presses every stage of all 36 tasks (93);
 # the other person's code says they notice the six planning tasks only. So:
 # carried 99, unowned 0, overlap 6, and the five to hand over are the first
@@ -491,6 +494,34 @@ JS_LIVE21 = r"""
   const a = document.querySelector('a.card-main[href="apps/17-mind-tests/"]');
   const g = document.querySelector('a.card-guide[href="apps/17-mind-tests/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+JS_LIVE22 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/18-yearend-docs/"]');
+  const g = document.querySelector('a.card-guide[href="apps/18-yearend-docs/guide.html"]');
+  return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.22: the year-end docs screen, read straight from the page.
+JS_YD_READ = r"""
+() => {
+  const t = id => { const e = document.getElementById(id); return e ? e.textContent.trim() : ''; };
+  const verdicts = {};
+  document.querySelectorAll('#verdicts li.verdict').forEach(li => { verdicts[li.getAttribute('data-kind')] = li.getAttribute('data-status'); });
+  return {
+    count: t('outCount'),
+    docs: [...document.querySelectorAll('#docs li.doc')].map(li => li.getAttribute('data-doc')),
+    rows: [...document.querySelectorAll('#docs li.doc')].map(li => li.querySelectorAll('dl > div').length),
+    verdicts,
+    acad: !document.getElementById('acadRow').hidden,
+    empty: !document.getElementById('outEmpty').hidden,
+    copyOff: document.getElementById('copyBtn').disabled,
+    check: t('checkLine'), sched: t('schedLine'), disc: t('disclaimer'),
+    fields: document.querySelectorAll('input, textarea, select, [contenteditable="true"]').length,
+  };
 }
 """
 
@@ -978,6 +1009,7 @@ def run(live=False):
             live19 = None
             live20 = None
             live21 = None
+            live22 = None
             live15 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
@@ -997,6 +1029,7 @@ def run(live=False):
                 live19 = page.evaluate(JS_LIVE19)
                 live20 = page.evaluate(JS_LIVE20)
                 live21 = page.evaluate(JS_LIVE21)
+                live22 = page.evaluate(JS_LIVE22)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -1036,6 +1069,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 16-post-precheck card (main link + guide pill)")
             if not live21:
                 failures.append("PORTAL: no live 17-mind-tests card (main link + guide pill)")
+            if not live22:
+                failures.append("PORTAL: no live 18-yearend-docs card (main link + guide pill)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -2311,6 +2346,95 @@ def run(live=False):
             detail["mindtests"] = {"ok": bool(mt) and not mt_bad and not mt_errs, "checks": mt_checks,
                                    "hosts": mt_hosts, "errors": [short_err(e) for e in mt_errs]}
 
+            # 6n. 18-yearend-docs — buttons only, no input field; the first
+            #     screen has no documents, the copy button is off and the fixed
+            #     lines (ask 126, last years' dates) are there. 2nd grade:
+            #     arts yes, subject no. 3rd grade under 9: arts yes. 3rd grade
+            #     9 or older: arts no and no academy document. Preschool:
+            #     subject yes. Glasses adds its card with issuer / paper / due.
+            #     Copy shows the toast; the list text names no refund and no
+            #     amount but the 300만 원 cap; nothing is stored; no request
+            #     leaves for a host other than this site or the shared Google
+            #     ad/analytics tags.
+            yd = {}
+            yd_errs = []
+            yd_reqs = []
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                page = ctx.new_page()
+                page.on("console", lambda m: yd_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: yd_errs.append(str(e)))
+                page.on("request", lambda r: yd_reqs.append(r.url))
+                page.goto(base + YD_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                yd["first"] = page.evaluate(JS_YD_READ)
+                page.locator('#stageBtns [data-stage="elem12"]').click()
+                page.locator('#acadBtns [data-acad="arts"]').click()
+                page.locator('#acadBtns [data-acad="subject"]').click()
+                page.wait_for_timeout(80)
+                yd["g2"] = page.evaluate(JS_YD_READ)
+                page.locator('#stageBtns [data-stage="elem3u9"]').click()
+                page.wait_for_timeout(80)
+                yd["g3u9"] = page.evaluate(JS_YD_READ)
+                page.locator('#stageBtns [data-stage="elem3plus"]').click()
+                page.wait_for_timeout(80)
+                yd["g3plus"] = page.evaluate(JS_YD_READ)
+                page.locator('#stageBtns [data-stage="preschool"]').click()
+                page.locator('#sitBtns [data-sit="glasses"]').click()
+                page.wait_for_timeout(80)
+                yd["pre"] = page.evaluate(JS_YD_READ)
+                yd["text"] = page.evaluate("() => window.YearEndApp.text()")
+                page.locator("#copyBtn").click()
+                page.wait_for_timeout(250)
+                yd["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                yd["stored"] = page.evaluate("() => localStorage.length + sessionStorage.length")
+                yd["scroll"] = page.evaluate(JS_SCROLL)
+                page.locator("#resetBtn").click()
+                page.wait_for_timeout(80)
+                yd["reset"] = page.evaluate(JS_YD_READ)
+                page.wait_for_timeout(800)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("YEAREND: could not observe (%s)" % short_err(str(e)))
+            y_ = lambda k: yd.get(k) or {}
+            from urllib.parse import urlparse
+            yd_host = urlparse(base).hostname
+            yd_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality)\.[a-z.]+$|\.google$")
+            yd_hosts = sorted(set(urlparse(u).hostname or "" for u in yd_reqs if u.startswith("http")))
+            yd_foreign = [h for h in yd_hosts if h != yd_host and not yd_google.search(h)]
+            yd_money = [m for m in re.findall(r"\d[\d,.]*\s*(?:만\s*|천\s*|억\s*)?원", yd.get("text") or "") if m.replace(" ", "") != "300만원"]
+            yd_checks = {
+                "first": y_("first").get("count") == "0" and y_("first").get("docs") == [] and y_("first").get("empty") is True
+                         and y_("first").get("copyOff") is True and y_("first").get("acad") is False,
+                "fixed": "126" in y_("first").get("check", "") and "예년 기준" in y_("first").get("sched", "")
+                         and "126" in y_("first").get("disc", ""),
+                "no_fields": y_("first").get("fields") == 0,
+                "grade2": y_("g2").get("acad") is True and y_("g2").get("verdicts") == {"arts": "yes", "subject": "no"}
+                          and "academy" in y_("g2").get("docs", []),
+                "under9": y_("g3u9").get("verdicts", {}).get("arts") == "yes" and y_("g3u9").get("verdicts", {}).get("subject") == "no",
+                "nine_plus": y_("g3plus").get("verdicts") == {"arts": "no", "subject": "no"} and "academy" not in y_("g3plus").get("docs", []),
+                "preschool": y_("pre").get("verdicts", {}).get("subject") == "yes"
+                             and y_("pre").get("docs", [])[:1] == ["academy"] and "glasses" in y_("pre").get("docs", [])
+                             and all(n == 3 for n in y_("pre").get("rows", [])) and y_("pre").get("copyOff") is False,
+                "list_text": bool(yd.get("text")) and "환급액" not in (yd.get("text") or "") and not yd_money
+                             and "예년 기준" in (yd.get("text") or ""),
+                "toast": bool(yd.get("toast")),
+                "no_store": yd.get("stored") == 0,
+                "reset": y_("reset").get("count") == "0" and y_("reset").get("acad") is False,
+                "hosts": bool(yd_reqs) and not yd_foreign,
+                "scroll": bool(yd.get("scroll")) and yd["scroll"][0] <= yd["scroll"][1] + 1,
+            }
+            yd_bad = [k for k, v in yd_checks.items() if not v]
+            if yd and yd_bad:
+                failures.append("YEAREND: flow failed %s (g2=%r g3u9=%r g3plus=%r pre=%r money=%r foreign=%r toast=%r)"
+                                % (yd_bad, y_("g2").get("verdicts"), y_("g3u9").get("verdicts"), y_("g3plus").get("verdicts"),
+                                   y_("pre").get("docs"), yd_money[:2], yd_foreign, yd.get("toast")))
+            if yd_errs:
+                failures.append("YEAREND: %d console/page error(s): %s" % (len(yd_errs), short_err(yd_errs[0])))
+            detail["yearend"] = {"ok": bool(yd) and not yd_bad and not yd_errs, "checks": yd_checks,
+                                 "hosts": yd_hosts, "errors": [short_err(e) for e in yd_errs]}
+
             # 6k. 14-demo-recorder — a refused screen share says so with no
             #     error; a 3 s test video opened as a file reaches the editor;
             #     a second zoom at the same moment is refused, an overlap made
@@ -2720,6 +2844,7 @@ def run(live=False):
         "cardvideo": detail.get("cardvideo", {}),
         "postcheck": detail.get("postcheck", {}),
         "mindtests": detail.get("mindtests", {}),
+        "yearend": detail.get("yearend", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -2761,6 +2886,8 @@ def print_table(rep):
     lines.append("POSTCHECK 20         %s" % ("ok" if ppr.get("ok") else "FAIL"))
     mtr = rep.get("mindtests", {})
     lines.append("MINDTESTS 21         %s" % ("ok" if mtr.get("ok") else "FAIL"))
+    ydr = rep.get("yearend", {})
+    lines.append("YEAREND 22           %s" % ("ok" if ydr.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None
