@@ -254,20 +254,47 @@
       line:  ['3 things I learned from {t}', 'How do you handle {t}?', 'Check this before {t}']
     }
   };
-  var PARTICLE_RE = /(?:은|는|이|가|을|를|의|에|도|로|와|과|에서|으로|부터|까지)$/;
+  /* Frames with no topic word, used when the post gives no usable one. */
+  var PLAIN = {
+    ko: {
+      title: ['처음이라면 꼭 알아 둘 3가지', '시작하기 전에 제가 놓쳤던 것들', '생각만큼 잘 안 될 때 확인할 것'],
+      line:  ['직접 해 보고 알게 된 것 3가지', '여러분은 이럴 때 어떻게 하세요?', '시작하기 전에 이것부터 확인해 보세요']
+    },
+    en: {
+      title: ['3 things to know before you start', 'What I missed when I first tried this', 'Why this is harder than it looks'],
+      line:  ['3 things I learned by trying it', 'How do you handle this?', 'Check this before you start']
+    }
+  };
+  /* A Korean word ending in a particle (조사) or a verb ending (어미) is
+     not a topic word: "도시락을", "퇴근하고", "봤어요". We skip such words
+     rather than cut the ending off, because cutting by rule guesses wrong
+     (퇴근하고 → 퇴근하). Some nouns end in the same letters (고양이) and are
+     skipped too; the plain frames are the safe fallback. */
+  var KO_TAIL_RE = /(?:은|는|이|가|을|를|의|에|도|로|와|과|만|랑|께|서|고|면|며|게|지|죠|네|다|요|니다|까|데|던|든|해|했|한|할|된|될|는데|지만|에서|으로|부터|까지|한테|처럼|보다|이랑|하고)$/;
+  var KO_STOP = ['오늘', '요즘', '어제', '내일', '진짜', '정말', '너무', '그냥', '항상', '여러분', '우리', '이번', '그리고', '그래서', '하지만', '근데', '안녕하세요'];
+  var EN_STOP = ['the', 'and', 'for', 'you', 'your', 'this', 'that', 'with', 'from', 'what', 'how', 'why', 'when', 'just', 'today', 'have', 'here', 'about', 'my', 'our', 'are', 'was', 'its', "it's", 'got', 'did', 'tried', 'went', 'hello', 'hey'];
 
-  function topicOf(input, channel, lang) {
+  function topicWord(w) {
+    if (/[가-힣]/.test(w)) {
+      if (chars(w).length < 2 || KO_TAIL_RE.test(w)) return false;
+      return KO_STOP.indexOf(w) < 0;
+    }
+    if (/^\d+$/.test(w)) return false;
+    return chars(w).length >= 3 && EN_STOP.indexOf(w.toLowerCase()) < 0;
+  }
+
+  /* The topic word, or '' when the post gives no usable one. */
+  function topicOf(input, channel) {
     var tags = uniqueTags(input);
     if (tags.length) return tags[0].replace(/_/g, ' ');
     var fl = firstLine(input, channel).replace(TAG_RE, '').replace(LINK_RE, '');
     var words = fl.split(/\s+/).map(function (w) {
       return w.replace(/[^\p{L}\p{N}]/gu, '');
     }).filter(Boolean);
-    if (!words.length) return lang === 'en' ? 'this topic' : '이 주제';
-    var w = words[0];
-    if (/[가-힣]/.test(w) && chars(w).length > 2) w = w.replace(PARTICLE_RE, '');
-    if (chars(w).length < 2 && words[1]) w = w + ' ' + words[1];
-    return chars(w).slice(0, 20).join('');
+    for (var i = 0; i < words.length; i++) {
+      if (topicWord(words[i])) return chars(words[i]).slice(0, 20).join('');
+    }
+    return '';
   }
 
   function alternatives(raw, lang) {
@@ -275,8 +302,8 @@
     var channel = CHANNELS[raw.channel] ? raw.channel : 'threads';
     var C = CHANNELS[channel];
     var input = { title: C.title ? str(raw.title) : '', body: str(raw.body), tags: str(raw.tags) };
-    var L = FRAMES[lang === 'en' ? 'en' : 'ko'];
-    var t = topicOf(input, channel, lang);
+    var t = topicOf(input, channel);
+    var L = (t ? FRAMES : PLAIN)[lang === 'en' ? 'en' : 'ko'];
     return L[C.title ? 'title' : 'line'].map(function (f) {
       var s = f.replace('{t}', t);
       if (C.titleMax && count(s, channel) > C.titleMax) s = chars(s).slice(0, C.titleMax).join('');
@@ -285,7 +312,7 @@
   }
 
   var api = {
-    SRC: SRC, CHANNELS: CHANNELS, ORDER: ORDER, ITEMS: ITEMS, OFFICIAL_ITEMS: OFFICIAL_ITEMS, ASSUMED: A, FRAMES: FRAMES,
+    SRC: SRC, CHANNELS: CHANNELS, ORDER: ORDER, ITEMS: ITEMS, OFFICIAL_ITEMS: OFFICIAL_ITEMS, ASSUMED: A, FRAMES: FRAMES, PLAIN: PLAIN,
     count: count, tagsIn: tagsIn, tagsFromField: tagsFromField, linksIn: linksIn,
     sentences: sentences, isBait: isBait, topicOf: topicOf,
     check: check, alternatives: alternatives

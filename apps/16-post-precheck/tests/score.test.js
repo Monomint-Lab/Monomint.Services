@@ -146,15 +146,33 @@ t('three rewrites from fixed frames, with the topic word', function () {
   var yt = P.alternatives({ channel: 'youtube', title: '도시락 일주일', body: '', tags: '' }, 'en');
   assert.deepStrictEqual(yt, ['도시락: 3 things to know before you start', 'What I missed before trying 도시락', 'Why 도시락 is harder than it looks']);
   var empty = P.alternatives({ channel: 'instagram', body: '', tags: '' }, 'ko');
-  assert.ok(empty[0].indexOf('이 주제') === 0);
-  var pt = P.topicOf({ title: '', body: '도시락을 싸 봤어요', tags: '' }, 'threads', 'ko');
-  assert.strictEqual(pt, '도시락');
+  assert.deepStrictEqual(empty, P.PLAIN.ko.line);
+});
+
+t('no hashtag: a word with a particle or ending is never the topic word', function () {
+  function topic(body) { return P.topicOf({ title: '', body: body, tags: '' }, 'threads'); }
+  assert.strictEqual(topic('퇴근하고 운동했어요'), '');
+  assert.strictEqual(topic('도시락을 싸 봤어요'), '');
+  assert.strictEqual(topic('요즘 너무 피곤해요'), '');
+  assert.strictEqual(topic('오늘 스마트스토어 열었어요'), '스마트스토어');
+  assert.strictEqual(topic('I tried meal prep this week'), 'meal');
+  // no usable word -> the plain frames, with no stray word glued on
+  var a = P.alternatives({ channel: 'threads', body: '퇴근하고 운동했어요', tags: '' }, 'ko');
+  assert.deepStrictEqual(a, P.PLAIN.ko.line);
+  a.forEach(function (s) { assert.ok(s.indexOf('퇴근하') < 0, s); });
+  var yt = P.alternatives({ channel: 'youtube', title: '퇴근하고 뭐 하세요', body: '', tags: '' }, 'ko');
+  assert.deepStrictEqual(yt, P.PLAIN.ko.title);
+  var en = P.alternatives({ channel: 'threads', body: 'How did you do it?', tags: '' }, 'en');
+  assert.deepStrictEqual(en, P.PLAIN.en.line);
+  // a hashtag still wins over the first line
+  var tagged = P.alternatives({ channel: 'threads', body: '퇴근하고 운동했어요', tags: '#홈트' }, 'ko');
+  tagged.forEach(function (s) { assert.ok(s.indexOf('홈트') >= 0, s); });
 });
 
 t('no frame or fix line promises reach, views or clicks', function () {
   var bad = /노출\s*(?:증가|보장|폭발)|조회수\s*(?:폭발|보장|늘)|떡상|guarantee|go viral|more views/i;
   ['ko', 'en'].forEach(function (l) {
-    P.FRAMES[l].title.concat(P.FRAMES[l].line).forEach(function (f) { assert.ok(!bad.test(f), f); });
+    P.FRAMES[l].title.concat(P.FRAMES[l].line, P.PLAIN[l].title, P.PLAIN[l].line).forEach(function (f) { assert.ok(!bad.test(f), f); });
   });
 });
 
