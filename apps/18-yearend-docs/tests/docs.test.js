@@ -100,4 +100,19 @@ t('개인정보를 받지 않음: 입력은 버튼 id뿐', function () {
   D.STAGES.concat(D.ACADEMIES, D.SITUATIONS).forEach(function (x) { assert.ok(/^[a-z0-9]+$/.test(x.id), x.id); });
 });
 
+t('공식 안내 대조 반영: 기준일, 또는 조건, 자율 제출 표현, 월세 주소 요건, 전자기부금', function () {
+  ['el_arts', 'el_arts_age'].forEach(function (c) {
+    assert.ok(/2026년 12월 31일/.test(D.VERDICT_TEXT[c]), c);
+    assert.ok(/주 1회 이상 과정이어야 하는지는 국세청에서 확인하세요/.test(D.VERDICT_TEXT[c]), c);
+  });
+  assert.ok(/나이와 상관없이/.test(D.VERDICT_TEXT.el_arts));
+  assert.ok(/주소.*같아야/.test(D.DOCS.rent.more) && /무주택 세대의 세대주/.test(D.DOCS.rent.more));
+  assert.ok(/정부24/.test(D.DOCS.rent.where) && /보관/.test(D.DOCS.rent.where));
+  assert.ok(/전자기부금영수증.*간소화에 나와요/.test(D.DOCS.donation.more));
+  assert.ok(/선글라스/.test(D.DOCS.glasses.more));
+  D.DOC_ORDER.forEach(function (id) { assert.ok(!/안 떠요|안 나와요|조회되지 않아요/.test(D.DOCS[id].more || ''), id); });
+  var txt = D.listText(D.check({ situations: ['rent'] }));
+  assert.ok(/   참고: .*주소/.test(txt));
+});
+
 console.log('all', n, 'passed');
