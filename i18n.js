@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.12.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.13.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -146,6 +146,15 @@ window.MM_I18N = {
     'card.20.cta': '글 점검',
     'card.20.guide': '가이드·기준',
     'card.20.short': '예시로 점검',
+    'card.21.kicker': 'NO.21 · MIND TESTS',
+    'card.21.title': '3분 심리테스트',
+    'card.21.desc': '말투·충전 방식·여행 스타일, 8문항이면 내 유형과 결과 카드가 나와요. 재미로 보는 테스트예요.',
+    'card.21.tag1': '테스트 3종',
+    'card.21.tag2': '결과 카드',
+    'card.21.tag3': '링크 공유',
+    'card.21.cta': '테스트 하기',
+    'card.21.guide': '가이드·결과 유형',
+    'card.21.short': '말투 유형부터',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -301,6 +310,15 @@ window.MM_I18N = {
     'card.20.cta': 'Check a post',
     'card.20.guide': 'Guide · rules',
     'card.20.short': 'Try an example',
+    'card.21.kicker': 'NO.21 · MIND TESTS',
+    'card.21.title': '3-Minute Mind Tests',
+    'card.21.desc': 'Talk style, how you recharge, travel style: 8 questions give you a type and a result card. Just for fun.',
+    'card.21.tag1': '3 quizzes',
+    'card.21.tag2': 'Result card',
+    'card.21.tag3': 'Share link',
+    'card.21.cta': 'Take a quiz',
+    'card.21.guide': 'Guide · types',
+    'card.21.short': 'Start with talk style',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',
