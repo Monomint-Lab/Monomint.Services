@@ -46,8 +46,8 @@ LIB_DIRS = (
 
 PAGES = (
     {"path": "", "label": "/", "pill": "v1.15.0"},
-    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
-    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
+    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.8"},
+    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.8"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.0"},
     {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.4.0"},
     {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.0"},
@@ -85,7 +85,7 @@ VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)  # where tap targets are measured (1280 is layout + console only)
 
 CALC_PATH = "apps/02-salary-2027/"
-CALC_EXPECT = {"2026": "2,611,530", "2027": "2,604,590"}
+CALC_EXPECT = {"2026": "2,616,660", "2027": "2,609,710"}
 PB_PATH = "apps/05-prompt-builder/"
 EM_PATH = "apps/06-exam-maker/"
 SEV_PATH = "apps/10-severance-leave/"
