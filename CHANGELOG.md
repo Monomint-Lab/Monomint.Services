@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+### 2026-12-16 — 생활누수진단기 앱인토스 묶음 v0.2.1 (`appsintoss/monomint-leak-check`)
+
+대표님 직접 지시(PR 24 검토에서 찾은 고칠 곳 1~4). 원본 `apps/11-life-leak-quiz`와 웹 화면은 그대로이고, 앱인토스 사본(`scripts/make-web.mjs`가 만드는 `dist/`·`.ait`)만 바뀝니다. 새 라이브러리 없음.
+
+#### Changed
+- **쓰지 않는 흔적 제거** — 화면에서 이미 뺀 도구 추천의 데이터(`TOOLS`·`PICKS`)와 CSS, 도구·포털·헤더 로고·푸터 링크 사전 키 68개(KO/EN 34개씩), 메타 설명의 "유형별 무료 도구 3개"(KO/EN), 안내문의 "각 도구의 안내"(KO/EN), GA4 주석과 `track()` 함수와 호출 10곳을 빌드 때 뺍니다. 하나라도 남으면 빌드가 멈춥니다.
+- **텍스트 복사** — 결과 문구 끝에 붙던 `intoss://monomint-leak-check` 주소를 빼고 글만 복사합니다. 공식 공유 링크(`Share.createLink`)를 클립보드 글에 넣는 동작은 실기기 확인 전이라 넣지 않았고, 링크 공유는 '링크 복사' 버튼(공식 `Share.createLink` + `Share.sendMessage`)이 맡습니다.
+- **저장 안내** — 미니앱은 브라우저가 아니므로 하단 안내 "고른 답은 이 브라우저에만 저장됩니다" → "이 기기에만 저장됩니다", "your answers stay in this browser" → "stay on this device". 화면 문구에 "브라우저/browser"가 남으면 빌드가 멈춥니다(코드 주석은 제외).
+- 버전 표기 `package.json`·`package-lock.json`(0.1.0으로 남아 있던 것 포함)·`?v=`·`toss-light.css`·`README.md` 0.2.1.
+
 ### 2026-12-16 — NO.21 3분 심리테스트 신규 (`17-mind-tests` v1.0.0) · 포털 v1.13.0
 
 노션 `뮤즈 작업 기록` 1216-10(여왕2)과 「심리테스트 모음 계획서 (확정)」로 만들었습니다. 새 라이브러리·서버·계정은 없고, 외부 요청은 다른 페이지와 같은 GA4·AdSense 태그뿐입니다. 고른 답과 결과 유형은 저장하거나 보내지 않습니다.
