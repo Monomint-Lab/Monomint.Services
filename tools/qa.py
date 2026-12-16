@@ -46,14 +46,14 @@ LIB_DIRS = (
 
 PAGES = (
     {"path": "", "label": "/", "pill": "v1.13.0"},
-    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
-    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
+    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.8"},
+    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.8"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.0"},
     {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.4.0"},
     {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.0"},
     {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.1.0"},
-    {"path": "apps/10-severance-leave/", "label": "/apps/10-severance-leave/", "pill": "v1.0.0"},
-    {"path": "apps/10-severance-leave/guide.html", "label": "/apps/10-severance-leave/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/10-severance-leave/", "label": "/apps/10-severance-leave/", "pill": "v1.0.1"},
+    {"path": "apps/10-severance-leave/guide.html", "label": "/apps/10-severance-leave/guide.html", "pill": "v1.0.1"},
     {"path": "apps/11-life-leak-quiz/", "label": "/apps/11-life-leak-quiz/", "pill": "v1.0.0"},
     {"path": "apps/11-life-leak-quiz/guide.html", "label": "/apps/11-life-leak-quiz/guide.html", "pill": "v1.0.0"},
     {"path": "apps/12-before-too-late/", "label": "/apps/12-before-too-late/", "pill": "v1.0.0"},

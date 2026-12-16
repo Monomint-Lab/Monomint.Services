@@ -1,4 +1,4 @@
-/* MonoMint · NO.10 연차수당·퇴직금 계산기 — KO/EN dictionary (v1.0.0)
+/* MonoMint · NO.10 연차수당·퇴직금 계산기 — KO/EN dictionary (v1.0.1)
    Loaded before ../../assets/i18n.js by index.html and guide.html.
    The Korean text also sits in the markup, so a failed load shows exactly the
    Korean page. Keys starting with `guide.` belong to guide.html, which copies
@@ -108,7 +108,7 @@ window.MM_I18N = {
     'l.remain': '잔여 = 발생 {a}일 − 사용 {u}일 = {r}일 (음수는 0)',
     'l.pay': '연차수당 = {r}일 × {ord} = {pay}',
 
-    'disclaimer': '참고용 추정이며 취업규칙·단체협약·근로계약에 따라 달라질 수 있습니다. 5인 이상 사업장 기준, 다툼이 있으면 고용노동부(1350)나 공인노무사에게 확인하세요.',
+    'disclaimer': '참고용 추정이며 취업규칙·단체협약·근로계약에 따라 달라질 수 있습니다. 퇴직금은 사업장 규모와 관계없이 계속근로 1년 이상·4주 평균 주 15시간 이상이면 받을 수 있고, 연차수당은 상시 5인 이상 사업장 기준입니다. 다툼이 있으면 고용노동부(1350)나 공인노무사에게 확인하세요.',
     'actions.aria': '결과 도구',
 
     'tools.aria': '함께 쓰는 도구',
@@ -121,7 +121,7 @@ window.MM_I18N = {
     'tools.guideDesc': '평균임금과 통상임금 차이, 연차 발생 규칙, 퇴직소득세, 자주 묻는 질문 8가지를 정리했습니다.',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · 퇴직금·연차수당 계산기 v1.0.0 · 입력값은 이 브라우저에만 저장됩니다.',
+    'foot.note': 'MonoMint by Carpe.diem · 퇴직금·연차수당 계산기 v1.0.1 · 입력값은 이 브라우저에만 저장됩니다.',
     'foot.guide': '가이드',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -247,7 +247,7 @@ window.MM_I18N = {
     'l.remain': 'Left = earned {a} − used {u} = {r} days (never below 0)',
     'l.pay': 'Leave pay = {r} days × {ord} = {pay}',
 
-    'disclaimer': 'An estimate for reference only; your work rules, collective agreement or contract may change it. Based on workplaces with five or more employees. If there is a dispute, check with the Ministry of Employment and Labor (1350) or a certified labor attorney.',
+    'disclaimer': 'An estimate for reference only; your work rules, collective agreement or contract may change it. Severance applies at any workplace size once you have at least one year of continuous service and work 15 hours or more a week on a four-week average; leave pay assumes a workplace that regularly employs five or more people. If there is a dispute, check with the Ministry of Employment and Labor (1350) or a certified labor attorney.',
     'actions.aria': 'Result tools',
 
     'tools.aria': 'More tools',
@@ -260,7 +260,7 @@ window.MM_I18N = {
     'tools.guideDesc': 'Average vs ordinary wage, how leave is earned, retirement income tax and eight common questions.',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
-    'foot.note': 'MonoMint by Carpe.diem · Severance & leave pay v1.0.0 · What you type stays in this browser.',
+    'foot.note': 'MonoMint by Carpe.diem · Severance & leave pay v1.0.1 · What you type stays in this browser.',
     'foot.guide': 'Guide',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
