@@ -1,4 +1,4 @@
-/* MonoMint · SNS 글 점검기 (Post Pre-check) — KO/EN screen text (v1.0.0)
+/* MonoMint · SNS 글 점검기 (Post Pre-check) — KO/EN screen text (v1.1.0)
    Loaded before ../../assets/i18n.js. The Korean text also sits in the
    markup, so a failed load still shows the Korean page. {x} are filled in
    by app.js. No line here promises reach, views or clicks. */
@@ -107,6 +107,10 @@ window.MM_I18N = {
     'alt.lede': '정해진 문장 틀에 주제(주제 칸, 없으면 첫 번째 해시태그)를 넣어 만든 예시예요. 내 글에 맞게 고쳐 쓰세요.',
     'alt.hint': '주제를 적으면 글에 더 잘 맞는 문장이 나와요.',
     'alt.copy': '복사',
+    'split.title': '긴 글 자동 나누기',
+    'split.lede': '스레드 한도 {max}자를 넘어서 {n}개로 나눴어요. 문단과 문장 끝에서 나누고 끝에 1/{n}처럼 번호를 붙였어요. 글은 바꾸지 않았으니 순서대로 올리세요.',
+    'split.cnt': '{n} / {max}자',
+    'split.copyAria': '{n}개 중 {i}번째 복사',
 
     'copy.btn': '결과 복사',
     'copy.head': '[SNS 글 점검기 · {ch}] 참고 점수 {total}/100 (참고용 점수이며 플랫폼 공식 점수가 아닙니다)',
@@ -138,7 +142,7 @@ window.MM_I18N = {
     'toast.fail': '복사가 막혔어요. 잠시 뒤 다시 눌러 주세요',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · SNS 글 점검기 v1.0.0 · 참고용 점수',
+    'foot.note': 'MonoMint by Carpe.diem · SNS 글 점검기 v1.1.0 · 참고용 점수',
     'foot.guide': '가이드',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -264,6 +268,10 @@ window.MM_I18N = {
     'alt.lede': 'Fixed sentence frames filled with your topic (the topic box, else the first hashtag). Edit them to fit your post.',
     'alt.hint': 'Add a topic and the lines will fit your post better.',
     'alt.copy': 'Copy',
+    'split.title': 'Split a long post',
+    'split.lede': 'Over the Threads limit of {max} characters, so it is split into {n} parts at paragraph and sentence ends, each ending with a number like 1/{n}. Your words are unchanged. Post them in order.',
+    'split.cnt': '{n} / {max} chars',
+    'split.copyAria': 'Copy part {i} of {n}',
 
     'copy.btn': 'Copy the result',
     'copy.head': '[Post Pre-check · {ch}] Reference score {total}/100 (a reference score, not an official platform score)',
@@ -295,7 +303,7 @@ window.MM_I18N = {
     'toast.fail': 'Copy was blocked. Please tap again in a moment',
 
     'foot.line': '<b>MonoMint</b> — 100% original code · no server · no input collected',
-    'foot.note': 'MonoMint by Carpe.diem · Post Pre-check v1.0.0 · reference score',
+    'foot.note': 'MonoMint by Carpe.diem · Post Pre-check v1.1.0 · reference score',
     'foot.guide': 'Guide',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',

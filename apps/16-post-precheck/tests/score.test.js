@@ -2,7 +2,8 @@
    Scoring arithmetic for the SNS 글 점검기. Every number here comes from
    score.js's own rules: official limits (Threads 500 chars / 5 links /
    1 topic tag, YouTube 100 / 5,000 chars / 60 hashtags) and the assumed
-   thresholds in PostScore.ASSUMED. */
+   thresholds in PostScore.ASSUMED. The split tests check 긴 글 자동 나누기:
+   every Threads part fits 500 with its i/n number, and no text is lost. */
 'use strict';
 var assert = require('assert');
 var P = require('../score.js');
@@ -237,6 +238,90 @@ t('no frame or fix line promises reach, views or clicks', function () {
       P.FRAMES[l][ch].concat(P.PLAIN[l][ch]).forEach(function (f) { assert.ok(!bad.test(f), f); });
     });
   });
+});
+
+/* ---------- 긴 글 자동 나누기 (split) ---------- */
+function bare(p) { return p.replace(/\n\n\d+\/\d+$/, ''); }
+function squash(s) { return s.replace(/\s+/g, ''); }
+var LONG = ['스마트스토어 처음 열 때 몰랐던 3가지를 정리했어요. 상품명은 짧게 쓰세요! 사진은 밝게 찍으세요? '.repeat(6).trim(),
+  '두 번째 문단입니다. 주문이 들어오면 바로 답장하세요. 배송 날짜는 꼭 적어 두세요. '.repeat(5).trim(),
+  '세 번째 문단은 짧아요.\n줄바꿈이 있는 줄도 있어요.',
+  '여러분은 무엇이 제일 어려웠나요? #스마트스토어'].join('\n\n');
+
+t('split: a Threads post within 500 is not split, other channels never are', function () {
+  assert.deepStrictEqual(P.split('', 'threads'), []);
+  assert.deepStrictEqual(P.split(CLEAN.body, 'threads'), []);
+  assert.deepStrictEqual(P.split('가'.repeat(500), 'threads'), []);
+  assert.strictEqual(P.split('가'.repeat(501), 'threads').length, 2);
+  ['instagram', 'youtube', 'blog', 'nope'].forEach(function (ch) { assert.deepStrictEqual(P.split(LONG + LONG, ch), [], ch); });
+});
+
+t('split: every part fits 500 and ends with its number i/n', function () {
+  assert.ok(P.count(LONG, 'threads') > 500);
+  var parts = P.split(LONG, 'threads');
+  assert.ok(parts.length >= 2);
+  parts.forEach(function (p, i) {
+    assert.ok(P.count(p, 'threads') <= 500, i + ': ' + P.count(p, 'threads'));
+    assert.ok(p.slice(-('\n\n' + (i + 1) + '/' + parts.length).length) === '\n\n' + (i + 1) + '/' + parts.length, p.slice(-8));
+    assert.ok(bare(p).trim() === bare(p) && bare(p).length > 0);
+  });
+});
+
+t('split: nothing is lost or reordered, cuts fall at paragraph or sentence ends', function () {
+  var parts = P.split(LONG, 'threads');
+  assert.strictEqual(squash(parts.map(bare).join('')), squash(LONG));
+  parts.slice(0, -1).forEach(function (p) {
+    assert.ok(/[.!?]$/.test(bare(p)), JSON.stringify(bare(p).slice(-10)));
+  });
+  // the short third paragraph stays whole with its line break
+  assert.ok(parts.some(function (p) { return p.indexOf('세 번째 문단은 짧아요.\n줄바꿈이 있는 줄도 있어요.') >= 0; }));
+});
+
+t('split: one long sentence with no punctuation is cut at spaces, then inside a word', function () {
+  var words = '띄어쓰기만있는아주긴문장 '.repeat(60).trim();
+  var parts = P.split(words, 'threads');
+  assert.ok(parts.length >= 2);
+  parts.forEach(function (p) { assert.ok(P.count(p, 'threads') <= 500); assert.ok(/^띄어쓰기/.test(p), p.slice(0, 8)); });
+  assert.strictEqual(squash(parts.map(bare).join('')), squash(words));
+  var solid = '가'.repeat(1300);
+  var sp = P.split(solid, 'threads');
+  assert.strictEqual(sp.length, 3);
+  assert.strictEqual(sp.map(bare).join(''), solid);
+  sp.forEach(function (p) { assert.ok(P.count(p, 'threads') <= 500); });
+});
+
+t('split: emoji count by bytes and are never cut in half', function () {
+  var em = ('좋아요 😀👍🏽 ').repeat(70).trim();
+  var parts = P.split(em, 'threads');
+  assert.ok(parts.length >= 2);
+  parts.forEach(function (p) {
+    assert.ok(P.count(p, 'threads') <= 500, String(P.count(p, 'threads')));
+    assert.ok(!/[\uD800-\uDBFF]$/.test(bare(p)) && !/^[\uDC00-\uDFFF]/.test(p));
+  });
+  assert.strictEqual(squash(parts.map(bare).join('')), squash(em));
+  // a run of emoji with no spaces is cut between emoji, not inside one
+  var run = '👍🏽'.repeat(80);
+  var rp = P.split(run, 'threads');
+  assert.ok(rp.length >= 2);
+  assert.strictEqual(rp.map(bare).join(''), run);
+  rp.forEach(function (p) { assert.ok(/^(👍🏽)+$/.test(bare(p)), bare(p).slice(0, 4)); assert.ok(P.count(p, 'threads') <= 500); });
+});
+
+t('split: Windows line breaks, the same text gives the same parts', function () {
+  var a = P.split(LONG, 'threads');
+  assert.deepStrictEqual(P.split(LONG.replace(/\n/g, '\r\n'), 'threads'), a);
+  assert.deepStrictEqual(P.split(LONG, 'threads'), a);
+});
+
+t('split: ten or more parts still fit with the longer number', function () {
+  var big = ('문장 하나는 이 정도 길이입니다. ').repeat(400).trim();
+  var parts = P.split(big, 'threads');
+  assert.ok(parts.length >= 10, String(parts.length));
+  parts.forEach(function (p, i) {
+    assert.ok(P.count(p, 'threads') <= 500);
+    assert.ok(p.endsWith('\n\n' + (i + 1) + '/' + parts.length));
+  });
+  assert.strictEqual(squash(parts.map(bare).join('')), squash(big));
 });
 
 console.log('all', n, 'passed');

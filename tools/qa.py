@@ -72,8 +72,8 @@ PAGES = (
     {"path": "apps/cheongyak-score/guide.html", "label": "/apps/cheongyak-score/guide.html", "pill": "v1.0.0"},
     {"path": "apps/gift-money/", "label": "/apps/gift-money/", "pill": "v1.0.0"},
     {"path": "apps/gift-money/guide.html", "label": "/apps/gift-money/guide.html", "pill": "v1.0.0"},
-    {"path": "apps/16-post-precheck/", "label": "/apps/16-post-precheck/", "pill": "v1.0.0"},
-    {"path": "apps/16-post-precheck/guide.html", "label": "/apps/16-post-precheck/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/16-post-precheck/", "label": "/apps/16-post-precheck/", "pill": "v1.1.0"},
+    {"path": "apps/16-post-precheck/guide.html", "label": "/apps/16-post-precheck/guide.html", "pill": "v1.1.0"},
     {"path": "apps/17-mind-tests/", "label": "/apps/17-mind-tests/", "pill": "v1.0.0"},
     {"path": "apps/17-mind-tests/guide.html", "label": "/apps/17-mind-tests/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
@@ -97,6 +97,11 @@ PTR_PATH = "apps/pension-tax-refund/"
 CYS_PATH = "apps/cheongyak-score/"
 GM_PATH = "apps/gift-money/"
 PP_PATH = "apps/16-post-precheck/"
+# A Threads post well over 500 characters (three paragraphs, emoji, one long
+# unbroken word) for 긴 글 자동 나누기; %s is the leak marker.
+PP_LONG = ("%s 처음 스마트스토어를 열 때 몰랐던 것을 정리했어요. " + "상품명은 짧게 쓰고 사진은 밝게 찍으세요! " * 9
+           + "\n\n" + "주문이 들어오면 바로 답장하세요 😀👍🏽 배송 날짜도 꼭 적어 두세요. " * 8
+           + "\n\n" + "끊지않고길게이어쓴단어" * 30 + "\n\n여러분은 무엇이 제일 어려웠나요?")
 # NO.20: the example total for each channel (KO and EN dictionaries).
 PP_EXPECT = {"threads": "66", "instagram": "84", "youtube": "88", "blog": "76"}
 PP_EXPECT_EN = {"threads": "56"}
@@ -534,6 +539,23 @@ JS_PP_READ = r"""
   titleCnt: document.getElementById('titleCnt').textContent.trim(),
   tagsCnt: document.getElementById('tagsCnt').textContent.trim()
 })
+"""
+
+# NO.20 v1.1.0: the 긴 글 자동 나누기 box, read straight from the page.
+JS_PP_SPLIT = r"""
+() => {
+  const parts = [...document.querySelectorAll('#splits li p')].map(p => p.textContent);
+  return {
+    shown: !document.getElementById('splitBox').hidden,
+    lede: document.getElementById('splitLede').textContent.trim(),
+    parts: parts.length,
+    lens: parts.map(p => window.PostScore.count(p, 'threads')),
+    numbered: parts.every((p, i) => p.endsWith('\n\n' + (i + 1) + '/' + parts.length)),
+    cnts: document.querySelectorAll('#splits .split-cnt').length,
+    btns: document.querySelectorAll('#splits button[data-split]').length,
+    joined: parts.map(p => p.replace(/\n\n\d+\/\d+$/, '')).join('').replace(/\s+/g, '')
+  };
+}
 """
 
 # NO.19: the gift money screen, read straight from the page.
@@ -2140,9 +2162,26 @@ def run(live=False):
                 page.locator("#topicIn").fill(pp_mark + "주제")
                 page.wait_for_timeout(150)
                 pp["typed"] = page.evaluate(JS_PP_READ)
+                pp["split_short"] = page.evaluate(JS_PP_SPLIT)
                 page.locator("#copyBtn").click()
                 page.wait_for_timeout(250)
                 pp["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                # 긴 글 자동 나누기: a Threads post over 500 shows numbered parts
+                # that each fit 500 with nothing lost; a part copies; YouTube
+                # never splits the same text.
+                page.locator("#bodyIn").fill(PP_LONG % pp_mark)
+                page.wait_for_timeout(150)
+                pp["split"] = page.evaluate(JS_PP_SPLIT)
+                page.evaluate("() => { document.getElementById('toast').hidden = true; }")
+                page.locator('#splits button[data-split="0"]').click()
+                page.wait_for_timeout(250)
+                pp["split_toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                pp["split_scroll"] = page.evaluate(JS_SCROLL)
+                page.locator('.chs button[data-ch="youtube"]').click()
+                page.wait_for_timeout(150)
+                pp["split_yt"] = page.evaluate(JS_PP_SPLIT)
+                page.locator('.chs button[data-ch="threads"]').click()
+                page.wait_for_timeout(150)
                 pp["stored"] = page.evaluate("(m) => [localStorage, sessionStorage].some(s => Object.keys(s).some(k => (k + (s.getItem(k) || '')).indexOf(m) >= 0))", pp_mark)
                 pp["text"] = page.evaluate("() => document.body.innerText")
                 pp["scroll"] = page.evaluate(JS_SCROLL)
@@ -2195,6 +2234,15 @@ def run(live=False):
                 "en": g("en").get("total") == PP_EXPECT_EN["threads"] and g("en").get("disclaimer") == "A reference score, not an official platform score"
                       and len(g("en").get("alts") or []) == 3,
                 "scroll": bool(pp.get("scroll")) and pp["scroll"][0] <= pp["scroll"][1] + 1,
+                "split_short": g("split_short").get("shown") is False and g("split_short").get("parts") == 0,
+                "split": g("split").get("shown") is True and (g("split").get("parts") or 0) >= 2
+                         and all(n <= 500 for n in (g("split").get("lens") or [999])) and g("split").get("numbered") is True
+                         and g("split").get("cnts") == g("split").get("parts") == g("split").get("btns")
+                         and "500" in (g("split").get("lede") or "")
+                         and g("split").get("joined") == re.sub(r"\s+", "", PP_LONG % pp_mark),
+                "split_copy": bool(pp.get("split_toast")),
+                "split_scroll": bool(pp.get("split_scroll")) and pp["split_scroll"][0] <= pp["split_scroll"][1] + 1,
+                "split_yt": g("split_yt").get("shown") is False,
             }
             pp_bad = [k for k, v in pp_checks.items() if not v]
             if pp and pp_bad:
