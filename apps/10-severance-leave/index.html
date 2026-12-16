@@ -57,7 +57,7 @@
 <link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
 <link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
 <style>
-  /* 10-severance-leave — v1.0.0
+  /* 10-severance-leave — v1.0.1
      Layout only; colour, type and the shell come from assets/brand.css (--mm-*). */
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -324,7 +324,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.0.0</span>
+      <span class="mm-pill">v1.0.1</span>
       <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -440,7 +440,7 @@
     </div>
   </section>
 
-  <p class="disclaimer" id="disclaimer" data-i18n="disclaimer">참고용 추정이며 취업규칙·단체협약·근로계약에 따라 달라질 수 있습니다. 5인 이상 사업장 기준, 다툼이 있으면 고용노동부(1350)나 공인노무사에게 확인하세요.</p>
+  <p class="disclaimer" id="disclaimer" data-i18n="disclaimer">참고용 추정이며 취업규칙·단체협약·근로계약에 따라 달라질 수 있습니다. 퇴직금은 사업장 규모와 관계없이 계속근로 1년 이상·4주 평균 주 15시간 이상이면 받을 수 있고, 연차수당은 상시 5인 이상 사업장 기준입니다. 다툼이 있으면 고용노동부(1350)나 공인노무사에게 확인하세요.</p>
 
   <section class="tools" aria-label="함께 쓰는 도구" data-i18n-aria-label="tools.aria">
     <h2 class="mm-h2" data-i18n="tools.title">함께 쓰는 도구</h2>
@@ -464,7 +464,7 @@
 
 <footer class="mm-foot">
   <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
-  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 퇴직금·연차수당 계산기 v1.0.0 · 입력값은 이 브라우저에만 저장됩니다.</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 퇴직금·연차수당 계산기 v1.0.1 · 입력값은 이 브라우저에만 저장됩니다.</p>
   <p class="mm-foot-links">
     <a href="guide.html" data-i18n="foot.guide">가이드</a>
     <span aria-hidden="true">·</span>
@@ -478,12 +478,12 @@
 
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="i18n.js?v=1.0.0"></script>
+<script src="i18n.js?v=1.0.1"></script>
 <script src="../../assets/i18n.js?v=1.9.1"></script>
 <script>
 'use strict';
 
-/* 10-severance-leave v1.0.0 — no server, no login, no external API.
+/* 10-severance-leave v1.0.1 — no server, no login, no external API.
    Saved: localStorage 'monomint.severance.v1' (last inputs, tab, language).
    Shared: location.hash '#s=' (base64url JSON of the inputs) only.
    GA4 events carry names only — never an input value or an amount. */
