@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.13.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.14.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -155,6 +155,15 @@ window.MM_I18N = {
     'card.21.cta': '테스트 하기',
     'card.21.guide': '가이드·결과 유형',
     'card.21.short': '말투 유형부터',
+    'card.22.kicker': 'NO.22 · TAX DOCS',
+    'card.22.title': '연말정산 서류 챙김이',
+    'card.22.desc': '간소화에 빠지기 쉬운 서류와 발급처·기한을 버튼만 눌러 확인해요. 초1·2 예체능 학원비 조건도 알려 드려요.',
+    'card.22.tag1': '입력 없음',
+    'card.22.tag2': '학원비 조건',
+    'card.22.tag3': '서류 목록',
+    'card.22.cta': '서류 챙기기',
+    'card.22.guide': '가이드·공제 조건',
+    'card.22.short': '아이 학년부터',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -319,6 +328,15 @@ window.MM_I18N = {
     'card.21.cta': 'Take a quiz',
     'card.21.guide': 'Guide · types',
     'card.21.short': 'Start with talk style',
+    'card.22.kicker': 'NO.22 · TAX DOCS',
+    'card.22.title': 'Year-end Tax Docs (Korean)',
+    'card.22.desc': 'Tap your situation to see which year-end tax papers the simplified service may miss, where to get them and when. Korean only.',
+    'card.22.tag1': 'No input',
+    'card.22.tag2': 'Academy rules',
+    'card.22.tag3': 'Doc list',
+    'card.22.cta': 'Check docs',
+    'card.22.guide': 'Guide (Korean)',
+    'card.22.short': 'Start with grade',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',
