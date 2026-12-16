@@ -185,6 +185,15 @@
     background: var(--mint); box-shadow: 0 0 12px rgba(56, 242, 199, .5); }
   .gm-env--back { position: absolute; transform: translate(26px, -14px) rotate(8deg); opacity: .35; }
   .gm-stack { position: relative; width: 140px; height: 96px; display: flex; align-items: center; justify-content: center; }
+  /* v1.14.0 — NO.22 yearend-docs artwork: a paper list with two
+     ticked rows and one open row (CSS only). */
+  .card-art--yd { display: flex; align-items: center; justify-content: center; padding: 0 24px; }
+  .yd-paper { display: flex; flex-direction: column; gap: 9px; width: 118px; padding: 14px 12px; border-radius: 8px;
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); transform: rotate(-3deg); }
+  .yd-row { display: flex; align-items: center; gap: 8px; }
+  .yd-row b { flex: none; width: 13px; height: 13px; border-radius: 3px; border: 1.5px solid rgba(255, 255, 255, .3); }
+  .yd-row i { display: block; height: 6px; flex: 1; border-radius: 3px; background: rgba(255, 255, 255, .18); }
+  .yd-row--on b { border-color: var(--mint); background: var(--mint); box-shadow: 0 0 10px rgba(56, 242, 199, .45); }
   /* v1.15.0 — NO.23 split-bill artwork (Monomint.Tools): a bill cut into three
      shares (one picked) beside a round divide badge (CSS only). */
   .card-art--sb { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 24px; }
@@ -732,6 +741,39 @@
       </div>
     </div>
     <!--/MM:CARD:17-mind-tests-->
+    <!--MM:CARD:18-yearend-docs-->
+    <div class="card card--live">
+      <a class="card-main" href="apps/18-yearend-docs/" data-app-id="18-yearend-docs">
+        <div class="card-art card-art--yd" aria-hidden="true">
+          <span class="yd-paper">
+            <span class="yd-row yd-row--on"><b></b><i></i></span>
+            <span class="yd-row yd-row--on"><b></b><i></i></span>
+            <span class="yd-row"><b></b><i></i></span>
+          </span>
+        </div>
+        <div class="card-body">
+          <p class="kicker"><span class="dot"></span><span data-i18n="card.22.kicker">NO.22 · TAX DOCS</span></p>
+          <h2 data-i18n="card.22.title">연말정산 서류 챙김이</h2>
+          <p class="desc" data-i18n="card.22.desc">간소화에 빠지기 쉬운 서류와 발급처·기한을 버튼만 눌러 확인해요. 초1·2 예체능 학원비 조건도 알려 드려요.</p>
+          <div class="tags">
+            <span data-i18n="card.22.tag1">입력 없음</span><span data-i18n="card.22.tag2">학원비 조건</span><span data-i18n="card.22.tag3">서류 목록</span>
+          </div>
+          <span class="cta"><span id="cta22" data-i18n="card.22.cta">서류 챙기기</span> <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div class="card-aux">
+        <a class="card-guide mm-btn mm-btn--ghost mm-btn--chip" href="apps/18-yearend-docs/guide.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.6-.9 5-.9 7.5.6v13c-2.5-1.5-4.9-1.5-7.5-.6zM19.5 5.2c-2.6-.9-5-.9-7.5.6v13c2.5-1.5 4.9-1.5 7.5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="card.22.guide">가이드·공제 조건</span>
+        </a>
+        <a class="card-daily" href="apps/18-yearend-docs/">
+          <span data-i18n="card.22.short">아이 학년부터</span> <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+    <!--/MM:CARD:18-yearend-docs-->
 
     <!--MM:CARD:split-bill-->
     <div class="card card--live">
