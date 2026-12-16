@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="스레드, 인스타그램, 유튜브, 네이버·티스토리 블로그 글을 올리기 전에 제목·첫 줄·본문·해시태그를 넣으면 100점 참고 점수와 고칠 점, 다른 제목·첫 문장 3개가 바로 나와요. 공식 한도는 출처와 함께 표시. 무료·서버 없음·입력한 글은 밖으로 보내지 않음.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="SNS 글 점검기 — 올리기 전에 한 번 점검 · MonoMint">
+<meta property="og:description" content="스레드·인스타·유튜브·블로그 글의 첫 줄, 댓글 유도, 링크, 읽기 쉬운 정도, 키워드 양을 100점으로 점검하고 고칠 점을 알려 줘요. 무료·서버 없음.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/16-post-precheck/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SNS 글 점검기 · MonoMint">
+<meta name="twitter:description" content="올리기 전에 첫 줄·해시태그·링크를 100점으로 점검. 무료·서버 없음.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<title>SNS 글 점검기 — 스레드·인스타·유튜브·블로그 올리기 전 제목·첫 줄·해시태그 점검 | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/16-post-precheck/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://monomint-lab.github.io/Monomint.Services/apps/16-post-precheck/#app",
+      "name": "SNS 글 점검기",
+      "alternateName": "Post Pre-check",
+      "url": "https://monomint-lab.github.io/Monomint.Services/apps/16-post-precheck/",
+      "description": "스레드·인스타그램·유튜브·블로그 글을 올리기 전에 첫 줄, 댓글 유도, 외부 링크, 읽기 쉬운 정도, 키워드 양을 100점 참고 점수로 점검하는 무료 도구. 입력한 글은 브라우저 밖으로 보내지 않습니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any web browser (mobile or desktop)",
+      "softwareVersion": "1.0.0",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonoMint",
+        "url": "https://monomint-lab.github.io/Monomint.Services/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MonoMint",
+          "item": "https://monomint-lab.github.io/Monomint.Services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SNS 글 점검기",
+          "item": "https://monomint-lab.github.io/Monomint.Services/apps/16-post-precheck/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 넣은 글·채널·점수는 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로" data-i18n-aria-label="brand.aria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.20 · POST</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<main id="main">
+  <section>
+    <p class="eyebrow" data-i18n="eyebrow">POST PRE-CHECK · SNS 글 점검기</p>
+    <h1 class="mm-h1" data-i18n-html="h1">올리기 전에<br><span>한 번 점검</span></h1>
+    <p class="lede mm-body" data-i18n-html="lede">채널을 고르고 글을 넣으면 <b>첫 줄, 댓글 유도, 링크, 읽기 쉬운 정도, 키워드 양</b>을 바로 채점하고 고칠 점을 알려 드려요. 노출이나 클릭이 늘어난다고 약속하지는 않아요.</p>
+    <ul class="facts">
+      <li data-i18n="fact.ch">스레드·인스타·유튜브·블로그</li>
+      <li data-i18n="fact.score">5항목 100점</li>
+      <li data-i18n="fact.alt">다른 첫 문장 3개</li>
+      <li data-i18n="fact.free">무료 · 글은 밖으로 안 나감</li>
+    </ul>
+  </section>
+
+  <section class="card" id="inputs" aria-label="입력" data-i18n-aria-label="in.aria">
+    <h2 class="mm-h2 sec-title" data-i18n="in.title">어디에 올릴 글인가요</h2>
+    <div class="chs" role="group" aria-label="채널" data-i18n-aria-label="in.chAria">
+      <button type="button" data-ch="threads" aria-pressed="true" data-i18n="ch.threads">스레드</button>
+      <button type="button" data-ch="instagram" aria-pressed="false" data-i18n="ch.instagram">인스타그램</button>
+      <button type="button" data-ch="youtube" aria-pressed="false" data-i18n="ch.youtube">유튜브</button>
+      <button type="button" data-ch="blog" aria-pressed="false" data-i18n="ch.blog">블로그 (네이버·티스토리)</button>
+    </div>
+    <div class="fields">
+      <div class="field" id="titleRow" hidden>
+        <label class="lbl" for="titleIn" data-i18n="in.titleLbl">제목</label>
+        <input class="input" id="titleIn" type="text" autocomplete="off" spellcheck="false" placeholder="예: 처음 스마트스토어 열 때 몰랐던 3가지" data-i18n-placeholder="in.titlePh">
+        <p class="cnt" id="titleCnt" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="bodyIn" id="bodyLbl" data-i18n="in.body.threads">본문</label>
+        <textarea class="input area" id="bodyIn" rows="7" autocomplete="off" spellcheck="false" placeholder="올릴 글을 그대로 붙여 넣으세요. 첫 줄이 가장 먼저 보이는 문장으로 채점돼요." data-i18n-placeholder="in.bodyPh"></textarea>
+        <p class="cnt" id="bodyCnt" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="tagsIn" data-i18n="in.tags">해시태그</label>
+        <input class="input" id="tagsIn" type="text" autocomplete="off" spellcheck="false" placeholder="#태그 #태그 (쉼표나 띄어쓰기로 구분)" data-i18n-placeholder="in.tagsPh">
+        <p class="cnt" id="tagsCnt" aria-live="polite"></p>
+        <p class="help" data-i18n="in.tagsHelp">본문과 제목에 쓴 #태그도 함께 셉니다.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="topicIn" data-i18n="in.topic">주제 (선택)</label>
+        <input class="input" id="topicIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="예: 가계부" data-i18n-placeholder="in.topicPh">
+        <p class="help" data-i18n="in.topicHelp">아래 다른 문장 3개에만 넣어요. 비우면 첫 번째 해시태그를 씁니다. 점수에는 영향이 없어요.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-sm" type="button" id="exampleBtn" data-i18n="in.example">예시 넣기</button>
+      <button class="btn-sm" type="button" id="clearBtn" data-i18n="in.clear">지우기</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-label="점검 결과" data-i18n-aria-label="out.aria">
+    <p class="out-label" data-i18n="out.label">참고 점수</p>
+    <p class="out-num" aria-live="polite"><span id="outTotal">–</span> <small data-i18n="out.unit">/ 100</small></p>
+    <p class="out-band" id="outDisclaimer" data-i18n="out.disclaimer">참고용 점수이며 플랫폼 공식 점수가 아닙니다</p>
+    <p class="out-empty" id="outEmpty" data-i18n="out.empty">제목이나 본문을 넣으면 바로 점수가 나와요.</p>
+    <div id="outBody" hidden>
+      <ul class="items" id="items" aria-label="항목별 점수" data-i18n-aria-label="out.itemsAria"></ul>
+
+      <h3 class="sub-h" data-i18n="fix.title">고칠 점</h3>
+      <ul class="fixes" id="fixes"></ul>
+
+      <div id="notesBox" hidden>
+        <h3 class="sub-h" data-i18n="note.title">참고 안내 (감점하지 않아요)</h3>
+        <ul class="fixes fixes--note" id="notes"></ul>
+      </div>
+
+      <h3 class="sub-h" id="altTitle" data-i18n="alt.titleL">다른 첫 문장 3개</h3>
+      <p class="sec-lede" data-i18n="alt.lede">정해진 문장 틀에 주제(주제 칸, 없으면 첫 번째 해시태그)를 넣어 만든 예시예요. 내 글에 맞게 고쳐 쓰세요.</p>
+      <p class="help alt-hint" id="altHint" data-i18n="alt.hint" hidden>주제를 적으면 글에 더 잘 맞는 문장이 나와요.</p>
+      <ol class="alts" id="alts"></ol>
+
+      <div class="btn-row">
+        <button class="mm-btn" type="button" id="copyBtn" data-i18n="copy.btn">결과 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" aria-label="함께 쓰는 무료 도구" data-i18n-aria-label="info.aria">
+    <h2 class="info-h" data-i18n="info.title">MonoMint의 다른 무료 도구</h2>
+    <div class="tool-grid">
+      <a class="tool-card mm-card" href="../05-prompt-builder/">
+        <b data-i18n="info.prompt">AI 프롬프트 조립기</b>
+        <span data-i18n="info.promptDesc">글 초안을 AI에게 부탁할 때 쓸 프롬프트를 다섯 칸만 채워 만들어요.</span>
+      </a>
+      <a class="tool-card mm-card" href="../13-card-video-maker/">
+        <b data-i18n="info.video">카드 영상 메이커</b>
+        <span data-i18n="info.videoDesc">점검한 글을 몇 장의 카드로 나눠 릴스·쇼츠용 세로 영상으로 만들어요.</span>
+      </a>
+    </div>
+    <p class="info-more"><a class="btn-sm" href="../../" data-i18n="info.portal">도구 모두 보기</a></p>
+  </section>
+
+  <details class="card crit" id="criteria">
+    <summary class="crit-sum" data-i18n="crit.title">채점 기준과 출처 (12-16 확인)</summary>
+    <p class="sec-lede" data-i18n="crit.lede">공식 문서에서 확인한 숫자만 ‘공식’으로 감점해요. 원문을 찾지 못한 기준은 ‘미확인’으로 안내만 하고, 공식 기준이 없는 부분은 ‘가정’이라고 적었어요.</p>
+    <ul class="crit-list">
+      <li data-i18n-html="crit.th"><b>스레드</b> — 본문 500자(이모지는 바이트 수), 주제 태그 1개·1~50자, 링크 5개를 넘으면 게시 실패 · <a href="https://developers.facebook.com/documentation/threads/posts" target="_blank" rel="noopener">공식: Meta Threads Posts</a> (개발자 API 기준, 앱 화면 동작은 미확인)</li>
+      <li data-i18n-html="crit.ig"><b>인스타그램</b> — 클릭베이트와 참여 유도 글은 추천에서 빠질 수 있음 · <a href="https://help.instagram.com/313829416281232" target="_blank" rel="noopener">공식: 인스타그램 추천 가이드라인</a>. 해시태그 5개 한도·캡션 글자 한도·캡션 링크 동작은 미확인(감점 없음).</li>
+      <li data-i18n-html="crit.yt"><b>유튜브</b> — 제목 100자, 설명 5,000자 · <a href="https://support.google.com/youtube/answer/57404" target="_blank" rel="noopener">공식: 동영상 설정</a>. 해시태그 60개를 넘으면 모두 무시, 최대 3개가 제목 옆에 보임 · <a href="https://support.google.com/youtube/answer/6390658" target="_blank" rel="noopener">공식: 해시태그</a>. 검색 결과에서 제목이 잘리는 위치는 미확인.</li>
+      <li data-i18n-html="crit.blog"><b>네이버 블로그</b> — 같은 검색어 억지 반복 안내는 공식 원문 미확인(감점 없음). <b>티스토리</b> — 공식 기준 미확인.</li>
+      <li data-i18n-html="crit.assumed"><b>가정</b> — 첫 줄 8~40자·인사로 시작하지 않기·숫자나 질문 같은 단서, 자연스러운 질문 1개, 링크 3개 미만·첫 줄 링크 없음·단축 주소 없음, 문장 평균 60자·최대 100자·문단 250자, 해시태그 1개 이상·본문과 맞는 태그. 플랫폼 공식 기준이 아닌 우리 기준이에요.</li>
+    </ul>
+  </details>
+
+  <aside class="notes">
+    <h2 data-i18n="notes.title">먼저 읽어 주세요</h2>
+    <ul>
+      <li data-i18n="notes.1">참고용 점수예요. 플랫폼의 공식 점수나 순위가 아니고, 노출·조회·클릭이 늘어난다고 약속하지 않아요.</li>
+      <li data-i18n="notes.2">‘공식’ 표시는 출처 링크의 문서를 12-16에 확인한 것이에요. 플랫폼이 바꿀 수 있으니 올리기 전에 원문을 한 번 더 보세요.</li>
+      <li data-i18n="notes.3">넣은 글은 이 화면 안에서만 계산하고 저장하거나 어디로도 보내지 않아요.</li>
+    </ul>
+  </aside>
+</main>
+<footer class="mm-foot">
+  <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · SNS 글 점검기 v1.0.0 · 참고용 점수</p>
+  <p class="mm-foot-links">
+    <a href="guide.html" data-i18n="foot.guide">가이드</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html" data-i18n="foot.privacy">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html" data-i18n="foot.terms">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../" data-i18n="foot.portal">포털</a>
+  </p>
+</footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="i18n.js?v=1.0.0"></script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script src="score.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
