@@ -2239,7 +2239,7 @@ def run(live=False):
             g = lambda k: pp.get(k) or {}
             from urllib.parse import urlparse
             own_host = urlparse(base).hostname
-            google_re = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality)\.[a-z.]+$|\.google$")
+            google_re = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality|withgoogle)\.[a-z.]+$|\.google$")
             pp_hosts = sorted(set(urlparse(u).hostname or "" for u, _d in pp_reqs if u.startswith("http")))
             pp_foreign = [h for h in pp_hosts if h != own_host and not google_re.search(h)]
             pp_leak = [u[:80] for u, d in pp_reqs if pp_mark in u or pp_mark in d]
@@ -2360,7 +2360,7 @@ def run(live=False):
             m_ = lambda k: mt.get(k) or {}
             from urllib.parse import urlparse
             mt_host = urlparse(base).hostname
-            mt_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality)\.[a-z.]+$|\.google$")
+            mt_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality|withgoogle)\.[a-z.]+$|\.google$")
             mt_hosts = sorted(set(urlparse(u).hostname or "" for u in mt_reqs if u.startswith("http")))
             mt_foreign = [h for h in mt_hosts if h != mt_host and not mt_google.search(h)]
             mt_claim = re.compile(r"MBTI|16\s*personalit|애니어그램|에니어그램|enneagram|과학적|scientific|정확히|정확한|정확도", re.I)
@@ -2448,7 +2448,7 @@ def run(live=False):
             y_ = lambda k: yd.get(k) or {}
             from urllib.parse import urlparse
             yd_host = urlparse(base).hostname
-            yd_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality)\.[a-z.]+$|\.google$")
+            yd_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality|withgoogle)\.[a-z.]+$|\.google$")
             yd_hosts = sorted(set(urlparse(u).hostname or "" for u in yd_reqs if u.startswith("http")))
             yd_foreign = [h for h in yd_hosts if h != yd_host and not yd_google.search(h)]
             yd_money = [m for m in re.findall(r"\d[\d,.]*\s*(?:만\s*|천\s*|억\s*)?원", yd.get("text") or "") if m.replace(" ", "") != "300만원"]
