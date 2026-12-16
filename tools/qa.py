@@ -2095,6 +2095,7 @@ def run(live=False):
                 pp["cleared"] = page.evaluate(JS_PP_READ)
                 page.locator("#bodyIn").fill(pp_mark + " 처음 3가지\n어떠세요?")
                 page.locator("#tagsIn").fill("#" + pp_mark)
+                page.locator("#topicIn").fill(pp_mark + "주제")
                 page.wait_for_timeout(150)
                 pp["typed"] = page.evaluate(JS_PP_READ)
                 page.locator("#copyBtn").click()

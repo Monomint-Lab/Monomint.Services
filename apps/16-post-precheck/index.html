@@ -147,6 +147,11 @@
         <p class="cnt" id="tagsCnt" aria-live="polite"></p>
         <p class="help" data-i18n="in.tagsHelp">본문과 제목에 쓴 #태그도 함께 셉니다.</p>
       </div>
+      <div class="field">
+        <label class="lbl" for="topicIn" data-i18n="in.topic">주제 (선택)</label>
+        <input class="input" id="topicIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="예: 가계부" data-i18n-placeholder="in.topicPh">
+        <p class="help" data-i18n="in.topicHelp">아래 다른 문장 3개에만 넣어요. 비우면 첫 번째 해시태그를 씁니다. 점수에는 영향이 없어요.</p>
+      </div>
     </div>
     <div class="btn-row">
       <button class="btn-sm" type="button" id="exampleBtn" data-i18n="in.example">예시 넣기</button>
@@ -171,7 +176,8 @@
       </div>
 
       <h3 class="sub-h" id="altTitle" data-i18n="alt.titleL">다른 첫 문장 3개</h3>
-      <p class="sec-lede" data-i18n="alt.lede">정해진 문장 틀에 글의 주제어를 넣어 만든 예시예요. 내 글에 맞게 고쳐 쓰세요.</p>
+      <p class="sec-lede" data-i18n="alt.lede">정해진 문장 틀에 주제(주제 칸, 없으면 첫 번째 해시태그)를 넣어 만든 예시예요. 내 글에 맞게 고쳐 쓰세요.</p>
+      <p class="help alt-hint" id="altHint" data-i18n="alt.hint" hidden>주제를 적으면 글에 더 잘 맞는 문장이 나와요.</p>
       <ol class="alts" id="alts"></ol>
 
       <div class="btn-row">

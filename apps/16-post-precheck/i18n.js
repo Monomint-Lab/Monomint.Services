@@ -37,6 +37,9 @@ window.MM_I18N = {
     'in.tags': '해시태그',
     'in.tagsPh': '#태그 #태그 (쉼표나 띄어쓰기로 구분)',
     'in.tagsHelp': '본문과 제목에 쓴 #태그도 함께 셉니다.',
+    'in.topic': '주제 (선택)',
+    'in.topicPh': '예: 가계부',
+    'in.topicHelp': '아래 다른 문장 3개에만 넣어요. 비우면 첫 번째 해시태그를 씁니다. 점수에는 영향이 없어요.',
     'in.example': '예시 넣기',
     'in.clear': '지우기',
 
@@ -101,7 +104,8 @@ window.MM_I18N = {
 
     'alt.titleT': '다른 제목 3개',
     'alt.titleL': '다른 첫 문장 3개',
-    'alt.lede': '정해진 문장 틀에 글의 주제어를 넣어 만든 예시예요. 내 글에 맞게 고쳐 쓰세요.',
+    'alt.lede': '정해진 문장 틀에 주제(주제 칸, 없으면 첫 번째 해시태그)를 넣어 만든 예시예요. 내 글에 맞게 고쳐 쓰세요.',
+    'alt.hint': '주제를 적으면 글에 더 잘 맞는 문장이 나와요.',
     'alt.copy': '복사',
 
     'copy.btn': '결과 복사',
@@ -190,6 +194,9 @@ window.MM_I18N = {
     'in.tags': 'Hashtags',
     'in.tagsPh': '#tag #tag (comma or space)',
     'in.tagsHelp': '#tags in the title and post are counted too.',
+    'in.topic': 'Topic (optional)',
+    'in.topicPh': 'e.g. budgeting',
+    'in.topicHelp': 'Used only in the 3 lines below. Left empty, the first hashtag is used. It does not change the score.',
     'in.example': 'Fill an example',
     'in.clear': 'Clear',
 
@@ -254,7 +261,8 @@ window.MM_I18N = {
 
     'alt.titleT': '3 other titles',
     'alt.titleL': '3 other opening lines',
-    'alt.lede': 'Fixed sentence frames filled with your topic word. Edit them to fit your post.',
+    'alt.lede': 'Fixed sentence frames filled with your topic (the topic box, else the first hashtag). Edit them to fit your post.',
+    'alt.hint': 'Add a topic and the lines will fit your post better.',
     'alt.copy': 'Copy',
 
     'copy.btn': 'Copy the result',

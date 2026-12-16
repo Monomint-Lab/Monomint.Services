@@ -243,69 +243,102 @@
     };
   }
 
-  /* ---------- three rewrites from fixed sentence frames (no AI) ---------- */
+  /* ---------- three rewrites from fixed sentence frames (no AI) ----------
+     The topic comes only from what the person typed: the 주제 (선택) box
+     first, then the first hashtag. The post itself is never read for a
+     topic: guessing a word from a sentence picks "30분" or "퇴근하고".
+     With no topic the frames have no topic slot at all, so every line
+     still reads as a whole sentence. Each channel has its own three. */
   var FRAMES = {
     ko: {
-      title: ['{t}, 처음이라면 꼭 알아 둘 3가지', '{t} 하기 전에 제가 놓쳤던 것들', '{t}, 왜 생각만큼 잘 안 될까?'],
-      line:  ['{t} 해 보고 알게 된 것 3가지', '{t}, 여러분은 어떻게 하고 계세요?', '{t} 전에 이것부터 확인해 보세요']
+      threads:   ['{t}{이/가} 생각보다 어려웠던 이유 3가지', '{t}, 여러분은 어떻게 하고 계세요?', '{t}{을/를} 시작하기 전에 알았으면 좋았을 것'],
+      instagram: ['{t}{을/를} 시작하는 분께 드리는 3가지 팁', '{t}, 제가 직접 해 보고 정리했어요', '{t}{은/는} 이 순서로 하면 덜 헤매요'],
+      youtube:   ['{t}, 처음이라면 꼭 알아야 할 3가지', '{t}{이/가} 생각만큼 잘 안 되는 이유', '{t} 일주일 기록, 솔직한 후기'],
+      blog:      ['{t} 처음 시작할 때 확인할 3가지 정리', '{t}{을/를} 꾸준히 이어 가는 방법과 순서', '{t}{이/가} 어렵게 느껴질 때 보는 체크리스트']
     },
     en: {
-      title: ['{t}: 3 things to know before you start', 'What I missed before trying {t}', 'Why {t} is harder than it looks'],
-      line:  ['3 things I learned from {t}', 'How do you handle {t}?', 'Check this before {t}']
+      threads:   ['3 things I learned about {t} the hard way', 'How do you handle {t}?', 'What I wish I had known before starting {t}'],
+      instagram: ['3 tips for anyone starting {t}', 'I tried {t} myself and wrote it all down', 'Do {t} in this order and save time'],
+      youtube:   ['{t}: 3 things to know before you start', 'Why {t} is harder than it looks', 'I tried {t} for a week: an honest review'],
+      blog:      ['{t} for beginners: 3 things to check first', 'How to keep up with {t}, step by step', 'A checklist for when {t} feels hard']
     }
   };
-  /* Frames with no topic word, used when the post gives no usable one. */
+  /* The same three lines with no topic: used when the topic box and the
+     hashtags are both empty. */
   var PLAIN = {
     ko: {
-      title: ['처음이라면 꼭 알아 둘 3가지', '시작하기 전에 제가 놓쳤던 것들', '생각만큼 잘 안 될 때 확인할 것'],
-      line:  ['직접 해 보고 알게 된 것 3가지', '여러분은 이럴 때 어떻게 하세요?', '시작하기 전에 이것부터 확인해 보세요']
+      threads:   ['해 보고 나서야 알게 된 것 3가지', '여러분은 이럴 때 어떻게 하세요?', '시작하기 전에 알았으면 좋았을 것'],
+      instagram: ['처음 하는 분께 드리는 3가지 팁', '제가 직접 해 보고 정리했어요', '이 순서로 하면 덜 헤매요'],
+      youtube:   ['처음이라면 꼭 알아야 할 3가지', '생각만큼 잘 안 될 때 확인할 것', '일주일 해 본 솔직한 후기'],
+      blog:      ['처음 시작할 때 확인할 3가지 정리', '꾸준히 이어 가는 방법과 순서', '어렵게 느껴질 때 보는 체크리스트']
     },
     en: {
-      title: ['3 things to know before you start', 'What I missed when I first tried this', 'Why this is harder than it looks'],
-      line:  ['3 things I learned by trying it', 'How do you handle this?', 'Check this before you start']
+      threads:   ['3 things I only learned by doing it', 'How do you handle this?', 'What I wish I had known before starting'],
+      instagram: ['3 tips for anyone just starting out', 'I tried it myself and wrote it all down', 'Do it in this order and save time'],
+      youtube:   ['3 things to know before you start', 'Why this is harder than it looks', 'I tried it for a week: an honest review'],
+      blog:      ['For beginners: 3 things to check first', 'How to keep it up, step by step', 'A checklist for when it feels hard']
     }
   };
-  /* A Korean word ending in a particle (조사) or a verb ending (어미) is
-     not a topic word: "도시락을", "퇴근하고", "봤어요". We skip such words
-     rather than cut the ending off, because cutting by rule guesses wrong
-     (퇴근하고 → 퇴근하). Some nouns end in the same letters (고양이) and are
-     skipped too; the plain frames are the safe fallback. */
-  var KO_TAIL_RE = /(?:은|는|이|가|을|를|의|에|도|로|와|과|만|랑|께|서|고|면|며|게|지|죠|네|다|요|니다|까|데|던|든|해|했|한|할|된|될|는데|지만|에서|으로|부터|까지|한테|처럼|보다|이랑|하고)$/;
-  var KO_STOP = ['오늘', '요즘', '어제', '내일', '진짜', '정말', '너무', '그냥', '항상', '여러분', '우리', '이번', '그리고', '그래서', '하지만', '근데', '안녕하세요'];
-  var EN_STOP = ['the', 'and', 'for', 'you', 'your', 'this', 'that', 'with', 'from', 'what', 'how', 'why', 'when', 'just', 'today', 'have', 'here', 'about', 'my', 'our', 'are', 'was', 'its', "it's", 'got', 'did', 'tried', 'went', 'hello', 'hey'];
 
-  function topicWord(w) {
-    if (/[가-힣]/.test(w)) {
-      if (chars(w).length < 2 || KO_TAIL_RE.test(w)) return false;
-      return KO_STOP.indexOf(w) < 0;
-    }
-    if (/^\d+$/.test(w)) return false;
-    return chars(w).length >= 3 && EN_STOP.indexOf(w.toLowerCase()) < 0;
+  /* Korean particles (조사) follow the last sound of the topic: 가계부를,
+     홈트를, 도시락을. A Hangul ending is read from the syllable; a digit
+     from how it is read (3 삼 → 을, 2 이 → 를; a trailing 0 is 십·백·천·만
+     or 영, all with a final consonant). A Latin letter or anything else
+     can't be read for sure, so that frame falls back to "{topic}, line". */
+  var NUM_FINAL = { '0': 1, '1': 8, '2': 0, '3': 16, '4': 0, '5': 0, '6': 1, '7': 8, '8': 8, '9': 0 };
+  function finalOf(word) {
+    var list = chars(str(word).replace(/[\s)\]}"'”’」』.,!?~]+$/, ''));
+    if (!list.length) return null;
+    var ch = list[list.length - 1], c = ch.codePointAt(0);
+    if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28; // 0 = no final consonant, 8 = ㄹ
+    if (NUM_FINAL.hasOwnProperty(ch)) return NUM_FINAL[ch];
+    return null;
+  }
+  function josa(word, pair) {
+    var f = finalOf(word);
+    if (f === null) return null;
+    var p = pair.split('/');
+    if (pair === '으로/로') return word + (f === 0 || f === 8 ? p[1] : p[0]);
+    return word + (f === 0 ? p[1] : p[0]);
   }
 
-  /* The topic word, or '' when the post gives no usable one. */
-  function topicOf(input, channel) {
-    var tags = uniqueTags(input);
-    if (tags.length) return tags[0].replace(/_/g, ' ');
-    var fl = firstLine(input, channel).replace(TAG_RE, '').replace(LINK_RE, '');
-    var words = fl.split(/\s+/).map(function (w) {
-      return w.replace(/[^\p{L}\p{N}]/gu, '');
-    }).filter(Boolean);
-    for (var i = 0; i < words.length; i++) {
-      if (topicWord(words[i])) return chars(words[i]).slice(0, 20).join('');
-    }
-    return '';
+  /* The topic from the box, cleaned: no leading #, no extra spaces, no
+     trailing punctuation, at most 20 characters. */
+  function cleanTopic(s) {
+    var t = str(s).replace(/^[\s#]+/, '').replace(/_/g, ' ').replace(/\s+/g, ' ')
+      .replace(/[\s.,!?~·:;"'“”‘’()[\]{}<>]+$/, '').trim();
+    return chars(t).slice(0, 20).join('').trim();
+  }
+
+  /* The topic word: the 주제 box, then the first hashtag, else ''. */
+  function topicOf(input) {
+    input = input || {};
+    var typed = cleanTopic(input.topic);
+    if (typed) return typed;
+    var tags = uniqueTags({ title: str(input.title), body: str(input.body), tags: str(input.tags) });
+    return tags.length ? cleanTopic(tags[0]) : '';
+  }
+
+  function fill(frame, t, plainLine) {
+    var ok = true;
+    var s = frame.replace(/\{t\}(?:\{([^}]+)\})?/g, function (_m, pair) {
+      if (!pair) return t;
+      var w = josa(t, pair);
+      if (w === null) { ok = false; return t; }
+      return w;
+    });
+    return ok ? s : t + ', ' + plainLine;
   }
 
   function alternatives(raw, lang) {
     raw = raw || {};
     var channel = CHANNELS[raw.channel] ? raw.channel : 'threads';
     var C = CHANNELS[channel];
-    var input = { title: C.title ? str(raw.title) : '', body: str(raw.body), tags: str(raw.tags) };
-    var t = topicOf(input, channel);
-    var L = (t ? FRAMES : PLAIN)[lang === 'en' ? 'en' : 'ko'];
-    return L[C.title ? 'title' : 'line'].map(function (f) {
-      var s = f.replace('{t}', t);
+    var l = lang === 'en' ? 'en' : 'ko';
+    var t = topicOf({ topic: raw.topic, title: C.title ? str(raw.title) : '', body: str(raw.body), tags: str(raw.tags) });
+    var plain = PLAIN[l][channel];
+    var out = t ? FRAMES[l][channel].map(function (f, i) { return fill(f, t, plain[i]); }) : plain.slice();
+    return out.map(function (s) {
       if (C.titleMax && count(s, channel) > C.titleMax) s = chars(s).slice(0, C.titleMax).join('');
       return s;
     });
@@ -314,7 +347,7 @@
   var api = {
     SRC: SRC, CHANNELS: CHANNELS, ORDER: ORDER, ITEMS: ITEMS, OFFICIAL_ITEMS: OFFICIAL_ITEMS, ASSUMED: A, FRAMES: FRAMES, PLAIN: PLAIN,
     count: count, tagsIn: tagsIn, tagsFromField: tagsFromField, linksIn: linksIn,
-    sentences: sentences, isBait: isBait, topicOf: topicOf,
+    sentences: sentences, isBait: isBait, topicOf: topicOf, josa: josa, cleanTopic: cleanTopic,
     check: check, alternatives: alternatives
   };
   if (root) root.PostScore = api;

@@ -143,36 +143,99 @@ t('three rewrites from fixed frames, with the topic word', function () {
   var a = P.alternatives(withCh(CLEAN, 'threads'), 'ko');
   assert.strictEqual(a.length, 3);
   a.forEach(function (s) { assert.ok(s.indexOf('스마트스토어') >= 0, s); });
-  var yt = P.alternatives({ channel: 'youtube', title: '도시락 일주일', body: '', tags: '' }, 'en');
-  assert.deepStrictEqual(yt, ['도시락: 3 things to know before you start', 'What I missed before trying 도시락', 'Why 도시락 is harder than it looks']);
+  var yt = P.alternatives({ channel: 'youtube', title: '', body: '', tags: '', topic: '도시락' }, 'en');
+  assert.deepStrictEqual(yt, ['도시락: 3 things to know before you start', 'Why 도시락 is harder than it looks', 'I tried 도시락 for a week: an honest review']);
   var empty = P.alternatives({ channel: 'instagram', body: '', tags: '' }, 'ko');
-  assert.deepStrictEqual(empty, P.PLAIN.ko.line);
+  assert.deepStrictEqual(empty, P.PLAIN.ko.instagram);
 });
 
-t('no hashtag: a word with a particle or ending is never the topic word', function () {
-  function topic(body) { return P.topicOf({ title: '', body: body, tags: '' }, 'threads'); }
-  assert.strictEqual(topic('퇴근하고 운동했어요'), '');
-  assert.strictEqual(topic('도시락을 싸 봤어요'), '');
-  assert.strictEqual(topic('요즘 너무 피곤해요'), '');
-  assert.strictEqual(topic('오늘 스마트스토어 열었어요'), '스마트스토어');
-  assert.strictEqual(topic('I tried meal prep this week'), 'meal');
-  // no usable word -> the plain frames, with no stray word glued on
-  var a = P.alternatives({ channel: 'threads', body: '퇴근하고 운동했어요', tags: '' }, 'ko');
-  assert.deepStrictEqual(a, P.PLAIN.ko.line);
-  a.forEach(function (s) { assert.ok(s.indexOf('퇴근하') < 0, s); });
-  var yt = P.alternatives({ channel: 'youtube', title: '퇴근하고 뭐 하세요', body: '', tags: '' }, 'ko');
-  assert.deepStrictEqual(yt, P.PLAIN.ko.title);
-  var en = P.alternatives({ channel: 'threads', body: 'How did you do it?', tags: '' }, 'en');
-  assert.deepStrictEqual(en, P.PLAIN.en.line);
-  // a hashtag still wins over the first line
-  var tagged = P.alternatives({ channel: 'threads', body: '퇴근하고 운동했어요', tags: '#홈트' }, 'ko');
-  tagged.forEach(function (s) { assert.ok(s.indexOf('홈트') >= 0, s); });
+t('the post is never read for a topic: only the topic box, then hashtags', function () {
+  function topic(o) { return P.topicOf({ title: o.title || '', body: o.body || '', tags: o.tags || '', topic: o.topic }); }
+  assert.strictEqual(topic({ body: '퇴근하고 30분, 저는 이걸로 가계부를 끝냅니다.' }), '');
+  assert.strictEqual(topic({ body: '오늘 스마트스토어 열었어요' }), '');
+  assert.strictEqual(topic({ title: '도시락 일주일', body: '' }), '');
+  assert.strictEqual(topic({ body: '글 #홈트', tags: '' }), '홈트');
+  assert.strictEqual(topic({ body: '글', tags: '#홈트 #운동' }), '홈트');
+  assert.strictEqual(topic({ body: '글', tags: '#홈트', topic: '가계부' }), '가계부', 'the box wins over hashtags');
+  assert.strictEqual(topic({ topic: '  #가계부!  ' }), '가계부');
+  assert.strictEqual(topic({ topic: '전세   계약' }), '전세 계약');
+  assert.strictEqual(chars20(topic({ topic: new Array(40).join('가') })), 20);
+  function chars20(s) { return Array.from(s).length; }
+});
+
+t('particles follow the topic: 을/를, 은/는, 이/가', function () {
+  assert.strictEqual(P.josa('가계부', '을/를'), '가계부를');
+  assert.strictEqual(P.josa('도시락', '을/를'), '도시락을');
+  assert.strictEqual(P.josa('가계부', '은/는'), '가계부는');
+  assert.strictEqual(P.josa('도시락', '은/는'), '도시락은');
+  assert.strictEqual(P.josa('가계부', '이/가'), '가계부가');
+  assert.strictEqual(P.josa('홈트', '이/가'), '홈트가');
+  assert.strictEqual(P.josa('운동', '이/가'), '운동이');
+  assert.strictEqual(P.josa('서울', '으로/로'), '서울로');
+  assert.strictEqual(P.josa('3', '을/를'), '3을');
+  assert.strictEqual(P.josa('2', '을/를'), '2를');
+  assert.strictEqual(P.josa('ChatGPT', '을/를'), null);
+  // a Latin ending can't be read for sure: "topic, plain line", no particle guessed
+  var en = P.alternatives({ channel: 'instagram', body: '', tags: '', topic: 'ChatGPT' }, 'ko');
+  assert.deepStrictEqual(en, ['ChatGPT, 처음 하는 분께 드리는 3가지 팁', 'ChatGPT, 제가 직접 해 보고 정리했어요', 'ChatGPT, 이 순서로 하면 덜 헤매요']);
+  var ki = P.alternatives({ channel: 'instagram', body: '', tags: '', topic: '도시락' }, 'ko');
+  assert.deepStrictEqual(ki, ['도시락을 시작하는 분께 드리는 3가지 팁', '도시락, 제가 직접 해 보고 정리했어요', '도시락은 이 순서로 하면 덜 헤매요']);
+});
+
+/* 대표님 예문: no hashtag, on all four channels, with and without a topic. */
+var EX = '퇴근하고 30분, 저는 이걸로 가계부를 끝냅니다.';
+var EXPECT = {
+  ko: {
+    threads: {
+      none: ['해 보고 나서야 알게 된 것 3가지', '여러분은 이럴 때 어떻게 하세요?', '시작하기 전에 알았으면 좋았을 것'],
+      topic: ['가계부가 생각보다 어려웠던 이유 3가지', '가계부, 여러분은 어떻게 하고 계세요?', '가계부를 시작하기 전에 알았으면 좋았을 것']
+    },
+    instagram: {
+      none: ['처음 하는 분께 드리는 3가지 팁', '제가 직접 해 보고 정리했어요', '이 순서로 하면 덜 헤매요'],
+      topic: ['가계부를 시작하는 분께 드리는 3가지 팁', '가계부, 제가 직접 해 보고 정리했어요', '가계부는 이 순서로 하면 덜 헤매요']
+    },
+    youtube: {
+      none: ['처음이라면 꼭 알아야 할 3가지', '생각만큼 잘 안 될 때 확인할 것', '일주일 해 본 솔직한 후기'],
+      topic: ['가계부, 처음이라면 꼭 알아야 할 3가지', '가계부가 생각만큼 잘 안 되는 이유', '가계부 일주일 기록, 솔직한 후기']
+    },
+    blog: {
+      none: ['처음 시작할 때 확인할 3가지 정리', '꾸준히 이어 가는 방법과 순서', '어렵게 느껴질 때 보는 체크리스트'],
+      topic: ['가계부 처음 시작할 때 확인할 3가지 정리', '가계부를 꾸준히 이어 가는 방법과 순서', '가계부가 어렵게 느껴질 때 보는 체크리스트']
+    }
+  }
+};
+P.ORDER.forEach(function (ch) {
+  t('예문 on ' + ch + ': no topic and topic 가계부', function () {
+    var hasTitle = P.CHANNELS[ch].title;
+    var base = { channel: ch, title: hasTitle ? EX : '', body: EX, tags: '' };
+    var none = P.alternatives(base, 'ko');
+    assert.deepStrictEqual(none, EXPECT.ko[ch].none);
+    none.forEach(function (s) { assert.ok(!/30분|퇴근하/.test(s), s); });
+    var withT = {}; for (var k in base) withT[k] = base[k]; withT.topic = '가계부';
+    assert.deepStrictEqual(P.alternatives(withT, 'ko'), EXPECT.ko[ch].topic);
+    // the same post in English: no stray Korean word glued on, topic used as typed
+    var en = P.alternatives(base, 'en');
+    assert.deepStrictEqual(en, P.PLAIN.en[ch]);
+    P.alternatives(withT, 'en').forEach(function (s) { assert.ok(s.indexOf('가계부') >= 0 && s.indexOf('30분') < 0, s); });
+  });
+});
+
+t('every frame set has three lines per channel, KO and EN', function () {
+  ['ko', 'en'].forEach(function (l) {
+    P.ORDER.forEach(function (ch) {
+      assert.strictEqual(P.FRAMES[l][ch].length, 3, l + ch);
+      assert.strictEqual(P.PLAIN[l][ch].length, 3, l + ch);
+      P.PLAIN[l][ch].forEach(function (s) { assert.ok(s.indexOf('{') < 0, s); });
+    });
+  });
 });
 
 t('no frame or fix line promises reach, views or clicks', function () {
   var bad = /노출\s*(?:증가|보장|폭발)|조회수\s*(?:폭발|보장|늘)|떡상|guarantee|go viral|more views/i;
   ['ko', 'en'].forEach(function (l) {
-    P.FRAMES[l].title.concat(P.FRAMES[l].line, P.PLAIN[l].title, P.PLAIN[l].line).forEach(function (f) { assert.ok(!bad.test(f), f); });
+    P.ORDER.forEach(function (ch) {
+      P.FRAMES[l][ch].concat(P.PLAIN[l][ch]).forEach(function (f) { assert.ok(!bad.test(f), f); });
+    });
   });
 });
 

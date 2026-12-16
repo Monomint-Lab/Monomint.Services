@@ -1,7 +1,8 @@
 /* MonoMint · SNS 글 점검기 (Post Pre-check) — screen (v1.0.0)
    Reads the channel, title, post and tags, runs score.js on every input and
    writes the score, the five items, one fix per deduction, the notes and
-   three rewrites. Nothing is stored and the text never leaves the page;
+   three rewrites (topic: the optional 주제 box, else the first hashtag).
+   Nothing is stored and the text never leaves the page;
    GA4 gets only the event names pp_score and pp_copy with app_id. */
 (function () {
   'use strict';
@@ -28,7 +29,7 @@
   var scored = false;
 
   function input() {
-    return { channel: st.channel, title: $('titleIn').value, body: $('bodyIn').value, tags: $('tagsIn').value };
+    return { channel: st.channel, title: $('titleIn').value, body: $('bodyIn').value, tags: $('tagsIn').value, topic: $('topicIn').value };
   }
 
   /* ---------- counters ---------- */
@@ -111,6 +112,8 @@
     }).join('');
 
     lastAlts = P.alternatives(inp, I.lang);
+    var hasTitle = P.CHANNELS[st.channel].title;
+    $('altHint').hidden = !!P.topicOf({ topic: inp.topic, title: hasTitle ? inp.title : '', body: inp.body, tags: inp.tags });
     $('alts').innerHTML = lastAlts.map(function (a, i) {
       return '<li><p>' + esc(a) + '</p><button class="btn-sm" type="button" data-alt="' + i + '">' + esc(t('alt.copy')) + '</button></li>';
     }).join('');
@@ -177,6 +180,7 @@
     $('titleIn').value = '';
     $('bodyIn').value = '';
     $('tagsIn').value = '';
+    $('topicIn').value = '';
     change();
   }
 
@@ -184,7 +188,7 @@
     all('.chs button').forEach(function (b) {
       b.addEventListener('click', function () { st.channel = b.getAttribute('data-ch'); change(); });
     });
-    ['titleIn', 'bodyIn', 'tagsIn'].forEach(function (id) { $(id).addEventListener('input', change); });
+    ['titleIn', 'bodyIn', 'tagsIn', 'topicIn'].forEach(function (id) { $(id).addEventListener('input', change); });
     $('exampleBtn').addEventListener('click', example);
     $('clearBtn').addEventListener('click', clear);
     $('copyBtn').addEventListener('click', function () { copy(resultText()); });
