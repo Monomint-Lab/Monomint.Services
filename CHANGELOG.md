@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+### 2026-12-16 — 포털 v1.15.0 · NO.23 N빵 정산 계산기 카드 (Monomint.Tools 연결)
+
+노션 `뮤즈 작업 기록` 1216-8(여왕2), 대표님 직접 지시. N빵 정산 계산기는 Monomint.Tools 저장소에 있으므로(Tools PR 10 머지·배포 뒤 실제 주소 열림 확인), 이 저장소에는 포털 카드만 더합니다. 앱 파일·sitemap·privacy는 바뀌지 않습니다. 번호 NO.22와 포털 v1.14.0은 열린 PR 30(연말정산 서류 챙김이)이 쓰고 있어 NO.23·v1.15.0을 씁니다.
+
+#### Added
+- **포털 카드 NO.23 「N빵 정산 계산기」** — 카드·가이드·바로가기 모두 `https://monomint-lab.github.io/Monomint.Tools/split-bill/`(가이드는 `guide.html`)로 같은 탭에서 엽니다. 카드 그림은 CSS만(세 칸으로 나눈 영수증과 ÷ 배지). `i18n.js`에 카드 문구 KO/EN.
+- `tools/qa.py`: 포털에 N빵 카드(본 링크·가이드, 새 탭 아님)가 있는지 점검, 카드 수 기대값 16, 포털 pill v1.15.0.
+
 ### 2026-12-16 — 생활누수진단기 앱인토스 묶음 v0.2.1 (`appsintoss/monomint-leak-check`)
 
 대표님 직접 지시(PR 24 검토에서 찾은 고칠 곳 1~4). 원본 `apps/11-life-leak-quiz`와 웹 화면은 그대로이고, 앱인토스 사본(`scripts/make-web.mjs`가 만드는 `dist/`·`.ait`)만 바뀝니다. 새 라이브러리 없음.

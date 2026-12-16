@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.13.0"},
+    {"path": "", "label": "/", "pill": "v1.15.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.7"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.7"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.0"},
@@ -491,6 +491,16 @@ JS_LIVE21 = r"""
   const a = document.querySelector('a.card-main[href="apps/17-mind-tests/"]');
   const g = document.querySelector('a.card-guide[href="apps/17-mind-tests/guide.html"]');
   return a && g ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.23 lives in Monomint.Tools, so its card links out to that site.
+JS_LIVE23 = r"""
+() => {
+  const u = 'https://monomint-lab.github.io/Monomint.Tools/split-bill/';
+  const a = document.querySelector('a.card-main[href="' + u + '"]');
+  const g = document.querySelector('a.card-guide[href="' + u + 'guide.html"]');
+  return a && g && !a.target && !g.target ? a.getAttribute('href') : null;
 }
 """
 
@@ -978,6 +988,7 @@ def run(live=False):
             live19 = None
             live20 = None
             live21 = None
+            live23 = None
             live15 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
@@ -997,6 +1008,7 @@ def run(live=False):
                 live19 = page.evaluate(JS_LIVE19)
                 live20 = page.evaluate(JS_LIVE20)
                 live21 = page.evaluate(JS_LIVE21)
+                live23 = page.evaluate(JS_LIVE23)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -1036,6 +1048,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 16-post-precheck card (main link + guide pill)")
             if not live21:
                 failures.append("PORTAL: no live 17-mind-tests card (main link + guide pill)")
+            if not live23:
+                failures.append("PORTAL: no live split-bill card (Monomint.Tools link + guide pill, same tab)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
@@ -2651,8 +2665,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 15:
-                    failures.append("CARDS %dpx: found %s cards, expected 15" % (width, rec.get("count")))
+                if rec.get("count", 0) < 16:
+                    failures.append("CARDS %dpx: found %s cards, expected 16" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
