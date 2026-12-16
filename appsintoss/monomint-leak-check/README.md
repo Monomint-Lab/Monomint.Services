@@ -40,6 +40,7 @@ npm run build
 | 링크 공유(`navigator.share` → 클립보드) | 공식 기능 있음: `Share.createLink`(intoss:// → 토스 공유 링크) + `Share.sendMessage`(네이티브 공유 시트) | SDK 「Share.createLink」「Share.sendMessage」, 「미니앱 공유 링크」 | **토스 앱 안에서만** 공식 기능으로 공유, 실패하면 클립보드 복사로 대신함 |
 | 유형 이름 "사인부터 하는 호구" | '호구'가 "비속어, 은어" 항목에 걸릴 수 있음 | 비게임 출시 가이드 서비스 이용 동작 | 앱인토스 사본만 "사인부터 하는 직진러"로(화면·설명·공유 문구). 영문은 그대로. 묶음에 '호구'가 남으면 빌드 실패 |
 | 복사 실패 안내 "주소창의 링크를…" | 미니앱엔 주소창이 없음 | — | "복사가 막혔어요. 잠시 뒤 다시 눌러 주세요" / "Copy was blocked. Please tap again in a moment" |
+| 하단 안내 "고른 답은 이 브라우저에만 저장됩니다" / "stay in this browser" | 미니앱은 브라우저가 아님 | — | v0.2.1부터 "이 기기에만 저장됩니다" / "stay on this device". 화면 문구에 브라우저가 남으면 빌드 실패 |
 
 ### 공식 SDK를 번들러 없이 쓰는 방법
 

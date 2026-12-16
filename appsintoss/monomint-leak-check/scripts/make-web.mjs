@@ -14,6 +14,7 @@
 //   7. 문구(앱인토스 사본만) — 유형 이름 "사인부터 하는 직진러", 복사 실패 안내
 //   8. 쓰지 않는 흔적 제거(v0.2.1) — 도구 추천 데이터(TOOLS·PICKS)·CSS, 도구·포털·푸터 링크 사전 키(KO/EN),
 //      "유형별 무료 도구 3개"·"각 도구의 안내" 문구, GA4 주석·track() 함수와 호출
+//  10. 저장 안내 "이 브라우저에만" → "이 기기에만" / "in this browser" → "on this device"(v0.2.1)
 //   9. 결과 문구 복사(텍스트 복사)에는 주소를 넣지 않음(v0.2.1) — 공유 링크는 Share.createLink로만 만들고,
 //      그 링크를 클립보드 글에 넣는 방식은 공식 문서·실기기에서 확인하지 못해 글만 복사합니다
 //
@@ -75,8 +76,13 @@ const NO_TOOLS_TEXT = [
   ['금액·계약·퇴직에 관한 판단은 각 도구의 안내와 전문가 확인을 함께 쓰세요.', '금액·계약·퇴직에 관한 판단은 전문가에게 확인하세요.', 1, 1],
   ['For money, contracts or severance, use each tool’s own notes and check with a professional.', 'For money, contracts or severance, check with a professional.', 0, 1],
 ];
-function noToolsText(text, label, col) {
-  for (const row of NO_TOOLS_TEXT) {
+// 10. 미니앱은 브라우저가 아니므로 저장 안내를 "이 기기"로(v0.2.1). [찾을 글, 바꿀 글, index.html 횟수, i18n.js 횟수]
+const DEVICE_TEXT = [
+  ['고른 답은 이 브라우저에만 저장됩니다.', '고른 답은 이 기기에만 저장됩니다.', 1, 1],
+  ['your answers stay in this browser.', 'your answers stay on this device.', 0, 1],
+];
+function noToolsText(text, label, col, rows = NO_TOOLS_TEXT) {
+  for (const row of rows) {
     const n = text.split(row[0]).length - 1;
     if (n !== row[col]) fail(`${label}: "${row[0].slice(0, 20)}…"가 ${n}번 나왔습니다(${row[col]}번이어야 함).`);
     text = text.split(row[0]).join(row[1]);
@@ -183,6 +189,8 @@ html = once(html, 'linkBtn SDK',
 
 html = renameAll(html, 'index.html');
 html = noToolsText(html, 'index.html', 2);
+html = noToolsText(html, 'index.html', 2, DEVICE_TEXT);
+if (/브라우저/.test(html)) fail('dist/index.html에 화면 문구 "브라우저"가 남았습니다.');
 
 // 쓰지 않는 도구 추천·포털·통계 흔적 — index.html과 i18n.js 둘 다 검사
 const DIST_FORBIDDEN = [
@@ -211,6 +219,8 @@ writeFileSync(join(DIST, 'index.html'), html);
 let dict = renameAll(readFileSync(join(SRC, 'i18n.js'), 'utf8'), 'i18n.js');
 for (const [from, to] of COPY_FAIL) dict = once(dict, 'copyFail', from, to);
 dict = noToolsText(dict, 'i18n.js', 3);
+dict = noToolsText(dict, 'i18n.js', 3, DEVICE_TEXT);
+if (/브라우저|browser/i.test(dict)) fail('dist/i18n.js에 화면 문구 "브라우저/browser"가 남았습니다.');
 {
   const n = (dict.match(UNUSED_KEY) || []).length;
   if (n !== 68) fail(`i18n.js: 지울 사전 키가 ${n}개입니다(68개여야 함). 원본 사전이 바뀌었는지 확인하세요.`);
