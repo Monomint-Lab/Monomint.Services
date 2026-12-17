@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>개인정보처리방침 · 생활누수진단기 (앱인토스)</title>
+<!-- 앱인토스 1호 생활누수진단기 전용 문서(초안). 외부 스크립트·글꼴·이미지·외부 링크 없음.
+     같은 내용을 콘솔 입력칸에 글로 붙여 넣을 수 있도록 표 대신 문장·목록만 씁니다. -->
+<style>
+  :root { --bg: #ffffff; --ink: #191f28; --sub: #4e5968; --line: #e5e8eb; --accent: #087a60; --soft: #f2f8f6; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; line-height: 1.35; margin: 0 0 8px; }
+  h2 { font-size: 19px; line-height: 1.4; margin: 32px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  p, li { margin: 0 0 8px; }
+  ul { padding-left: 22px; margin: 0 0 8px; }
+  .meta { color: var(--sub); margin-bottom: 16px; }
+  .sum { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; margin: 16px 0; border-radius: 4px; }
+  .sum p:last-child { margin: 0; }
+  code { font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f2f4f6; padding: 1px 5px; border-radius: 4px; }
+  .jump { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--accent); font-weight: 600; }
+  .todo { color: #b42318; font-weight: 600; }
+  hr { border: 0; border-top: 2px solid var(--line); margin: 48px 0 24px; }
+</style>
+</head>
+<body>
+<main>
+
+<section lang="ko" id="ko">
+  <h1>생활누수진단기 개인정보처리방침</h1>
+  <p class="meta">앱인토스 미니앱 「생활누수진단기」 전용 · 버전 1.0 · 시행일 <span class="todo">[출시일]</span></p>
+  <a class="jump" href="#en">English below ↓</a>
+
+  <div class="sum">
+    <p><b>한눈에 보기</b></p>
+    <ul>
+      <li>이 미니앱은 이름·전화번호·이메일·토스 계정 정보 같은 <b>개인정보를 수집하지 않습니다.</b></li>
+      <li>고른 답과 화면 상태는 <b>이용자의 기기 안에만</b> 저장되고, 운영자를 포함한 누구에게도 보내지지 않습니다.</li>
+      <li>광고, 접속 통계, 로그인, 운영자 서버가 없습니다.</li>
+    </ul>
+  </div>
+
+  <h2>1. 수집하는 개인정보</h2>
+  <p>「생활누수진단기」(이하 "미니앱")는 회원가입·로그인을 받지 않으며, 운영자가 개인정보를 수집·보관하는 서버나 데이터베이스가 없습니다. 따라서 미니앱이 이용자로부터 수집하는 개인정보는 없습니다.</p>
+  <p>미니앱은 토스 로그인을 사용하지 않으므로, 토스 계정에 연결된 이름·전화번호·이메일 등 어떤 정보도 받지 않습니다.</p>
+
+  <h2>2. 기기 안에만 저장되는 정보</h2>
+  <p>다시 열었을 때 이어서 볼 수 있도록, 아래 정보를 이용자 기기의 저장소(localStorage)에만 저장합니다. 이 정보는 기기 밖으로 나가지 않으며 운영자도 볼 수 없습니다.</p>
+  <ul>
+    <li><code>monomint.lifeleak.v1</code> — 고른 답 다섯 개(문항별 보기 번호), 진행 중인 문항 또는 결과 화면 여부, 화면 언어</li>
+    <li><code>monomint.lang</code> — 이용자가 고른 화면 언어(한국어/English)</li>
+  </ul>
+  <p>이 정보만으로는 이용자가 누구인지 알 수 없습니다. 미니앱 안의 <b>다시 하기</b>를 누르면 고른 답이 지워지고, 미니앱을 삭제하거나 토스 앱의 저장 공간을 비우면 모두 지워집니다.</p>
+
+  <h2>3. 이용자가 직접 누를 때만 일어나는 일</h2>
+  <ul>
+    <li><b>결과 카드 저장</b> — 결과 카드 그림을 이용자의 기기에 저장합니다. 그림은 기기 안에서 만들어지며 운영자에게 보내지지 않습니다.</li>
+    <li><b>텍스트 복사</b> — 결과 문구를 기기의 클립보드에 복사합니다. 이를 위해 클립보드 쓰기 권한만 사용하며, 클립보드 내용을 읽지 않습니다.</li>
+    <li><b>링크 복사</b> — 토스가 제공하는 공유 기능으로 미니앱을 여는 링크를 만들고 공유 창을 엽니다. 이 링크에는 이용자가 고른 답이나 결과가 담기지 않습니다. 누구에게 보낼지는 이용자가 직접 고릅니다.</li>
+  </ul>
+
+  <h2>4. 광고·통계·쿠키</h2>
+  <p>미니앱에는 광고, 접속 통계(분석 도구), 추적 쿠키가 없습니다. 외부 회사로 정보를 보내는 코드가 들어 있지 않습니다. 앞으로 광고나 통계를 넣게 되면, 넣기 전에 이 방침을 먼저 고쳐 알립니다.</p>
+
+  <h2>5. 제3자 제공·처리 위탁</h2>
+  <p>운영자가 수집하는 개인정보가 없으므로 제3자에게 제공하거나 처리를 맡기는 개인정보도 없습니다.</p>
+  <p>미니앱은 토스 앱 안에서 실행됩니다. 토스 앱을 쓰는 동안 토스(운영사: 비바리퍼블리카)가 처리하는 정보는 토스의 개인정보처리방침을 따르며, 운영자는 그 정보를 받지 않습니다.</p>
+
+  <h2>6. 보관 기간과 파기</h2>
+  <p>운영자가 보관하는 개인정보는 없습니다. 기기에 저장된 정보는 2번에 적은 방법으로 이용자가 언제든지 직접 지울 수 있습니다.</p>
+
+  <h2>7. 이용자의 권리</h2>
+  <p>운영자는 이용자를 식별할 수 있는 정보를 갖고 있지 않으므로, 열람·정정·삭제를 요청받아도 돌려드릴 정보가 없습니다. 기기에 저장된 정보는 이용자가 직접 지울 수 있습니다. 궁금한 점은 아래 문의처로 연락해 주세요.</p>
+
+  <h2>8. 만 14세 미만 아동</h2>
+  <p>미니앱은 아동의 개인정보를 포함해 어떤 개인정보도 수집하지 않습니다.</p>
+
+  <h2>9. 안전성 확보 조치</h2>
+  <p>개인정보를 서버로 보내거나 보관하지 않는 구조로 만들어 유출 위험을 줄였습니다. 미니앱 묶음을 만들 때마다 광고·통계 스크립트와 외부 사이트 주소가 남아 있지 않은지 자동으로 검사합니다.</p>
+
+  <h2>10. 개인정보 보호 책임자와 문의</h2>
+  <ul>
+    <li>운영: <span class="todo">[사업자 등록 후 상호 기입]</span></li>
+    <li>문의: 토스 앱의 미니앱 정보 화면에 있는 고객 문의 창구 <span class="todo">[콘솔에 등록한 문의처]</span></li>
+  </ul>
+
+  <h2>11. 방침의 변경</h2>
+  <p>이 방침을 바꾸면 바뀐 내용과 시행일을 미니앱 정보에 먼저 알린 뒤 적용합니다.</p>
+  <p class="meta">공고일 <span class="todo">[출시일]</span> · 시행일 <span class="todo">[출시일]</span> · 생활누수진단기 개인정보처리방침 v1.0</p>
+</section>
+
+<hr>
+
+<section lang="en" id="en">
+  <h1>LeakCheck Privacy Policy</h1>
+  <p class="meta">For the Apps in Toss mini app "LeakCheck" (생활누수진단기) only · Version 1.0 · Effective <span class="todo">[launch date]</span></p>
+  <a class="jump" href="#ko">한국어 ↑</a>
+
+  <div class="sum">
+    <p><b>At a glance</b></p>
+    <ul>
+      <li>This mini app <b>does not collect personal information</b> such as your name, phone number, email or Toss account details.</li>
+      <li>Your answers and screen state are stored <b>only on your device</b> and are never sent to anyone, including us.</li>
+      <li>There are no ads, no analytics, no login and no server of ours.</li>
+    </ul>
+  </div>
+
+  <h2>1. Personal information we collect</h2>
+  <p>The mini app has no sign-up or login, and the operator has no server or database that collects or stores personal information. We collect no personal information from you.</p>
+  <p>The mini app does not use Toss Login, so it receives nothing linked to your Toss account.</p>
+
+  <h2>2. Data stored only on your device</h2>
+  <p>So you can pick up where you left off, the following is kept only in your device's local storage (localStorage). It never leaves your device and the operator cannot see it.</p>
+  <ul>
+    <li><code>monomint.lifeleak.v1</code> — your five answers (option numbers), whether you are mid-quiz or on the result, and the display language</li>
+    <li><code>monomint.lang</code> — the display language you chose (Korean/English)</li>
+  </ul>
+  <p>This data cannot identify you. Tapping <b>Take it again</b> clears your answers; deleting the mini app or clearing the Toss app's storage removes everything.</p>
+
+  <h2>3. Only when you tap</h2>
+  <ul>
+    <li><b>Save the card</b> — saves the result card image to your device. The image is drawn on your device and not sent to us.</li>
+    <li><b>Copy text</b> — copies the result text to your clipboard. We use clipboard write permission only and never read your clipboard.</li>
+    <li><b>Copy link</b> — uses the sharing feature provided by Toss to create a link that opens the mini app and to open the share sheet. The link does not contain your answers or result. You choose who receives it.</li>
+  </ul>
+
+  <h2>4. Ads, analytics and cookies</h2>
+  <p>The mini app has no ads, no analytics tools and no tracking cookies, and contains no code that sends data to outside companies. If we ever add ads or analytics, we will update this policy before doing so.</p>
+
+  <h2>5. Sharing and processors</h2>
+  <p>Because we collect no personal information, we share none with third parties and use no processors.</p>
+  <p>The mini app runs inside the Toss app. Information Toss (operated by Viva Republica) handles while you use the Toss app is governed by Toss's own privacy policy, and we do not receive it.</p>
+
+  <h2>6. Retention and deletion</h2>
+  <p>We keep no personal information. You can delete the on-device data at any time as described in section 2.</p>
+
+  <h2>7. Your rights</h2>
+  <p>We hold nothing that identifies you, so there is no data for us to return, correct or delete on request. You can delete on-device data yourself. For questions, use the contact below.</p>
+
+  <h2>8. Children</h2>
+  <p>The mini app collects no personal information, including from children.</p>
+
+  <h2>9. Security</h2>
+  <p>The app is built so that no personal information is sent to or stored on a server. Every build is automatically checked for leftover ad or analytics scripts and outside website addresses.</p>
+
+  <h2>10. Privacy contact</h2>
+  <ul>
+    <li>Operator: <span class="todo">[business name after registration]</span></li>
+    <li>Contact: the customer support channel on the mini app's info screen in the Toss app <span class="todo">[contact registered in the console]</span></li>
+  </ul>
+
+  <h2>11. Changes</h2>
+  <p>If we change this policy, we will post the change and its effective date in the mini app info before it applies.</p>
+  <p class="meta">Posted <span class="todo">[launch date]</span> · Effective <span class="todo">[launch date]</span> · LeakCheck Privacy Policy v1.0</p>
+</section>
+
+</main>
+</body>
+</html>
