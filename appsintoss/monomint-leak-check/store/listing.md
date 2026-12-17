@@ -11,7 +11,8 @@
 | appName | `monomint-leak-check` | — | 한 번 등록하면 바꿀 수 없음. `apps-in-toss.config.ts`와 같아야 업로드됨 |
 | 앱 유형 | 비게임 | Non-game | |
 | 부제 | 5문항으로 보는 돈·시간 누수 유형 | Find where your time and money leak in 5 taps | 비속어·느낌표 없음 |
-| 로고 | `store/logo-600.svg` (600×600, 투명 없음) | | 콘솔의 로고 파일 형식·크기 규칙은 문서에서 찾지 못함 → 미확인. PNG가 필요하면 이 SVG를 그대로 내보내면 됩니다 |
+| 로고 | `store/logo-600.png` (600×600 PNG, 투명 없음, 각진 모서리) | | 공식 규격 600×600 PNG·배경색 필수·둥근 모서리 안 됨 → 맞춤. 원본은 `store/logo-600.svg` |
+| 스크린샷 (선택) | `store/screenshot-1.png` · `-2` · `-3` (세로 636×1048 PNG 3장) | | 공식 규격 세로 636×1048 3장 이상 → 맞춤. 질문 → 결과 → 결과 카드 순서로 올리기 |
 
 ## 상세 설명 (서비스 접속 → 행동 → 결과)
 
