@@ -352,7 +352,23 @@
      that will not fit starts a new part once the part is half full), then a
      line end, then a sentence end, then a space, and only as a last resort
      inside a word (never inside one emoji). Same text in, same parts out. */
-  var SENT_END_RE = /(?<=[.!?。！？…]["'”’)\]]*)[ \t]+/;
+  /* Sentence end = punctuation (plus closing quotes/brackets) then spaces.
+     No look-behind regex: iOS Safari before 16.4 cannot even parse one, and
+     that would stop this whole file from loading. */
+  var SENT_END_RE = /[.!?。！？…]["'”’)\]]*[ \t]+/g;
+  function splitSentences(line) {
+    var out = [];
+    var last = 0;
+    var m;
+    SENT_END_RE.lastIndex = 0;
+    while ((m = SENT_END_RE.exec(line))) {
+      var end = m.index + m[0].replace(/[ \t]+$/, '').length;
+      out.push(line.slice(last, end));
+      last = m.index + m[0].length;
+    }
+    out.push(line.slice(last));
+    return out;
+  }
   function graphemes(s) {
     if (typeof Intl !== 'undefined' && Intl.Segmenter) {
       return Array.from(new Intl.Segmenter('ko', { granularity: 'grapheme' }).segment(s), function (x) { return x.segment; });
@@ -365,7 +381,7 @@
     var out = [];
     str(text).replace(/\r\n?/g, '\n').trim().split(/\n[ \t]*\n\s*/).forEach(function (para, pi) {
       para.split('\n').forEach(function (line, li) {
-        line.trim().split(SENT_END_RE).forEach(function (sent, si) {
+        splitSentences(line.trim()).forEach(function (sent, si) {
           if (!sent) return;
           out.push({ text: sent, glue: si ? ' ' : li ? '\n' : pi ? '\n\n' : '', para: para.trim() });
         });

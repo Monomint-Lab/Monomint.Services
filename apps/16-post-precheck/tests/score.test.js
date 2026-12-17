@@ -324,4 +324,20 @@ t('split: ten or more parts still fit with the longer number', function () {
   assert.strictEqual(squash(parts.map(bare).join('')), squash(big));
 });
 
+t('split: no look-behind regex, so old iPhones (iOS < 16.4) can load score.js', function () {
+  var src = require('fs').readFileSync(require('path').join(__dirname, '..', 'score.js'), 'utf8');
+  assert.ok(!/\(\?<[=!]/.test(src), 'score.js must not use (?<= or (?<!');
+});
+
+t('split: long sentences break after the end mark and keep quotes with it', function () {
+  var s = ('긴 문장은 여기서 끝납니다."' + ' 다음 문장도 이어집니다!) ').repeat(30).trim();
+  var parts = P.split(s, 'threads');
+  assert.ok(parts.length >= 2);
+  parts.forEach(function (p) {
+    var b = bare(p);
+    assert.ok(/[."!)]$/.test(b), JSON.stringify(b.slice(-5)));
+  });
+  assert.strictEqual(squash(parts.map(bare).join('')), squash(s));
+});
+
 console.log('all', n, 'passed');
