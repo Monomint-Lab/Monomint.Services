@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.14.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.15.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -164,6 +164,15 @@ window.MM_I18N = {
     'card.22.cta': '서류 챙기기',
     'card.22.guide': '가이드·공제 조건',
     'card.22.short': '아이 학년부터',
+    'card.23.kicker': 'NO.23 · SPLIT',
+    'card.23.title': 'N빵 정산 계산기',
+    'card.23.desc': '총액과 인원만, 또는 결제 건별로 넣으면 누가 누구에게 얼마 보낼지와 단톡방 정산 문구가 바로 나와요.',
+    'card.23.tag1': '간단 N빵',
+    'card.23.tag2': '나눠 낸 정산',
+    'card.23.tag3': '문구 복사',
+    'card.23.cta': '정산하기',
+    'card.23.guide': '가이드·정산 규칙',
+    'card.23.short': '간단 N빵부터',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -337,6 +346,15 @@ window.MM_I18N = {
     'card.22.cta': 'Check docs',
     'card.22.guide': 'Guide (Korean)',
     'card.22.short': 'Start with grade',
+    'card.23.kicker': 'NO.23 · SPLIT',
+    'card.23.title': 'Split the Bill',
+    'card.23.desc': 'Enter a total and head count, or each payment, to see who sends whom how much, plus a summary to paste.',
+    'card.23.tag1': 'Even split',
+    'card.23.tag2': 'Shared bills',
+    'card.23.tag3': 'Copy summary',
+    'card.23.cta': 'Split it',
+    'card.23.guide': 'Guide · rules',
+    'card.23.short': 'Quick split first',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',
