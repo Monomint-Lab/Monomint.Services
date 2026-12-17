@@ -33,7 +33,7 @@
       "description": "스레드·인스타그램·유튜브·블로그 글을 올리기 전에 첫 줄, 댓글 유도, 외부 링크, 읽기 쉬운 정도, 키워드 양을 100점 참고 점수로 점검하는 무료 도구. 입력한 글은 브라우저 밖으로 보내지 않습니다.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any web browser (mobile or desktop)",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
       "inLanguage": ["ko", "en"],
       "isAccessibleForFree": true,
       "offers": {
@@ -71,7 +71,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
 <link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
 <link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
-<link rel="stylesheet" href="style.css?v=1.0.0">
+<link rel="stylesheet" href="style.css?v=1.1.0">
 <!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 넣은 글·채널·점수는 보내지 않습니다. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
 <script>
@@ -102,7 +102,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.0.0</span>
+      <span class="mm-pill">v1.1.0</span>
       <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -170,6 +170,12 @@
       <h3 class="sub-h" data-i18n="fix.title">고칠 점</h3>
       <ul class="fixes" id="fixes"></ul>
 
+      <div id="splitBox" hidden>
+        <h3 class="sub-h" data-i18n="split.title">긴 글 자동 나누기</h3>
+        <p class="sec-lede" id="splitLede"></p>
+        <ol class="alts splits" id="splits"></ol>
+      </div>
+
       <div id="notesBox" hidden>
         <h3 class="sub-h" data-i18n="note.title">참고 안내 (감점하지 않아요)</h3>
         <ul class="fixes fixes--note" id="notes"></ul>
@@ -224,7 +230,7 @@
 </main>
 <footer class="mm-foot">
   <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
-  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · SNS 글 점검기 v1.0.0 · 참고용 점수</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · SNS 글 점검기 v1.1.0 · 참고용 점수</p>
   <p class="mm-foot-links">
     <a href="guide.html" data-i18n="foot.guide">가이드</a>
     <span aria-hidden="true">·</span>
@@ -237,9 +243,9 @@
 </footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="i18n.js?v=1.0.0"></script>
+<script src="i18n.js?v=1.1.0"></script>
 <script src="../../assets/i18n.js?v=1.9.1"></script>
-<script src="score.js?v=1.0.0"></script>
-<script src="app.js?v=1.0.0"></script>
+<script src="score.js?v=1.1.0"></script>
+<script src="app.js?v=1.1.0"></script>
 </body>
 </html>

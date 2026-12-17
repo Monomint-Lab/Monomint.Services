@@ -1,7 +1,9 @@
-/* MonoMint · SNS 글 점검기 (Post Pre-check) — screen (v1.0.0)
+/* MonoMint · SNS 글 점검기 (Post Pre-check) — screen (v1.1.0)
    Reads the channel, title, post and tags, runs score.js on every input and
    writes the score, the five items, one fix per deduction, the notes and
    three rewrites (topic: the optional 주제 box, else the first hashtag).
+   A Threads post over 500 also gets 긴 글 자동 나누기: numbered parts, each
+   with its own counter and copy button (score.js split()).
    Nothing is stored and the text never leaves the page;
    GA4 gets only the event names pp_score and pp_copy with app_id. */
 (function () {
@@ -26,6 +28,7 @@
   var st = { channel: 'threads' };
   var last = null;
   var lastAlts = [];
+  var lastParts = [];
   var scored = false;
 
   function input() {
@@ -89,7 +92,7 @@
     $('outEmpty').hidden = !r.empty;
     $('outBody').hidden = r.empty;
     $('outTotal').textContent = r.empty ? '–' : String(r.total);
-    if (r.empty) { lastAlts = []; return; }
+    if (r.empty) { lastAlts = []; lastParts = []; $('splitBox').hidden = true; return; }
 
     $('items').innerHTML = r.items.map(function (it) {
       var pct = Math.round(it.score / it.max * 100);
@@ -105,6 +108,17 @@
             '<span class="fix-t">' + esc(fixText(d)) + ' <em>−' + d.pts + '</em>' + srcLink(d.src) + '</span></li>';
         }).join('')
       : '<li class="fix-none">' + esc(t('fix.none')) + '</li>';
+
+    lastParts = P.split(inp.body, st.channel);
+    $('splitBox').hidden = !lastParts.length;
+    var max = P.CHANNELS[st.channel].bodyMax;
+    $('splitLede').textContent = lastParts.length ? t('split.lede', { max: num(max), n: lastParts.length }) : '';
+    $('splits').innerHTML = lastParts.map(function (p, i) {
+      return '<li><div><p>' + esc(p) + '</p><span class="split-cnt">' +
+        esc(t('split.cnt', { n: num(P.count(p, st.channel)), max: num(max) })) + '</span></div>' +
+        '<button class="btn-sm" type="button" data-split="' + i + '" aria-label="' + esc(t('split.copyAria', { i: i + 1, n: lastParts.length })) + '">' +
+        esc(t('alt.copy')) + '</button></li>';
+    }).join('');
 
     $('notesBox').hidden = !r.notes.length;
     $('notes').innerHTML = r.notes.map(function (n) {
@@ -196,6 +210,10 @@
       var b = e.target.closest ? e.target.closest('[data-alt]') : null;
       if (b) copy(lastAlts[Number(b.getAttribute('data-alt'))]);
     });
+    $('splits').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-split]') : null;
+      if (b) copy(lastParts[Number(b.getAttribute('data-split'))]);
+    });
     I.onChange(function () { sync(); render(); });
     sync();
     render();
@@ -204,6 +222,7 @@
   window.PostApp = {
     result: function () { return last ? JSON.parse(JSON.stringify(last)) : null; },
     alternatives: function () { return lastAlts.slice(); },
+    parts: function () { return lastParts.slice(); },
     resultText: function () { return resultText(); }
   };
 

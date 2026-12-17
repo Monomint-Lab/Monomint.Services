@@ -1,4 +1,4 @@
-/* MonoMint · SNS 글 점검기 (Post Pre-check) — scoring (v1.0.0)
+/* MonoMint · SNS 글 점검기 (Post Pre-check) — scoring (v1.1.0)
    Pure functions, no DOM, no network. Browser: window.PostScore.
    Node: module.exports (tests/score.test.js).
 
@@ -21,8 +21,10 @@
   };
 
   /* Limits per channel. null = no official number we could confirm. */
+  /* split: true = a post over bodyMax can be split into numbered parts
+     (Threads only; a YouTube description is one field, so no split). */
   var CHANNELS = {
-    threads:   { title: false, titleMax: null, bodyMax: 500,  tagMax: 1,    tagLen: 50,   linkMax: 5,    emojiBytes: true },
+    threads:   { title: false, titleMax: null, bodyMax: 500,  tagMax: 1,    tagLen: 50,   linkMax: 5,    emojiBytes: true, split: true },
     instagram: { title: false, titleMax: null, bodyMax: null, tagMax: null, tagLen: null, linkMax: null, tagHint: 5 },
     youtube:   { title: true,  titleMax: 100,  bodyMax: 5000, tagMax: 60,   tagLen: null, linkMax: null, tagShown: 3 },
     blog:      { title: true,  titleMax: null, bodyMax: null, tagMax: null, tagLen: null, linkMax: null }
@@ -344,11 +346,113 @@
     });
   }
 
+  /* ---------- long post split (긴 글 자동 나누기) ----------
+     A post over the channel's bodyMax is cut into parts that each fit the
+     limit, ending with "\n\n1/3". Cuts go at a blank line first (a paragraph
+     that will not fit starts a new part once the part is half full), then a
+     line end, then a sentence end, then a space, and only as a last resort
+     inside a word (never inside one emoji). Same text in, same parts out. */
+  /* Sentence end = punctuation (plus closing quotes/brackets) then spaces.
+     No look-behind regex: iOS Safari before 16.4 cannot even parse one, and
+     that would stop this whole file from loading. */
+  var SENT_END_RE = /[.!?。！？…]["'”’)\]]*[ \t]+/g;
+  function splitSentences(line) {
+    var out = [];
+    var last = 0;
+    var m;
+    SENT_END_RE.lastIndex = 0;
+    while ((m = SENT_END_RE.exec(line))) {
+      var end = m.index + m[0].replace(/[ \t]+$/, '').length;
+      out.push(line.slice(last, end));
+      last = m.index + m[0].length;
+    }
+    out.push(line.slice(last));
+    return out;
+  }
+  function graphemes(s) {
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+      return Array.from(new Intl.Segmenter('ko', { granularity: 'grapheme' }).segment(s), function (x) { return x.segment; });
+    }
+    return chars(s);
+  }
+  /* Pieces of one paragraph, each with the glue that joins it to the one
+     before: '\n' between lines, ' ' between sentences. */
+  function pieces(text) {
+    var out = [];
+    str(text).replace(/\r\n?/g, '\n').trim().split(/\n[ \t]*\n\s*/).forEach(function (para, pi) {
+      para.split('\n').forEach(function (line, li) {
+        splitSentences(line.trim()).forEach(function (sent, si) {
+          if (!sent) return;
+          out.push({ text: sent, glue: si ? ' ' : li ? '\n' : pi ? '\n\n' : '', para: para.trim() });
+        });
+      });
+    });
+    return out;
+  }
+  /* Cut one piece that is longer than the room: at spaces, then graphemes. */
+  function hardCut(text, room, channel) {
+    var out = [];
+    var cur = '';
+    text.split(/(?=[ \t])/).forEach(function (word) {
+      var cand = cur + word;
+      if (count(cand, channel) <= room) { cur = cand; return; }
+      if (cur.trim()) out.push(cur.trim());
+      cur = word.replace(/^[ \t]+/, '');
+      if (count(cur, channel) > room) {
+        var g = graphemes(cur);
+        cur = '';
+        g.forEach(function (ch) {
+          if (count(cur + ch, channel) > room) { out.push(cur); cur = ''; }
+          cur += ch;
+        });
+      }
+    });
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function pack(list, room, channel) {
+    var parts = [];
+    var cur = '';
+    list.forEach(function (pc) {
+      /* a new paragraph that will not fit whole starts a new part, as long
+         as the part so far is at least half full */
+      if (cur && pc.glue === '\n\n' && count(cur + '\n\n' + pc.para, channel) > room && count(cur, channel) * 2 >= room) {
+        parts.push(cur);
+        cur = '';
+      }
+      var cand = cur ? cur + pc.glue + pc.text : pc.text;
+      if (count(cand, channel) <= room) { cur = cand; return; }
+      if (cur) parts.push(cur);
+      cur = '';
+      if (count(pc.text, channel) <= room) { cur = pc.text; return; }
+      var cut = hardCut(pc.text, room, channel);
+      cur = cut.pop() || '';
+      parts = parts.concat(cut);
+    });
+    if (cur) parts.push(cur);
+    return parts;
+  }
+  function numTag(i, n) { return '\n\n' + i + '/' + n; }
+  function split(body, channel) {
+    var C = CHANNELS[channel];
+    if (!C || !C.split || !C.bodyMax) return [];
+    var text = str(body).replace(/\r\n?/g, '\n').trim();
+    if (!text || count(text, channel) <= C.bodyMax) return [];
+    var list = pieces(text);
+    var reserve = numTag(99, 99).length;
+    var parts = pack(list, C.bodyMax - reserve, channel);
+    while (numTag(parts.length, parts.length).length > reserve) {
+      reserve = numTag(parts.length, parts.length).length;
+      parts = pack(list, C.bodyMax - reserve, channel);
+    }
+    return parts.map(function (p, i) { return p + numTag(i + 1, parts.length); });
+  }
+
   var api = {
     SRC: SRC, CHANNELS: CHANNELS, ORDER: ORDER, ITEMS: ITEMS, OFFICIAL_ITEMS: OFFICIAL_ITEMS, ASSUMED: A, FRAMES: FRAMES, PLAIN: PLAIN,
     count: count, tagsIn: tagsIn, tagsFromField: tagsFromField, linksIn: linksIn,
     sentences: sentences, isBait: isBait, topicOf: topicOf, josa: josa, cleanTopic: cleanTopic,
-    check: check, alternatives: alternatives
+    check: check, alternatives: alternatives, split: split
   };
   if (root) root.PostScore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

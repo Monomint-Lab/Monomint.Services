@@ -1,4 +1,4 @@
-/* 16-post-precheck — v1.0.0
+/* 16-post-precheck — v1.1.0
    Layout only; colour, type and the shell come from assets/brand.css (--mm-*). */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -160,6 +160,11 @@ footer.mm-foot { margin-top: 26px; }
   padding: 10px 10px 10px 14px; border: 1px solid var(--mm-line); border-radius: 14px; background: rgba(255, 255, 255, .02);
 }
 .alts p { margin: 0; font-size: 14px; line-height: 1.6; color: #dfe7e4; min-width: 0; }
+
+/* 긴 글 자동 나누기 — each part keeps its line breaks and wraps long words */
+.splits li { align-items: start; }
+.splits p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.split-cnt { display: block; margin-top: 6px; font-size: 12px; color: #a9b4b1; }
 
 /* ---------- info slot (one) ---------- */
 .info { margin-top: 24px; }
