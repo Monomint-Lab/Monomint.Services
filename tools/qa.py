@@ -46,8 +46,8 @@ LIB_DIRS = (
 
 PAGES = (
     {"path": "", "label": "/", "pill": "v1.15.0"},
-    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.8"},
-    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.8"},
+    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
+    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.0"},
     {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.4.0"},
     {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.0"},
@@ -1148,6 +1148,22 @@ def run(live=False):
             try:
                 page.goto(base + CALC_PATH, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
+                # v1.1.9 — the first screen is the 4,500만 example, marked 예시,
+                # and the numbers written in the HTML (seen before app.js runs)
+                # are the same as the app's own, never 0원.
+                raw_html = page.request.get(base + CALC_PATH).text()
+                m_static = re.search(r'id="net2027">([^<]*)<', raw_html)
+                got["static_2027"] = m_static.group(1).strip() if m_static else None
+                got["first_2027"] = page.locator("#net2027").inner_text().strip()
+                got["hint_first"] = page.locator("#exampleHint").is_visible()
+                got["nontax_inputs"] = page.evaluate(
+                    "() => document.querySelectorAll('#nontax, #monthlyNontax').length")
+                # v1.1.9 — the buttons under the result used to reset the salary
+                # to 1,200만 (they shared the salary chips' .preset class).
+                for bid in ("copyResultBtn", "shareLinkBtn"):
+                    page.locator("#" + bid).click()
+                    page.wait_for_timeout(150)
+                got["amount_after_share"] = page.locator("#amount").input_value().strip()
                 page.get_by_role("button", name="월급", exact=True).click()
                 page.locator("#amount").fill("300")
                 page.locator("#amount").press("Enter")   # blur → the app re-formats the box
@@ -1177,7 +1193,7 @@ def run(live=False):
                 page.locator("#nontax").evaluate(
                     "el => { el.value = '0'; el.dispatchEvent(new Event('input', {bubbles: true})); }")
                 page.wait_for_timeout(300)
-                got = {
+                got.update({
                     "mode": page.locator("#tabMonthly").get_attribute("aria-pressed"),
                     "family": page.locator("#family").input_value(),
                     "nontax": page.locator("#nontax").input_value(),
@@ -1186,7 +1202,8 @@ def run(live=False):
                     "2027": page.locator("#net2027").inner_text().strip(),
                     "comma_slider": comma_slider,
                     "comma_typed": comma_typed,
-                }
+                    "hint_after": page.locator("#exampleHint").is_visible(),
+                })
             except Exception as e:
                 failures.append("CALC: could not observe (%s)" % short_err(str(e)))
             calc_ok = (got.get("mode") == "true"
@@ -1202,6 +1219,18 @@ def run(live=False):
             if got and (got.get("comma_slider") != "4,500" or got.get("comma_typed") != "1,234"):
                 failures.append("CALC: thousand separators missing (slider=%r typed=%r)"
                                 % (got.get("comma_slider"), got.get("comma_typed")))
+                calc_ok = False
+            if got and (got.get("static_2027") in (None, "", "0")
+                        or got.get("static_2027") != got.get("first_2027")
+                        or not got.get("hint_first") or got.get("hint_after")):
+                failures.append("CALC: first screen must be the marked example (HTML %r, app %r, 예시 %r → %r after change)"
+                                % (got.get("static_2027"), got.get("first_2027"), got.get("hint_first"), got.get("hint_after")))
+                calc_ok = False
+            if got and got.get("nontax_inputs") != 1:
+                failures.append("CALC: 비과세 input must be one, found %r" % got.get("nontax_inputs"))
+                calc_ok = False
+            if got and got.get("amount_after_share") != "4,500":
+                failures.append("CALC: result copy/link buttons changed the salary (#amount=%r)" % got.get("amount_after_share"))
                 calc_ok = False
             if got and got.get("family") not in ("1", ""):
                 warnings.append("CALC: family=%s (expected 1)" % got.get("family"))
