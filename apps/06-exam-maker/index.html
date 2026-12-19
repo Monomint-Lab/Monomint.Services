@@ -32,7 +32,7 @@
       "description": "정리 노트나 교재 사진으로 빈칸·4지선다·OX 시험지를 만드는 무료 도구. 사진은 브라우저 안에서 글자로 바뀌고, 채점과 A4 인쇄까지 됩니다. 입력은 기기에만 저장됩니다.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any web browser (mobile or desktop)",
-      "softwareVersion": "1.1.0",
+      "softwareVersion": "1.1.1",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -571,7 +571,7 @@
   .ad-slot:empty { display: none; }
 
   /* ---------- recents / tools ---------- */
-  .recents ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .recents ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .recent-item {
     display: flex;
     align-items: center;
@@ -724,7 +724,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.1.0</span>
+      <span class="mm-pill">v1.1.1</span>
       <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -907,7 +907,7 @@
 
 <footer class="mm-foot">
   <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음</p>
-  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 시험지 생성기 v1.1.0 · 사진·글은 이 브라우저에서만 처리됩니다.</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 시험지 생성기 v1.1.1 · 사진·글은 이 브라우저에서만 처리됩니다.</p>
   <p class="mm-foot-links">
     <a href="guide.html" data-i18n="foot.guide">가이드·활용 예시</a>
     <span aria-hidden="true">·</span>
@@ -921,7 +921,7 @@
 
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="i18n.js?v=1.1.0"></script>
+<script src="i18n.js?v=1.1.1"></script>
 <script src="../../assets/i18n.js?v=1.9.1"></script>
 <script>
 'use strict';
@@ -2053,15 +2053,19 @@ function applyPreset(i) {
   makeMsg(t('msg.preset', { name: p.name }), false);
   gaEvent('preset_select', { preset: p.name, mode: p.mode });
 }
-function refreshTexts() {
-  /* Called on a KR/EN switch: rebuild everything that is painted from data.
-     A running exam keeps its answers because they live on the questions. */
-  useLangData();
-  /* the title box follows the language while it still holds the default */
+/* the title box follows the language while it still holds the default
+   (v1.1.1: also on first load, so ?lang=en does not open on the KO default) */
+function syncDefaultTitle() {
   var titleEl = $('sheetTitle');
   if (!titleEl.value.trim() || titleEl.value === '오늘의 시험지' || titleEl.value === "Today's exam") {
     titleEl.value = t('sheet.titleDefault');
   }
+}
+function refreshTexts() {
+  /* Called on a KR/EN switch: rebuild everything that is painted from data.
+     A running exam keeps its answers because they live on the questions. */
+  useLangData();
+  syncDefaultTitle();
   updateLineCount();
   renderRecents();
   if (currentExam) {
@@ -2247,6 +2251,7 @@ $('sheet').addEventListener('input', function (e) {
 });
 
 /* ---------- init ---------- */
+syncDefaultTitle();
 writeSettingsToUI();
 renderPaperHead();
 renderRecents();
@@ -2259,6 +2264,8 @@ if (restoreFromHash()) {
 } else {
   updateLineCount();
 }
+syncDefaultTitle();
+renderPaperHead();
 if (I18N && typeof I18N.onChange === 'function') {
   I18N.onChange(function () { refreshTexts(); });
 }
