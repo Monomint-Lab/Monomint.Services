@@ -65,7 +65,7 @@
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
 <link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
-<link rel="stylesheet" href="style.css?v=1.1.8">
+<link rel="stylesheet" href="style.css?v=1.1.9">
 <link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
 <!-- AdSense — site ownership + Auto ads. Do not remove: without this tag Google cannot verify the site. -->
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
@@ -90,7 +90,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.1.8</span>
+      <span class="mm-pill">v1.1.9</span>
       <a class="mm-navlink" href="./guide.html">가이드</a>
     </div>
   </div>
@@ -137,6 +137,8 @@
           <span id="rangeLo">1,200만</span><span id="rangeHi">3억</span>
         </div>
       </div>
+
+      <p class="example-hint" id="exampleHint"><b>예시</b> 연봉 4,500만 원으로 계산한 결과예요. 내 연봉을 넣으면 바로 바뀝니다.</p>
 
       <div class="presets" role="group" aria-label="빠른 연봉 선택">
         <button class="preset" type="button" data-annual="3500" aria-pressed="false">3,500만</button>
@@ -195,39 +197,29 @@
         <span class="result-badge">4대보험·소득세 반영</span>
       </div>
 
-      <p class="result-big"><b id="net2027">0</b><span class="result-won">원</span></p>
+      <p class="result-big"><b id="net2027">3,231,840</b><span class="result-won">원</span></p>
 
       <div class="result-diff">
-        <span class="diff-chip" id="netDiffMonth">—</span>
-        <span class="diff-year" id="netDiffYear">—</span>
+        <span class="diff-chip is-down" id="netDiffMonth">-8,230원 / 월</span>
+        <span class="diff-year is-down" id="netDiffYear">-98,760원 / 년</span>
       </div>
 
-      <p class="result-sub">2026년 <b id="net2026">0</b>원 <span>대비</span></p>
+      <p class="result-sub">2026년 <b id="net2026">3,240,070</b>원 <span>대비</span></p>
       <p class="gross-line" id="grossLine"></p>
 
       <div class="bars" aria-hidden="true">
         <div class="bar-row">
           <span class="bar-year">2026</span>
-          <span class="bar-track"><i class="bar-fill bar-fill--old" id="bar2026"></i></span>
-          <span class="bar-val"><b id="bar2026Val">0</b>원</span>
+          <span class="bar-track"><i class="bar-fill bar-fill--old" id="bar2026" style="width:100%"></i></span>
+          <span class="bar-val"><b id="bar2026Val">3,240,070</b>원</span>
         </div>
         <div class="bar-row">
           <span class="bar-year bar-year--new">2027</span>
-          <span class="bar-track"><i class="bar-fill bar-fill--new" id="bar2027"></i></span>
-          <span class="bar-val"><b id="bar2027Val">0</b>원</span>
+          <span class="bar-track"><i class="bar-fill bar-fill--new" id="bar2027" style="width:99.75%"></i></span>
+          <span class="bar-val"><b id="bar2027Val">3,231,840</b>원</span>
         </div>
       </div>
 
-      <div class="opts" style="margin-top:1rem; border-top:1px solid rgba(255,255,255,0.06); padding-top:1rem;">
-        <div class="opt">
-          <div class="opt-head">
-            <label for="monthlyNontax">월별 비과세 선택</label>
-            <b id="monthlyNontaxVal">20만 원</b>
-          </div>
-          <input class="range range--sm" id="monthlyNontax" type="range" min="0" max="100" step="10" value="20">
-          <p class="opt-note">식대 외 연구보조비, 자가운전보조금 등 월 비과세 총액.</p>
-        </div>
-      </div>
       <div style="display:flex; gap:0.5rem; margin-top:1rem;">
         <button class="preset" id="copyResultBtn" type="button" style="flex:1; justify-content:center; background:rgba(56,242,199,0.1); color:var(--mm-accent); border-color:rgba(56,242,199,0.3);">계산 결과 복사하기</button>
         <button class="preset" id="shareKakaoBtn" type="button" style="flex:1; justify-content:center;">카카오톡 공유</button>
@@ -263,45 +255,45 @@
           <tbody>
             <tr>
               <th scope="row">급여(세전)</th>
-              <td class="num" data-cell="gross-26">0</td>
-              <td class="num" data-cell="gross-27">0</td>
+              <td class="num" data-cell="gross-26">3,750,000</td>
+              <td class="num" data-cell="gross-27">3,750,000</td>
               <td class="num is-none" data-cell="gross-d">—</td>
             </tr>
             <tr>
               <th scope="row">국민연금 <i>4.75% → 5.00%</i></th>
-              <td class="num" data-cell="pension-26">0</td>
-              <td class="num" data-cell="pension-27">0</td>
-              <td class="num is-none" data-cell="pension-d">—</td>
+              <td class="num" data-cell="pension-26">168,620</td>
+              <td class="num" data-cell="pension-27">177,500</td>
+              <td class="num is-cost" data-cell="pension-d">+8,880</td>
             </tr>
             <tr>
               <th scope="row">건강보험</th>
-              <td class="num" data-cell="health-26">0</td>
-              <td class="num" data-cell="health-27">0</td>
+              <td class="num" data-cell="health-26">127,620</td>
+              <td class="num" data-cell="health-27">127,620</td>
               <td class="num is-none" data-cell="health-d">—</td>
             </tr>
             <tr>
               <th scope="row">장기요양</th>
-              <td class="num" data-cell="ltc-26">0</td>
-              <td class="num" data-cell="ltc-27">0</td>
-              <td class="num is-none" data-cell="ltc-d">—</td>
+              <td class="num" data-cell="ltc-26">16,760</td>
+              <td class="num" data-cell="ltc-27">17,730</td>
+              <td class="num is-cost" data-cell="ltc-d">+970</td>
             </tr>
             <tr>
               <th scope="row">고용보험 <i id="eiRateNote">0.9%</i></th>
-              <td class="num" data-cell="ei-26">0</td>
-              <td class="num" data-cell="ei-27">0</td>
+              <td class="num" data-cell="ei-26">31,950</td>
+              <td class="num" data-cell="ei-27">31,950</td>
               <td class="num is-none" data-cell="ei-d">—</td>
             </tr>
             <tr>
               <th scope="row">소득세+지방세</th>
-              <td class="num" data-cell="tax-26">0</td>
-              <td class="num" data-cell="tax-27">0</td>
-              <td class="num is-none" data-cell="tax-d">—</td>
+              <td class="num" data-cell="tax-26">164,980</td>
+              <td class="num" data-cell="tax-27">163,360</td>
+              <td class="num is-gain" data-cell="tax-d">-1,620</td>
             </tr>
             <tr class="row-net">
               <th scope="row">실수령액</th>
-              <td class="num" data-cell="net-26">0</td>
-              <td class="num" data-cell="net-27">0</td>
-              <td class="num is-none" data-cell="net-d">—</td>
+              <td class="num" data-cell="net-26">3,240,070</td>
+              <td class="num" data-cell="net-27">3,231,840</td>
+              <td class="num is-cost" data-cell="net-d">-8,230</td>
             </tr>
           </tbody>
         </table>
@@ -378,6 +370,6 @@
   <p class="noscript">이 계산기는 브라우저에서 바로 계산합니다. JavaScript를 켜면 결과가 표시됩니다.</p>
 </noscript>
 
-<script src="app.js?v=1.1.8"></script>
+<script src="app.js?v=1.1.9"></script>
 </body>
 </html>

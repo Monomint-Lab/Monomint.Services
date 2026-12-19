@@ -377,6 +377,10 @@
   function paintResult(r) {
     var a = r.y2026, b = r.y2027;
 
+    /* v1.1.9 — the first screen opens on the 4,500만 example and says so,
+       until the visitor changes any condition. */
+    if (els.exampleHint) { els.exampleHint.hidden = !isDefault(r.state); }
+
     els.net2027.textContent = comma(b.net);
     els.net2026.textContent = comma(a.net);
     els.netDiffMonth.textContent = signed(r.diffMonth) + ' / 월';
@@ -427,6 +431,12 @@
       : 'is-none');
   }
 
+  function isDefault(s) {
+    return s.mode === DEFAULTS.mode && s.amount === DEFAULTS.amount &&
+      s.nontax === DEFAULTS.nontax && s.family === DEFAULTS.family &&
+      s.children === DEFAULTS.children && s.ei1 === DEFAULTS.ei1;
+  }
+
   function paintInputs(s) {
     els.amount.value = comma(s.amount);
     els.amountRange.value = String(s.amount);
@@ -442,7 +452,7 @@
 
     /* presets light up when they match the annual salary */
     var annual = s.mode === 'annual' ? s.amount : s.amount * 12;
-    var chips = document.querySelectorAll('.preset');
+    var chips = document.querySelectorAll('.preset[data-annual]');
     for (var i = 0; i < chips.length; i++) {
       var on = parseInt(chips[i].getAttribute('data-annual'), 10) === annual;
       chips[i].classList.toggle('is-on', on);
@@ -592,7 +602,7 @@
       children: $('children'), childrenVal: $('childrenVal'),
       eiSwitch: $('eiSwitch'), eiHint: $('eiHint'),
       tabAnnual: $('tabAnnual'), tabMonthly: $('tabMonthly'),      resetBtn: $('resetBtn'),
-      linkHint: $('linkHint'),
+      linkHint: $('linkHint'), exampleHint: $('exampleHint'),
       net2027: $('net2027'), net2026: $('net2026'),
       netDiffMonth: $('netDiffMonth'), netDiffYear: $('netDiffYear'),
       grossLine: $('grossLine'),
@@ -632,7 +642,7 @@
     track('app_start', { app_id: '02-salary-2027' });
 
     /* -- presets -- */
-    var chips = document.querySelectorAll('.preset');
+    var chips = document.querySelectorAll('.preset[data-annual]');
     for (var i = 0; i < chips.length; i++) {
       (function (chip) {
         chip.addEventListener('click', function () {
@@ -677,7 +687,7 @@
       apply(s, { skipInputs: true });
       /* paintInputs would fight the thumb; only the chips need a refresh */
       var annual = s.mode === 'annual' ? s.amount : s.amount * 12;
-      var all = document.querySelectorAll('.preset');
+      var all = document.querySelectorAll('.preset[data-annual]');
       for (var j = 0; j < all.length; j++) {
         var on = parseInt(all[j].getAttribute('data-annual'), 10) === annual;
         all[j].classList.toggle('is-on', on);
@@ -727,39 +737,65 @@
     var copyBtn = $('copyBtn');
     var shareBtn = $('shareBtn');
 
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        if (!last) { return; }
-        copyText(shareText(last)).then(function () {
-          toast('결과를 복사했어요.');
-          track('share_result', { app_id: '02-salary-2027', method: 'copy' });
-        }).catch(function () {
-          toast('복사가 막혔어요. 결과를 길게 눌러 복사해 주세요.');
-        });
+    function copyResult() {
+      if (!last) { return; }
+      copyText(shareText(last)).then(function () {
+        toast('결과를 복사했어요.');
+        track('share_result', { app_id: '02-salary-2027', method: 'copy' });
+      }).catch(function () {
+        toast('복사가 막혔어요. 결과를 길게 눌러 복사해 주세요.');
       });
     }
 
-    if (shareBtn) {
-      var canShare = !!(navigator.share);
-      if (!canShare) { shareBtn.hidden = true; }
-      shareBtn.addEventListener('click', function () {
-        if (!last) { return; }
-        var text = shareText(last);
-        navigator.share({ title: '2026 vs 2027 월급 비교 · MonoMint', text: text })
+    function copyFallback(text) {
+      copyText(text).then(function () {
+        toast('공유가 막혀 결과를 복사했어요.');
+        track('share_result', { app_id: '02-salary-2027', method: 'copy-fallback' });
+      }).catch(function () {
+        toast('이 브라우저에서는 공유를 지원하지 않아요.');
+      });
+    }
+
+    function nativeShare() {
+      if (!last) { return; }
+      var text = shareText(last);
+      if (!navigator.share) { copyFallback(text); return; }
+      navigator.share({ title: '2026 vs 2027 월급 비교 · MonoMint', text: text })
           .then(function () {
-            track('share_result', { app_id: '02-salary-2027', method: 'native' });
-          })
-          .catch(function (err) {
-            /* Cancelled by the user is not a failure; a browser that has the
-               API but no share target falls back to copying the result. */
-            if (err && err.name === 'AbortError') { return; }
-            copyText(text).then(function () {
-              toast('공유가 막혀 결과를 복사했어요.');
-              track('share_result', { app_id: '02-salary-2027', method: 'copy-fallback' });
-            }).catch(function () {
-              toast('이 브라우저에서는 공유를 지원하지 않아요.');
-            });
-          });
+          track('share_result', { app_id: '02-salary-2027', method: 'native' });
+        })
+        .catch(function (err) {
+          /* Cancelled by the user is not a failure; a browser that has the
+             API but no share target falls back to copying the result. */
+          if (err && err.name === 'AbortError') { return; }
+          copyFallback(text);
+        });
+    }
+
+    if (copyBtn) { copyBtn.addEventListener('click', copyResult); }
+    if (shareBtn) {
+      if (!navigator.share) { shareBtn.hidden = true; }
+      shareBtn.addEventListener('click', nativeShare);
+    }
+
+    /* v1.1.9 — the three buttons under the result had no handler, and their
+       .preset class made a tap run the salary-chip code with no amount, which
+       reset the salary to 1,200만. They now copy the result, open the phone's
+       share sheet (KakaoTalk is picked there; no Kakao SDK) and copy the link. */
+    var copyResultBtn = $('copyResultBtn');
+    var shareKakaoBtn = $('shareKakaoBtn');
+    var shareLinkBtn = $('shareLinkBtn');
+    if (copyResultBtn) { copyResultBtn.addEventListener('click', copyResult); }
+    if (shareKakaoBtn) { shareKakaoBtn.addEventListener('click', nativeShare); }
+    if (shareLinkBtn) {
+      shareLinkBtn.addEventListener('click', function () {
+        if (!last) { return; }
+        copyText(shareUrl(last.state)).then(function () {
+          toast('링크를 복사했어요.');
+          track('share_result', { app_id: '02-salary-2027', method: 'link' });
+        }).catch(function () {
+          toast('복사가 막혔어요. 주소창의 링크를 복사해 주세요.');
+        });
       });
     }
 
