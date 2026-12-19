@@ -1,4 +1,4 @@
-/* MonoMint · SNS 글 점검기 (Post Pre-check) — KO/EN screen text (v1.1.0)
+/* MonoMint · SNS 글 점검기 (Post Pre-check) — KO/EN screen text (v1.1.1)
    Loaded before ../../assets/i18n.js. The Korean text also sits in the
    markup, so a failed load still shows the Korean page. {x} are filled in
    by app.js. No line here promises reach, views or clicks. */
@@ -121,7 +121,7 @@ window.MM_I18N = {
     'crit.lede': '공식 문서에서 확인한 숫자만 ‘공식’으로 감점해요. 원문을 찾지 못한 기준은 ‘미확인’으로 안내만 하고, 공식 기준이 없는 부분은 ‘가정’이라고 적었어요.',
     'crit.th': '<b>스레드</b> — 본문 500자(이모지는 바이트 수), 주제 태그 1개·1~50자, 링크 5개를 넘으면 게시 실패 · <a href="https://developers.facebook.com/documentation/threads/posts" target="_blank" rel="noopener">공식: Meta Threads Posts</a> (개발자 API 기준, 앱 화면 동작은 미확인)',
     'crit.ig': '<b>인스타그램</b> — 클릭베이트와 참여 유도 글은 추천에서 빠질 수 있음 · <a href="https://help.instagram.com/313829416281232" target="_blank" rel="noopener">공식: 인스타그램 추천 가이드라인</a>. 해시태그 5개 한도·캡션 글자 한도·캡션 링크 동작은 미확인(감점 없음).',
-    'crit.yt': '<b>유튜브</b> — 제목 100자, 설명 5,000자 · <a href="https://support.google.com/youtube/answer/57404" target="_blank" rel="noopener">공식: 동영상 설정</a>. 해시태그 60개를 넘으면 모두 무시, 최대 3개가 제목 옆에 보임 · <a href="https://support.google.com/youtube/answer/6390658" target="_blank" rel="noopener">공식: 해시태그</a>. 검색 결과에서 제목이 잘리는 위치는 미확인.',
+    'crit.yt': '<b>유튜브</b> — 제목 100자, 설명 5,000자 · <a href="https://support.google.com/youtube/answer/57404?hl=ko" target="_blank" rel="noopener">공식: 동영상 설정</a>. 해시태그 60개를 넘으면 모두 무시, 최대 3개가 제목 옆에 보임 · <a href="https://support.google.com/youtube/answer/6390658?hl=ko" target="_blank" rel="noopener">공식: 해시태그</a>. 검색 결과에서 제목이 잘리는 위치는 미확인.',
     'crit.blog': '<b>네이버 블로그</b> — 같은 검색어 억지 반복 안내는 공식 원문 미확인(감점 없음). <b>티스토리</b> — 공식 기준 미확인.',
     'crit.assumed': '<b>가정</b> — 첫 줄 8~40자·인사로 시작하지 않기·숫자나 질문 같은 단서, 자연스러운 질문 1개, 링크 3개 미만·첫 줄 링크 없음·단축 주소 없음, 문장 평균 60자·최대 100자·문단 250자, 해시태그 1개 이상·본문과 맞는 태그. 플랫폼 공식 기준이 아닌 우리 기준이에요.',
 
@@ -142,7 +142,7 @@ window.MM_I18N = {
     'toast.fail': '복사가 막혔어요. 잠시 뒤 다시 눌러 주세요',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · SNS 글 점검기 v1.1.0 · 참고용 점수',
+    'foot.note': 'MonoMint by Carpe.diem · SNS 글 점검기 v1.1.1 · 참고용 점수',
     'foot.guide': '가이드',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -282,7 +282,7 @@ window.MM_I18N = {
     'crit.lede': 'Only numbers found on an official page take “official” points. Rules with no official page are shown as “unconfirmed” notes only, and our own rules are marked “assumed”.',
     'crit.th': '<b>Threads</b> — 500 characters (emoji by byte size), one topic tag of 1–50 characters, more than 5 links fails the post · <a href="https://developers.facebook.com/documentation/threads/posts" target="_blank" rel="noopener">Official: Meta Threads Posts</a> (developer API; the app screen is unconfirmed)',
     'crit.ig': '<b>Instagram</b> — clickbait and engagement bait may be left out of recommendations · <a href="https://help.instagram.com/313829416281232" target="_blank" rel="noopener">Official: recommendation guidelines</a>. A 5-hashtag cap, a caption length limit and caption links are unconfirmed (no points taken).',
-    'crit.yt': '<b>YouTube</b> — title 100, description 5,000 characters · <a href="https://support.google.com/youtube/answer/57404" target="_blank" rel="noopener">Official: video settings</a>. Over 60 hashtags are all ignored, up to 3 show by the title · <a href="https://support.google.com/youtube/answer/6390658" target="_blank" rel="noopener">Official: hashtags</a>. Where search results cut a title is unconfirmed.',
+    'crit.yt': '<b>YouTube</b> — title 100, description 5,000 characters · <a href="https://support.google.com/youtube/answer/57404?hl=en" target="_blank" rel="noopener">Official: video settings</a>. Over 60 hashtags are all ignored, up to 3 show by the title · <a href="https://support.google.com/youtube/answer/6390658?hl=en" target="_blank" rel="noopener">Official: hashtags</a>. Where search results cut a title is unconfirmed.',
     'crit.blog': '<b>Naver blog</b> — advice against forced keyword repetition: no official page found (no points taken). <b>Tistory</b> — no official rules found.',
     'crit.assumed': '<b>Assumed</b> — opening line 8–40 characters, no greeting first, a number or question as a cue; one natural question; under 3 links, none in the opening line, no short links; sentences 60 on average and 100 at most, paragraphs 250; at least one hashtag that fits the text. These are our rules, not platform rules.',
 
@@ -303,7 +303,7 @@ window.MM_I18N = {
     'toast.fail': 'Copy was blocked. Please tap again in a moment',
 
     'foot.line': '<b>MonoMint</b> — 100% original code · no server · no input collected',
-    'foot.note': 'MonoMint by Carpe.diem · Post Pre-check v1.1.0 · reference score',
+    'foot.note': 'MonoMint by Carpe.diem · Post Pre-check v1.1.1 · reference score',
     'foot.guide': 'Guide',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
