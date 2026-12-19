@@ -117,7 +117,7 @@ window.MM_I18N = {
     'tools.guideDesc': '빈칸·4지선다·OX 만드는 법, A4 인쇄·PDF, 오답 노트, 자주 묻는 질문을 모았습니다.',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · 시험지 생성기 v1.1.0 · 사진·글은 이 브라우저에서만 처리됩니다.',
+    'foot.note': 'MonoMint by Carpe.diem · 시험지 생성기 v1.1.1 · 사진·글은 이 브라우저에서만 처리됩니다.',
     'foot.guide': '가이드·활용 예시',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -259,7 +259,7 @@ window.MM_I18N = {
     'tools.guideDesc': 'How to build blank, four-choice and true/false papers, print on A4, and review mistakes.',
 
     'foot.line': '<b>MonoMint</b> — 100% original code · no server · no personal data',
-    'foot.note': 'MonoMint by Carpe.diem · Exam maker v1.1.0 · photos and text are processed in this browser only.',
+    'foot.note': 'MonoMint by Carpe.diem · Exam maker v1.1.1 · photos and text are processed in this browser only.',
     'foot.guide': 'Guide & examples',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
