@@ -1,4 +1,4 @@
-/* MonoMint · SNS 글 점검기 (Post Pre-check) — screen (v1.1.0)
+/* MonoMint · SNS 글 점검기 (Post Pre-check) — screen (v1.1.1)
    Reads the channel, title, post and tags, runs score.js on every input and
    writes the score, the five items, one fix per deduction, the notes and
    three rewrites (topic: the optional 주제 box, else the first hashtag).
@@ -65,6 +65,8 @@
     return '<span class="basis basis--' + basis + '">' + esc(t('basis.' + basis)) + '</span>';
   }
   function srcLink(src) {
+    /* Google help pages get an explicit language (v1.1.1). */
+    if (src && src.indexOf('https://support.google.com/') === 0 && src.indexOf('?') < 0) src += '?hl=' + (I.lang === 'en' ? 'en' : 'ko');
     return src ? ' <a class="src" href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(t('src.link')) + '</a>' : '';
   }
   function fixText(d) { return t('fix.' + d.code, d.vars); }
