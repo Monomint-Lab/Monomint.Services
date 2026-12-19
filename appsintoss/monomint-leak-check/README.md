@@ -85,7 +85,8 @@ appsintoss/monomint-leak-check/
   web/toss-light.css                   라이트 테마 색
   web/toss-bridge.mjs                  토스 앱 안에서만 공식 저장·공유 기능 연결
   web/semver-shim.mjs                  SDK가 쓰는 semver 두 함수 대체
-  store/listing.md                     콘솔 입력 초안(KO/EN 소개 · 출시 노트)
+  store/listing.md                     콘솔 입력 초안(KO/EN 소개 · 출시 노트 · 약관·방침 안내)
+  store/terms.html · store/privacy.html 앱인토스 1호 전용 이용약관·개인정보처리방침 초안(KO/EN, 외부 링크 0)
   store/logo-600.svg                   600×600 로고(SVG 직접 작성, 원본)
   store/logo-600.png                   콘솔 제출용 로고 — 위 SVG를 그대로 PNG로 내보낸 것
   store/screenshot-1~3.png             콘솔 제출용 세로 스크린샷 636×1048 (질문·결과·결과 카드)
