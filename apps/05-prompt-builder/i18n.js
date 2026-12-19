@@ -1,4 +1,4 @@
-/* MonoMint · NO.05 AI 프롬프트 제조기 — KO/EN dictionary (v1.4.0)
+/* MonoMint · NO.05 AI 프롬프트 제조기 — KO/EN dictionary (v1.4.1)
    Loaded before ../../assets/i18n.js.
 
    MM_I18N     flat strings for the page (data-i18n hooks) and for the app script
@@ -148,7 +148,7 @@ window.MM_I18N = {
     'tools.guideDesc': '프리셋 7종 사용법과 톤·분량 고르는 요령, 실전 3장면, 자주 묻는 질문을 모았습니다.',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · 프롬프트 제조기 v1.2.0 · 입력은 이 기기에만 저장됩니다.',
+    'foot.note': 'MonoMint by Carpe.diem · 프롬프트 제조기 v1.4.1 · 입력은 이 기기에만 저장됩니다.',
     'foot.guide': '가이드·활용 예시',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -316,7 +316,7 @@ window.MM_I18N = {
     'tools.guideDesc': 'How to use the seven presets, how to choose tone and length, three real scenarios and the FAQ.',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
-    'foot.note': 'MonoMint by Carpe.diem · prompt maker v1.2.0 · what you type stays on this device.',
+    'foot.note': 'MonoMint by Carpe.diem · prompt maker v1.4.1 · what you type stays on this device.',
     'foot.guide': 'Guide & examples',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
