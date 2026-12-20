@@ -2380,8 +2380,11 @@ def run(live=False):
                 page.wait_for_timeout(150)
                 mc["hourly"] = page.evaluate(read)
                 page.close()
+                ctx.close()
                 # v2.1.5 (1220-139): opening the page must not overwrite the hourly box — a fresh
                 # page keeps the default 19936, and a 시급 직접 share link keeps its own 25000.
+                # New context: the slider steps above saved 40000 to this page's local storage.
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
                 page = ctx.new_page()
                 page.goto(base + "apps/meeting-cost/", wait_until="load", timeout=30000)
                 page.wait_for_timeout(300)
