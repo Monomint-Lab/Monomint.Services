@@ -78,7 +78,7 @@ PAGES = (
     {"path": "apps/17-mind-tests/guide.html", "label": "/apps/17-mind-tests/guide.html", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
-    {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.3"},
+    {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.4"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -2359,6 +2359,38 @@ def run(live=False):
             #     shared Google ad/analytics tags; no screen text claims to be
             #     scientific or names a trade-marked test. ?lang=en gives the
             #     English type name.
+            # NO.24 meeting-cost v2.1.4 (1220-138): the two sliders above the tool drive the real
+            # inputs — a ClipBrief share link (n=9) starts 참석 인원 at 9명, sliding it to 12 sets
+            # #people and the rate line to 12명, and sliding 시급 to 40,000 switches to 시급 직접
+            # and sets #hourly. The formula is untouched; only the wiring is checked.
+            mc = {}
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+                page = ctx.new_page()
+                page.goto(base + "apps/meeting-cost/#mode=cost&n=9&pay=7000&s=1", wait_until="load", timeout=30000)
+                page.wait_for_timeout(300)
+                read = ("() => ({ people: document.getElementById('people').value, slider: document.getElementById('attendeesSlider').value,"
+                        " label: document.getElementById('attendeesSliderVal').textContent, rate: document.getElementById('rateLine').textContent,"
+                        " hourly: document.getElementById('hourly').value, unit: document.getElementById('unitHourly').getAttribute('aria-pressed') })")
+                mc["start"] = page.evaluate(read)
+                page.evaluate("() => { const s = document.getElementById('attendeesSlider'); s.value = '12'; s.dispatchEvent(new Event('input', { bubbles: true })); }")
+                page.wait_for_timeout(150)
+                mc["people"] = page.evaluate(read)
+                page.evaluate("() => { const s = document.getElementById('hourlySlider'); s.value = '40000'; s.dispatchEvent(new Event('input', { bubbles: true })); }")
+                page.wait_for_timeout(150)
+                mc["hourly"] = page.evaluate(read)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("MEETINGCOST: could not observe the top sliders (%s)" % short_err(str(e)))
+            if mc:
+                st_, pp_, hr_ = mc.get("start") or {}, mc.get("people") or {}, mc.get("hourly") or {}
+                if not (st_.get("slider") == "9" and st_.get("label") == "9명"):
+                    failures.append("MEETINGCOST: share link n=9 but slider %r" % (st_,))
+                if not (pp_.get("people") == "12" and pp_.get("label") == "12명" and str(pp_.get("rate") or "").startswith("12명")):
+                    failures.append("MEETINGCOST: 참석 인원 slider not wired to #people %r" % (pp_,))
+                if not (hr_.get("hourly") == "40000" and hr_.get("unit") == "true" and "40,000원" in str(hr_.get("rate") or "")):
+                    failures.append("MEETINGCOST: 시급 slider not wired to #hourly %r" % (hr_,))
             mt = {}
             mt_errs = []
             mt_reqs = []
