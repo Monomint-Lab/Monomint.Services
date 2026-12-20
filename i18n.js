@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.15.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.16.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -173,6 +173,15 @@ window.MM_I18N = {
     'card.23.cta': '정산하기',
     'card.23.guide': '가이드·정산 규칙',
     'card.23.short': '간단 N빵부터',
+    'card.24.kicker': 'NO.24 · MEETING',
+    'card.24.title': '이 회의 얼마짜리?',
+    'card.24.desc': '참석자 수와 시급을 넣고 타이머를 켜면 회의 중 쌓이는 비용이 실시간으로 보이고, 커피·회식비로 바꿔 보여줘요.',
+    'card.24.tag1': '실시간 비용',
+    'card.24.tag2': '내 진짜 시급',
+    'card.24.tag3': '결과 복사',
+    'card.24.cta': '타이머 켜기',
+    'card.24.guide': '가이드·계산 기준',
+    'card.24.short': '회의 비용부터',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -355,6 +364,15 @@ window.MM_I18N = {
     'card.23.cta': 'Split it',
     'card.23.guide': 'Guide · rules',
     'card.23.short': 'Quick split first',
+    'card.24.kicker': 'NO.24 · MEETING',
+    'card.24.title': 'What Does This Meeting Cost?',
+    'card.24.desc': 'Enter attendees and hourly pay, start the timer, and watch the meeting cost grow live, converted into coffees and team dinners. (Tool page in Korean.)',
+    'card.24.tag1': 'Live cost',
+    'card.24.tag2': 'Real hourly pay',
+    'card.24.tag3': 'Copy result',
+    'card.24.cta': 'Start timer',
+    'card.24.guide': 'Guide · method',
+    'card.24.short': 'Meeting cost first',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',

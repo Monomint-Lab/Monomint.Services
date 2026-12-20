@@ -5,6 +5,15 @@
 
 ## [Unreleased]
 
+### 2026-12-20 — 「이 회의 얼마짜리?」를 Monomint.ClipBrief에서 도구함으로 옮김 (포털 v1.16.0 · `meeting-cost` v2.1.3)
+
+작업 기록 1220-105 후속(Carpe.diem 님 결정: 저장소 통합 2단계). 계획서 「저장소 통합·정리 계획서 (초안)」 5절 2단계 1번 — 가장 작은 ClipBrief부터 Services로 옮깁니다. 이 PR은 새 위치만 만들고, 옛 주소 `Monomint.ClipBrief/`는 그대로 둡니다(새 주소 라이브 200 확인 뒤 별도 PR에서 canonical·meta refresh 리다이렉트 스텁으로 바꿈). 계산·타이머·환산 문구는 그대로입니다.
+
+#### Added
+- `apps/meeting-cost/index.html` — ClipBrief `index.html`(v2.1.3) 사본. canonical·og:url·JSON-LD·결과 이미지 주소를 새 주소로, 개인정보·약관 링크를 도구함 문서로, GitHub 링크를 이 저장소로 바꿈. pill에 `mm-pill` 클래스를 더해 `tools/qa.py`가 버전을 읽게 함. 저장 키(`monomint.clipbrief.v2`·`clip_brief_memo`)는 같은 오리진이라 바꾸지 않아 기존 입력값이 그대로 이어짐. 가이드는 원래대로 같은 쪽 `#guide` 절.
+- 포털 카드 NO.24(KO/EN 사전 `card.24.*`, CSS 그림 `.card-art--mc`), `sitemap.xml` 주소 1개, `privacy.html` 기기 저장 항목 1줄, `tools/qa.py` `PAGES`·포털 카드 검사(`JS_LIVE24`).
+- 포털 pill·`i18n.js?v=`·`tools/qa.py` 기대값을 v1.16.0으로.
+
 ### 2026-12-20 — 퇴직금·연차수당 계산기 입력칸이 아래 '계산' 버튼에 가리는 것 수리 (`10-severance-leave` v1.0.2)
 
 작업 기록 1220-45(여왕1). 폭 390px(KO/EN)에서 퇴직금·연차수당 두 탭, 프리셋 5종 입력 → 계산 → 결과·계산 근거(퇴직금 12줄·연차 5줄)를 점검했고, 가로 넘침 0·44px 미만 버튼 0·콘솔 오류 0(통계·광고·글꼴 요청은 막고 봄)이었습니다. 한 곳만 고장: 첫 화면에서 세 번째 입력칸(퇴직금 「월 급여」, 연차수당 「월 통상임금」)이 화면 아래에 붙은 '계산' 버튼 띠 뒤에 거의 다 가려져 있고, 그 칸에 포커스가 가도 화면이 올라가지 않았습니다. 계산식·문구는 그대로입니다.
