@@ -78,7 +78,7 @@ PAGES = (
     {"path": "apps/17-mind-tests/guide.html", "label": "/apps/17-mind-tests/guide.html", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
-    {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.4"},
+    {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.5"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -2380,6 +2380,18 @@ def run(live=False):
                 page.wait_for_timeout(150)
                 mc["hourly"] = page.evaluate(read)
                 page.close()
+                # v2.1.5 (1220-139): opening the page must not overwrite the hourly box — a fresh
+                # page keeps the default 19936, and a 시급 직접 share link keeps its own 25000.
+                page = ctx.new_page()
+                page.goto(base + "apps/meeting-cost/", wait_until="load", timeout=30000)
+                page.wait_for_timeout(300)
+                mc["fresh"] = page.evaluate(read)
+                page.close()
+                page = ctx.new_page()
+                page.goto(base + "apps/meeting-cost/#mode=cost&n=4&u=hourly&hr=25000&s=1", wait_until="load", timeout=30000)
+                page.wait_for_timeout(300)
+                mc["shared_hr"] = page.evaluate(read)
+                page.close()
                 ctx.close()
             except Exception as e:
                 failures.append("MEETINGCOST: could not observe the top sliders (%s)" % short_err(str(e)))
@@ -2391,6 +2403,11 @@ def run(live=False):
                     failures.append("MEETINGCOST: 참석 인원 slider not wired to #people %r" % (pp_,))
                 if not (hr_.get("hourly") == "40000" and hr_.get("unit") == "true" and "40,000원" in str(hr_.get("rate") or "")):
                     failures.append("MEETINGCOST: 시급 slider not wired to #hourly %r" % (hr_,))
+                fr_, sh_ = mc.get("fresh") or {}, mc.get("shared_hr") or {}
+                if fr_.get("hourly") != "19936":
+                    failures.append("MEETINGCOST: hourly box overwritten on open, reads %r (default 19936)" % (fr_.get("hourly"),))
+                if not (sh_.get("hourly") == "25000" and "25,000원" in str(sh_.get("rate") or "")):
+                    failures.append("MEETINGCOST: 시급 share link hr=25000 not kept %r" % (sh_,))
             mt = {}
             mt_errs = []
             mt_reqs = []
