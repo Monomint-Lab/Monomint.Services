@@ -1,4 +1,4 @@
-/* MonoMint · NO.10 연차수당·퇴직금 계산기 — KO/EN dictionary (v1.0.1)
+/* MonoMint · NO.10 연차수당·퇴직금 계산기 — KO/EN dictionary (v1.0.2)
    Loaded before ../../assets/i18n.js by index.html and guide.html.
    The Korean text also sits in the markup, so a failed load shows exactly the
    Korean page. Keys starting with `guide.` belong to guide.html, which copies
@@ -121,7 +121,7 @@ window.MM_I18N = {
     'tools.guideDesc': '평균임금과 통상임금 차이, 연차 발생 규칙, 퇴직소득세, 자주 묻는 질문 8가지를 정리했습니다.',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · 퇴직금·연차수당 계산기 v1.0.1 · 입력값은 이 브라우저에만 저장됩니다.',
+    'foot.note': 'MonoMint by Carpe.diem · 퇴직금·연차수당 계산기 v1.0.2 · 입력값은 이 브라우저에만 저장됩니다.',
     'foot.guide': '가이드',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -260,7 +260,7 @@ window.MM_I18N = {
     'tools.guideDesc': 'Average vs ordinary wage, how leave is earned, retirement income tax and eight common questions.',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
-    'foot.note': 'MonoMint by Carpe.diem · Severance & leave pay v1.0.1 · What you type stays in this browser.',
+    'foot.note': 'MonoMint by Carpe.diem · Severance & leave pay v1.0.2 · What you type stays in this browser.',
     'foot.guide': 'Guide',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
