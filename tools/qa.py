@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.15.0"},
+    {"path": "", "label": "/", "pill": "v1.16.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.1"},
@@ -78,6 +78,7 @@ PAGES = (
     {"path": "apps/17-mind-tests/guide.html", "label": "/apps/17-mind-tests/guide.html", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.3"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -536,6 +537,16 @@ JS_LIVE23 = r"""
   const u = 'https://monomint-lab.github.io/Monomint.Tools/split-bill/';
   const a = document.querySelector('a.card-main[href="' + u + '"]');
   const g = document.querySelector('a.card-guide[href="' + u + 'guide.html"]');
+  return a && g && !a.target && !g.target ? a.getAttribute('href') : null;
+}
+"""
+
+# NO.24 meeting-cost moved in from Monomint.ClipBrief (2026-12-20); its guide is
+# the #guide section of the same page.
+JS_LIVE24 = r"""
+() => {
+  const a = document.querySelector('a.card-main[href="apps/meeting-cost/"]');
+  const g = document.querySelector('a.card-guide[href="apps/meeting-cost/#guide"]');
   return a && g && !a.target && !g.target ? a.getAttribute('href') : null;
 }
 """
@@ -1043,6 +1054,7 @@ def run(live=False):
             live21 = None
             live22 = None
             live23 = None
+            live24 = None
             live15 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
@@ -1064,6 +1076,7 @@ def run(live=False):
                 live21 = page.evaluate(JS_LIVE21)
                 live22 = page.evaluate(JS_LIVE22)
                 live23 = page.evaluate(JS_LIVE23)
+                live24 = page.evaluate(JS_LIVE24)
             except Exception as e:
                 failures.append("PORTAL: could not observe (%s)" % short_err(str(e)))
             if soon and soon.get("present"):
@@ -1107,6 +1120,8 @@ def run(live=False):
                 failures.append("PORTAL: no live 18-yearend-docs card (main link + guide pill)")
             if not live23:
                 failures.append("PORTAL: no live split-bill card (Monomint.Tools link + guide pill, same tab)")
+            if not live24:
+                failures.append("PORTAL: no live meeting-cost card (main link + #guide pill, same tab)")
             if portal_errs:
                 failures.append("PORTAL: %d console/page error(s): %s" % (len(portal_errs), short_err(portal_errs[0])))
             # Internal links: any relative href the site owns must be 200.
