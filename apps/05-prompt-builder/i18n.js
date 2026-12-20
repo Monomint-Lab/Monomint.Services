@@ -1,4 +1,4 @@
-/* MonoMint · NO.05 AI 프롬프트 제조기 — KO/EN dictionary (v1.4.1)
+/* MonoMint · NO.05 AI 프롬프트 제조기 — KO/EN dictionary (v1.5.0)
    Loaded before ../../assets/i18n.js.
 
    MM_I18N     flat strings for the page (data-i18n hooks) and for the app script
@@ -52,6 +52,10 @@ window.MM_I18N = {
     'preset.pareto.sub': '핵심 20%와 치명적 실수',
     'experts.title': '클로드 전문가 프롬프트',
     'experts.desc': '계획 검증·결정·글 다듬기에 쓰는 전문가식 질문 7가지입니다. 누르면 같은 방식으로 아래 프롬프트가 바뀝니다.',
+    'preset.geo': 'AI 검색 노출 점검',
+    'preset.geo.sub': '손님 질문 10개 + 소개글 고치기',
+    'shop.title': '가게 사장님용',
+    'shop.desc': 'ChatGPT·제미나이 같은 AI 검색에 우리 가게가 나오는지 점검하는 프롬프트입니다. 가게 이름·지역·업종만 적으면 됩니다.',
 
     'content.aria': '내 내용과 분위기',
     'content.title': '내 내용과 분위기',
@@ -148,7 +152,7 @@ window.MM_I18N = {
     'tools.guideDesc': '프리셋 7종 사용법과 톤·분량 고르는 요령, 실전 3장면, 자주 묻는 질문을 모았습니다.',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · 프롬프트 제조기 v1.4.1 · 입력은 이 기기에만 저장됩니다.',
+    'foot.note': 'MonoMint by Carpe.diem · 프롬프트 제조기 v1.5.0 · 입력은 이 기기에만 저장됩니다.',
     'foot.guide': '가이드·활용 예시',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -220,6 +224,10 @@ window.MM_I18N = {
     'preset.pareto.sub': 'the key 20% and the fatal mistakes',
     'experts.title': 'Claude expert prompts',
     'experts.desc': 'Seven expert-style questions for testing a plan, making a decision or tightening a text. Press one and the prompt below changes the same way.',
+    'preset.geo': 'AI search check',
+    'preset.geo.sub': '10 customer questions + a better intro',
+    'shop.title': 'For local shop owners',
+    'shop.desc': 'A prompt that checks whether AI search such as ChatGPT or Gemini would name your shop. Just write the shop name, area and type of business.',
 
     'content.aria': 'Your text and tone',
     'content.title': 'Your text and tone',
@@ -316,7 +324,7 @@ window.MM_I18N = {
     'tools.guideDesc': 'How to use the seven presets, how to choose tone and length, three real scenarios and the FAQ.',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
-    'foot.note': 'MonoMint by Carpe.diem · prompt maker v1.4.1 · what you type stays on this device.',
+    'foot.note': 'MonoMint by Carpe.diem · prompt maker v1.5.0 · what you type stays on this device.',
     'foot.guide': 'Guide & examples',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
@@ -530,6 +538,19 @@ window.MM_DATA_EN = {
       rules: 'Leave out tips with weak grounds. Write [check] when you are not sure',
       tone: 'pro', length: 'normal', formatChip: 'bullet',
       sample: 'Getting Google AdSense approval for a new blog with 12 posts so far.'
+    },
+    geo: {
+      label: 'AI search check',
+      sub: '10 customer questions + a better intro',
+      contentLabel: 'Shop name, area and type of business',
+      ph: 'e.g. Mint Coffee · Mangwon-dong, Seoul · neighbourhood cafe · current intro',
+      role: 'a local marketer who fixes how a neighbourhood shop is described online',
+      context: '[shop name, area (neighbourhood), type of business, the intro you use now]',
+      task: 'List 10 questions customers would ask AI search such as ChatGPT or Gemini about this area and type of business, check which facts the intro needs for the shop to come up as an answer (signature items, price range, opening hours, location, parking, what makes it different), then write a better intro',
+      format: '10 customer questions (numbered) → checklist table (fact · there now / missing · what to add) → improved intro of about 120 words + a 30-word short version',
+      rules: 'Do not invent menu items, prices, reviews or awards I did not give; write [check] instead. Do not use unverified claims such as "best" or "No. 1". Do not promise that the shop will appear in AI search',
+      tone: 'pro', length: 'long', formatChip: 'table',
+      sample: 'Shop name: Mint Coffee (example) / Area: Mangwon-dong, Seoul / Business: neighbourhood cafe / Current intro: A cosy cafe. Come and visit us.'
     }
   },
 
