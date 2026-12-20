@@ -80,8 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const costDisplay = document.querySelector('#cost');
   const timeDisplay = document.querySelector('#meetingTime');
   let seconds = 0;
-  if (hourlyInput) hourlyInput.value = '30000';
-  if (costDisplay) costDisplay.textContent = '30,000';
+  // v2.1.5(1220-139): 예전엔 여기서 시급 칸을 30000으로 덮어써 기본값(19,936원)과 공유 링크·저장된 시급이 화면에서 바뀌었다 — 덮어쓰지 않는다.
   
   let isTimerRunning = false;
   const timerToggleBtn = document.querySelector('#timerToggleBtn');
@@ -133,6 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hourlySlider.value = Math.min(Math.max(val, Number(hourlySlider.min)), Number(hourlySlider.max));
       }
     });
+    hourlySlider.value = Math.min(Math.max(parseFloat(hourlyInput.value) || 0, Number(hourlySlider.min)), Number(hourlySlider.max));  // 처음 위치도 시급 칸 값에 맞춤
   }
   const attendeesSlider = document.querySelector('#attendeesSlider');
   const attendeesVal = document.querySelector('#attendeesSliderVal');
@@ -847,7 +847,7 @@ h1 em{font-style:normal;color:var(--mm-mint)}
       </span>
     </a>
     <div class="top-right">
-      <span class="pill mm-pill">v2.1.4</span>
+      <span class="pill mm-pill">v2.1.5</span>
       <a class="navlink" href="#guide">가이드</a>
     </div>
   </div>
