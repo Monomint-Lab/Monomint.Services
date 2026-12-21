@@ -48,8 +48,8 @@ PAGES = (
     {"path": "", "label": "/", "pill": "v1.16.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
-    {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.5.0"},
-    {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.5.0"},
+    {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.6.0"},
+    {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.6.0"},
     {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.1"},
     {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.1.1"},
     {"path": "apps/10-severance-leave/", "label": "/apps/10-severance-leave/", "pill": "v1.0.2"},
@@ -1322,7 +1322,7 @@ def run(live=False):
             except Exception as e:
                 failures.append("PROMPTBUILDER: could not observe (%s)" % short_err(str(e)))
             pb_ok = (
-                pb.get("presets") == 15 and pb.get("experts") == 7
+                pb.get("presets") == 19 and pb.get("experts") == 11
                 and (pb.get("preview") or "").startswith("## 역할")
                 and "## 할 일" in (pb.get("preview") or "")
                 and "## 지킬 것" in (pb.get("preview") or "")
