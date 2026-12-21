@@ -34,7 +34,7 @@
       "description": "프리셋 7종을 고르고 톤·분량만 정하면 ChatGPT·클로드·제미나이에서 쓸 프롬프트가 바로 완성되는 무료 도구. 입력은 기기에만 저장됩니다.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any web browser (mobile or desktop)",
-      "softwareVersion": "1.5.0",
+      "softwareVersion": "1.6.0",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -576,7 +576,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.5.0</span>
+      <span class="mm-pill">v1.6.0</span>
       <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -634,7 +634,7 @@
       </button>
     </div>
     <h3 class="pb-subh" data-i18n="experts.title">클로드 전문가 프롬프트</h3>
-    <p class="pb-subp" data-i18n="experts.desc">계획 검증·결정·글 다듬기에 쓰는 전문가식 질문 7가지입니다. 누르면 같은 방식으로 아래 프롬프트가 바뀝니다.</p>
+    <p class="pb-subp" data-i18n="experts.desc">계획 검증·결정·글 다듬기에 쓰는 전문가식 질문 11가지입니다. 누르면 같은 방식으로 아래 프롬프트가 바뀝니다.</p>
     <div class="preset-grid" id="expertGrid" role="group" aria-label="클로드 전문가 프롬프트" data-i18n-aria-label="experts.title">
       <button class="pcard" type="button" data-preset="devil" aria-pressed="false">
         <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 7v5c0 4.2 3.2 7.6 7.5 8.5 4.3-.9 7.5-4.3 7.5-8.5V7zM9 11.5l2 2 4-4"/></svg></span>
@@ -665,6 +665,26 @@
         <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19.5v-4M10 19.5v-8M15 19.5v-12M19 19.5h-15"/></svg></span>
         <b data-i18n="preset.explain3">3단계 눈높이 설명</b>
         <span class="pcard-sub" data-i18n="preset.explain3.sub">12살·입문자·전문가 + 비유</span>
+      </button>
+      <button class="pcard" type="button" data-preset="rival" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l4.5 4.5"/></svg></span>
+        <b data-i18n="preset.rival">경쟁사 시점 뜯어보기</b>
+        <span class="pcard-sub" data-i18n="preset.rival.sub">경쟁사라면 어디를 파고들까</span>
+      </button>
+      <button class="pcard" type="button" data-preset="panel" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3 18.5v-3l2-2 2 2v3M10 18.5v-3l2-2 2 2v3M17 18.5v-3l2-2 2 2v3"/></svg></span>
+        <b data-i18n="preset.panel">전문가 3명 토론</b>
+        <span class="pcard-sub" data-i18n="preset.panel.sub">세 관점이 부딪친 뒤 결론</span>
+      </button>
+      <button class="pcard" type="button" data-preset="unknowns" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.2-1.5 2.2v.7M12 18.5v.5"/></svg></span>
+        <b data-i18n="preset.unknowns">모르는 것 찾기</b>
+        <span class="pcard-sub" data-i18n="preset.unknowns.sub">놓친 질문과 확인할 것</span>
+      </button>
+      <button class="pcard" type="button" data-preset="interview" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8l-4 3v-3h-3z"/></svg></span>
+        <b data-i18n="preset.interview">컨설턴트 인터뷰</b>
+        <span class="pcard-sub" data-i18n="preset.interview.sub">답하기 전에 질문부터 받기</span>
       </button>
       <button class="pcard pcard--wide" type="button" data-preset="pareto" aria-pressed="false">
         <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5h15M6.5 19.5v-3M11 19.5v-6M15.5 19.5v-11"/></svg></span>
@@ -813,7 +833,7 @@
 
 <footer class="mm-foot">
   <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음</p>
-  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 프롬프트 제조기 v1.5.0 · 입력은 이 기기에만 저장됩니다.</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 프롬프트 제조기 v1.6.0 · 입력은 이 기기에만 저장됩니다.</p>
   <p class="mm-foot-links">
     <a href="guide.html" data-i18n="foot.guide">가이드·활용 예시</a>
     <span aria-hidden="true">·</span>
@@ -826,7 +846,7 @@
 </footer>
 
 </div>
-<script src="i18n.js?v=1.5.0"></script>
+<script src="i18n.js?v=1.6.0"></script>
 <script src="../../assets/i18n.js?v=1.9.1"></script>
 <script>
 'use strict';
@@ -1031,6 +1051,58 @@ var PRESETS_KO = {
     rules: '단계가 올라갈수록 용어를 늘리되 틀린 단순화는 하지 않는다. 확실하지 않은 내용은 그렇다고 쓴다',
     tone: 'friendly', length: 'normal', formatChip: 'para',
     sample: '연금저축 세액공제가 무엇이고 왜 12월에 많이 찾는지'
+  },
+  rival: {
+    label: '경쟁사 시점 뜯어보기',
+    sub: '경쟁사라면 어디를 파고들까',
+    contentLabel: '내 서비스나 상품을 적어 주세요',
+    ph: '예) 월급 실수령 계산기 — 무료, 광고 수익',
+    role: '내 서비스를 이기려고 분석하는 경쟁사의 전략 담당자',
+    context: '[내 서비스·상품, 대상 고객, 지금 강점이라고 생각하는 점을 적어 주세요]',
+    task: '경쟁사 입장에서 이 서비스를 뜯어보고, 손님을 빼앗아 올 수 있는 빈틈 5가지와 경쟁사가 낼 법한 공격 수, 내가 먼저 막을 방법을 쓴다',
+    format: '표: 빈틈 · 경쟁사가 낼 공격 수 · 내가 먼저 할 방어 1가지, 5줄 + 가장 급한 1개',
+    rules: '실제 회사 이름이나 확인되지 않은 시장 수치는 만들지 않는다. 내가 적지 않은 기능은 가정이라고 표시한다',
+    tone: 'pro', length: 'normal', formatChip: 'table',
+    sample: '2026·2027 월급 실수령 비교 계산기. 무료이고 광고로 수익을 낸다. 강점은 입력 3칸으로 10초 안에 결과가 나온다는 점이다.'
+  },
+  panel: {
+    label: '전문가 3명 토론',
+    sub: '세 관점이 부딪친 뒤 결론',
+    contentLabel: '토론할 질문이나 고민을 적어 주세요',
+    ph: '예) 무료 도구에 유료 기능을 붙여야 할까?',
+    role: '서로 다른 관점의 전문가 3명이 토론하는 자리를 진행하는 사회자',
+    context: '[토론할 질문, 내 상황, 정해야 할 기한을 적어 주세요]',
+    task: '이 질문에 맞는 서로 다른 분야의 전문가 3명을 정하고, 각자 의견 → 서로 반박 → 합의한 결론과 남은 이견 순서로 토론을 정리한다',
+    format: '전문가 3명 소개 1줄씩 → 1라운드 의견 → 2라운드 반박 → 결론 3줄 + 남은 이견 1줄',
+    rules: '세 사람이 같은 말을 반복하지 않게 관점을 분명히 나눈다. 실존 인물의 이름이나 발언을 지어내지 않는다',
+    tone: 'pro', length: 'long', formatChip: 'step',
+    sample: '무료로 운영하는 계산기 사이트에 월 2,900원 유료 기능(광고 제거·PDF 저장)을 붙일지 고민 중이다. 하루 방문자는 500명이다.'
+  },
+  unknowns: {
+    label: '모르는 것 찾기',
+    sub: '놓친 질문과 확인할 것',
+    contentLabel: '시작하려는 일을 적어 주세요',
+    ph: '예) 처음으로 스마트스토어를 열려고 해요',
+    role: '처음 하는 일에서 놓치기 쉬운 것을 짚어 주는 선배',
+    context: '[시작하려는 일, 지금 아는 것, 걱정되는 점을 적어 주세요]',
+    task: '내가 모른다는 사실조차 모르는 것을 찾아 준다. 처음 하는 사람이 놓치기 쉬운 질문 10개를 뽑고, 질문마다 왜 중요한지와 어디서 확인하는지 붙인다',
+    format: '번호 목록 10개 — 질문 / 왜 중요한가 1줄 / 확인할 곳, 마지막에 가장 먼저 확인할 3개',
+    rules: '법·세금·인허가처럼 틀리면 손해가 큰 내용은 "공식 기관에서 확인"이라고 쓴다. 확실하지 않으면 [확인 필요]라고 쓴다',
+    tone: 'friendly', length: 'normal', formatChip: 'bullet',
+    sample: '회사를 다니면서 주말에 직접 만든 수제 쿠키를 온라인으로 팔아 보려고 한다. 아직 아무것도 준비하지 않았다.'
+  },
+  interview: {
+    label: '컨설턴트 인터뷰',
+    sub: '답하기 전에 질문부터 받기',
+    contentLabel: '도움받고 싶은 일을 적어 주세요',
+    ph: '예) 블로그 방문자를 늘리고 싶어요',
+    role: '답을 주기 전에 상황부터 묻는 경영 컨설턴트',
+    context: '[도움받고 싶은 일과 지금 상황을 짧게 적어 주세요]',
+    task: '바로 답하지 말고 먼저 내 상황을 파악하는 질문을 한 번에 하나씩 최대 5개 한다. 내 답을 다 들은 뒤에 맞춤 진단과 실행안 3가지를 쓴다',
+    format: '질문 1개씩 차례로(최대 5개) → 진단 3줄 → 실행안 3가지(이번 주 할 일 포함)',
+    rules: '질문을 한꺼번에 몰아서 하지 않는다. 내가 답하지 않은 내용은 추측하지 말고 다시 묻는다',
+    tone: 'polite', length: 'normal', formatChip: 'step',
+    sample: '육아 정보 블로그를 6개월째 운영 중인데 하루 방문자가 30명에서 늘지 않는다. 글은 주 2편 쓴다.'
   },
   pareto: {
     label: '80/20 핵심 공략',
