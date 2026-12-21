@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.16.0"},
+    {"path": "", "label": "/", "pill": "v1.16.1"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.6.0"},
@@ -78,7 +78,7 @@ PAGES = (
     {"path": "apps/17-mind-tests/guide.html", "label": "/apps/17-mind-tests/guide.html", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
-    {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.5"},
+    {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.6"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
