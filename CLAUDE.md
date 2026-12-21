@@ -115,14 +115,21 @@ apps/12-before-too-late/       부모님 인터뷰 질문 (index·guide·i18n·q
 apps/13-card-video-maker/      카드 영상 메이커 (index·guide·i18n·engine·app·tests)
 apps/14-demo-recorder/         데모 녹화 메이커 (index·guide·i18n·engine·app·tests)
 apps/15-ai-tool-router/        AI 도구 최저가 추천기 (index·guide·style·i18n·engine·app·data/tools.json·tests)
+apps/16-post-precheck/        SNS 글 점검기 (index·guide·style·i18n·score·app·tests)
+apps/17-mind-tests/           3분 심리테스트 (index·guide·style·i18n·engine·app·tests)
+apps/18-yearend-docs/         연말정산 서류 챙김이 (index·guide·style·docs·app·tests)
 apps/invisible-work/          마음 노동 영수증 (index·guide·style·i18n·tasks·audit·app·tests)
 apps/pension-tax-refund/      연금저축·IRP·ISA 절세 환급 계산기 (index·guide·style·i18n·calc·app·tests)
 apps/cheongyak-score/         청약 가점 계산기 (index·guide·style·i18n·calc·app·tests)
 apps/gift-money/              경조사비·명절 용돈 가이드 (index·guide·style·i18n·calc·app·tests)
+apps/meeting-cost/            이 회의 얼마짜리? · 내 진짜 시급 (index 한 파일)
 assets/                        brand.css · portal.css · legal.css · i18n.js · 아이콘
 tools/qa.py                    배포 전 검증 (Playwright)
 privacy.html · terms.html      개인정보처리방침·이용약관
 sitemap.xml · robots.txt · manifest.webmanifest
+appsintoss/                    앱인토스용 묶음 (monomint-leak-check)
+README.md · CHANGELOG.md · HANDOFF.md · LEGAL.md
+.github/workflows/ci.yml       PR·main push 검사
 ```
 
 **푸시 전 필수 검증 (하나라도 실패하면 푸시 금지)**
