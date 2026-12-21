@@ -620,3 +620,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
 }
+
+/* v2.0.2 (1221-74) — related-tool links under the grid were bare 20px-tall
+   anchors; give them a 44px tap row that wraps on 320px. */
+.card-rel { margin-top: 20px; }
+.card-rel-title { margin: 0 0 8px; color: var(--mm-soft); font-size: 14px; font-weight: 700; }
+.card-rel-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.card-rel-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mm-tap, 44px);
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 242, 199, .3);
+  color: var(--mint);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.card-rel-links a:hover { background: rgba(56, 242, 199, .1); }
+.card-rel-links a:focus-visible { outline: 2px solid rgba(56, 242, 199, .6); outline-offset: 2px; }

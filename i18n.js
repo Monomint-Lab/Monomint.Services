@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.16.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.16.1)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -182,6 +182,10 @@ window.MM_I18N = {
     'card.24.cta': '타이머 켜기',
     'card.24.guide': '가이드·계산 기준',
     'card.24.short': '회의 비용부터',
+    'rel.title': '연관 계산 도구',
+    'rel.10': '퇴직금·연차 계산기',
+    'rel.06': '시험지 생성기',
+    'rel.11': '누수 유형 테스트',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음',
     'foot.note': '입력한 값은 이 기기의 브라우저에만 저장됩니다. 게임과 결정 도구는 <b>MonoMint 아케이드</b>에 있습니다.',
@@ -373,6 +377,10 @@ window.MM_I18N = {
     'card.24.cta': 'Start timer',
     'card.24.guide': 'Guide · method',
     'card.24.short': 'Meeting cost first',
+    'rel.title': 'Related calculators',
+    'rel.10': 'Severance & leave pay',
+    'rel.06': 'Exam maker',
+    'rel.11': 'Leak type test',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
     'foot.note': 'What you type stays in this browser only. The games and the decision tool live in the <b>MonoMint arcade</b>.',
