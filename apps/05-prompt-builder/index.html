@@ -34,7 +34,7 @@
       "description": "프리셋 7종을 고르고 톤·분량만 정하면 ChatGPT·클로드·제미나이에서 쓸 프롬프트가 바로 완성되는 무료 도구. 입력은 기기에만 저장됩니다.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any web browser (mobile or desktop)",
-      "softwareVersion": "1.4.1",
+      "softwareVersion": "1.5.0",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -576,7 +576,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.4.1</span>
+      <span class="mm-pill">v1.5.0</span>
       <a class="mm-navlink" href="guide.html" data-i18n="nav.guide">가이드</a>
       <span class="lang-slot" data-lang-slot></span>
     </div>
@@ -670,6 +670,15 @@
         <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5h15M6.5 19.5v-3M11 19.5v-6M15.5 19.5v-11"/></svg></span>
         <b data-i18n="preset.pareto">80/20 핵심 공략</b>
         <span class="pcard-sub" data-i18n="preset.pareto.sub">핵심 20%와 치명적 실수</span>
+      </button>
+    </div>
+    <h3 class="pb-subh" data-i18n="shop.title">가게 사장님용</h3>
+    <p class="pb-subp" data-i18n="shop.desc">ChatGPT·제미나이 같은 AI 검색에 우리 가게가 나오는지 점검하는 프롬프트입니다. 가게 이름·지역·업종만 적으면 됩니다.</p>
+    <div class="preset-grid" id="shopGrid" role="group" aria-label="가게 사장님용" data-i18n-aria-label="shop.title">
+      <button class="pcard pcard--wide" type="button" data-preset="geo" aria-pressed="false">
+        <span class="pcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s6-5.4 6-10.5a6 6 0 0 0-12 0c0 5.1 6 10.5 6 10.5zM12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span>
+        <b data-i18n="preset.geo">AI 검색 노출 점검</b>
+        <span class="pcard-sub" data-i18n="preset.geo.sub">손님 질문 10개 + 소개글 고치기</span>
       </button>
     </div>
   </section>
@@ -804,7 +813,7 @@
 
 <footer class="mm-foot">
   <p class="mm-foot-line" data-i18n-html="foot.line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음</p>
-  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 프롬프트 제조기 v1.4.1 · 입력은 이 기기에만 저장됩니다.</p>
+  <p class="mm-foot-note" data-i18n="foot.note">MonoMint by Carpe.diem · 프롬프트 제조기 v1.5.0 · 입력은 이 기기에만 저장됩니다.</p>
   <p class="mm-foot-links">
     <a href="guide.html" data-i18n="foot.guide">가이드·활용 예시</a>
     <span aria-hidden="true">·</span>
@@ -817,7 +826,7 @@
 </footer>
 
 </div>
-<script src="i18n.js?v=1.4.1"></script>
+<script src="i18n.js?v=1.5.0"></script>
 <script src="../../assets/i18n.js?v=1.9.1"></script>
 <script>
 'use strict';
@@ -1035,6 +1044,19 @@ var PRESETS_KO = {
     rules: '근거가 약한 팁은 넣지 않는다. 확실하지 않으면 [확인 필요]라고 쓴다',
     tone: 'pro', length: 'normal', formatChip: 'bullet',
     sample: '처음 만든 블로그로 구글 애드센스 승인을 받는 법. 지금 글은 12편이다.'
+  },
+  geo: {
+    label: 'AI 검색 노출 점검',
+    sub: '손님 질문 10개 + 소개글 고치기',
+    contentLabel: '가게 이름·지역·업종을 적어 주세요',
+    ph: '예) 민트커피 · 서울 망원동 · 동네 카페 · 지금 소개글',
+    role: '동네 가게의 온라인 소개를 손보는 지역 마케팅 담당자',
+    context: '[가게 이름, 지역(동네), 업종, 지금 쓰는 소개글을 적어 주세요]',
+    task: 'ChatGPT·제미나이 같은 AI 검색에 손님이 이 지역·업종으로 물어볼 질문 10개를 만들고, 그 질문에 우리 가게가 답으로 나오려면 소개글에 있어야 할 정보(대표 메뉴·가격대·영업시간·위치·주차·특징)를 점검한 뒤 고친 소개글을 쓴다',
+    format: '손님 질문 10개(번호) → 점검표(정보 · 지금 있음/없음 · 채울 내용) → 고친 소개글 300자 + 짧은 버전 80자',
+    rules: '내가 적지 않은 메뉴·가격·후기·수상 경력은 만들지 않고 [확인 필요]로 둔다. "최고"·"1등" 같은 확인 안 된 표현은 쓰지 않는다. AI 검색 노출을 보장한다고 쓰지 않는다',
+    tone: 'pro', length: 'long', formatChip: 'table',
+    sample: '가게 이름: 민트커피(예시) / 지역: 서울 망원동 / 업종: 동네 카페 / 지금 소개글: 따뜻한 분위기의 카페입니다. 많이 놀러 오세요.'
   }
 };
 

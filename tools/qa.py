@@ -48,8 +48,8 @@ PAGES = (
     {"path": "", "label": "/", "pill": "v1.16.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
-    {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.4.1"},
-    {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.4.1"},
+    {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.5.0"},
+    {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.5.0"},
     {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.1"},
     {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.1.1"},
     {"path": "apps/10-severance-leave/", "label": "/apps/10-severance-leave/", "pill": "v1.0.2"},
@@ -1312,10 +1312,17 @@ def run(live=False):
                   const g = document.getElementById('expertGrid'), c = document.querySelector('#expertGrid [data-preset="pareto"]');
                   return !!(g && c) && c.getBoundingClientRect().width >= g.clientWidth - 2;
                 }""")
+                # v1.5.0 — the shop owners' AI search check (GEO) fills the
+                # ten-question brief and keeps the made-up facts as [확인 필요].
+                page.locator('[data-preset="geo"]').click()
+                page.wait_for_timeout(150)
+                geo_txt = page.locator("#preview").inner_text()
+                pb["geo_ok"] = all(k in geo_txt for k in ("질문 10개", "점검표", "[확인 필요]", "보장"))
+                pb["geo_on"] = page.locator('[data-preset="geo"]').get_attribute("aria-pressed")
             except Exception as e:
                 failures.append("PROMPTBUILDER: could not observe (%s)" % short_err(str(e)))
             pb_ok = (
-                pb.get("presets") == 14 and pb.get("experts") == 7
+                pb.get("presets") == 15 and pb.get("experts") == 7
                 and (pb.get("preview") or "").startswith("## 역할")
                 and "## 할 일" in (pb.get("preview") or "")
                 and "## 지킬 것" in (pb.get("preview") or "")
@@ -1326,12 +1333,13 @@ def run(live=False):
                 and "복사했어요" in (pb.get("toast") or "")
                 and pb.get("order_ok") and pb.get("order_wide")
                 and pb.get("premortem_ok") and pb.get("premortem_on") == "true" and pb.get("expert_wide")
+                and pb.get("geo_ok") and pb.get("geo_on") == "true"
             )
             if pb and not pb_ok:
-                failures.append("PROMPTBUILDER: preset/chip/copy did not work (presets=%r content=%r tone=%r count=%r toast=%r order=%r wide=%r experts=%r premortem=%r/%r expert_wide=%r)"
+                failures.append("PROMPTBUILDER: preset/chip/copy did not work (presets=%r content=%r tone=%r count=%r toast=%r order=%r wide=%r experts=%r premortem=%r/%r expert_wide=%r geo=%r/%r)"
                                 % (pb.get("presets"), pb.get("has_content"), pb.get("has_tone"),
                                    pb.get("count2"), pb.get("toast"), pb.get("order_ok"), pb.get("order_wide"),
-                                   pb.get("experts"), pb.get("premortem_ok"), pb.get("premortem_on"), pb.get("expert_wide")))
+                                   pb.get("experts"), pb.get("premortem_ok"), pb.get("premortem_on"), pb.get("expert_wide"), pb.get("geo_ok"), pb.get("geo_on")))
             if pb_errs:
                 failures.append("PROMPTBUILDER: %d console/page error(s): %s" % (len(pb_errs), short_err(pb_errs[0])))
                 pb_ok = False
