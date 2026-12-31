@@ -14,8 +14,8 @@
       types: {
         direct: { color: '#38f2c7', tool: 'prompt' },
         warm:   { color: '#ffb38a', tool: 'gift' },
-        fun:    { color: '#ffd84d', tool: 'video' },
-        calm:   { color: '#8fb8ff', tool: 'router' }
+        fun:    { color: '#ffd84d', tool: 'post' },
+        calm:   { color: '#8fb8ff', tool: 'invisible' }
       },
       /* picks[q][option] = type the option feeds */
       picks: [
@@ -33,7 +33,7 @@
       types: {
         cave:   { color: '#8fb8ff', tool: 'invisible' },
         people: { color: '#ffb38a', tool: 'parents' },
-        move:   { color: '#38f2c7', tool: 'video' },
+        move:   { color: '#38f2c7', tool: 'post' },
         nap:    { color: '#c9a7ff', tool: 'leave' }
       },
       picks: [
@@ -50,8 +50,8 @@
     travel: {
       types: {
         planner: { color: '#8fb8ff', tool: 'prompt' },
-        wander:  { color: '#38f2c7', tool: 'router' },
-        foodie:  { color: '#ffd84d', tool: 'video' },
+        wander:  { color: '#38f2c7', tool: 'invisible' },
+        foodie:  { color: '#ffd84d', tool: 'post' },
         stay:    { color: '#c9a7ff', tool: 'leave' }
       },
       picks: [
@@ -73,8 +73,7 @@
   var TOOLS = {
     prompt:    '../05-prompt-builder/',
     gift:      '../gift-money/',
-    video:     '../13-card-video-maker/',
-    router:    '../15-ai-tool-router/',
+    post:      '../16-post-precheck/',
     invisible: '../invisible-work/',
     parents:   '../12-before-too-late/',
     leave:     '../10-severance-leave/'

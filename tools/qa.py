@@ -342,6 +342,16 @@ JS_LIVE13 = r"""
 }
 """
 
+# 2027-01-01 (대표님 「숨겨」): these five services stay reachable at their URLs
+# but must not be listed or linked from the portal any more.
+JS_HIDDEN_CARDS = r"""
+() => {
+  const ids = ["11-life-leak-quiz", "13-card-video-maker", "14-demo-recorder", "15-ai-tool-router", "17-mind-tests"];
+  return [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href') || '')
+    .filter(h => ids.some(id => h.includes(id)));
+}
+"""
+
 JS_LIVE15 = r"""
 () => {
   const a = document.querySelector('a.card-main[href="apps/15-ai-tool-router/"]');
@@ -1043,19 +1053,16 @@ def run(live=False):
             links = []
             live06 = None
             live10 = None
-            live11 = None
+            hidden_links = []
             live12 = None
-            live13 = None
             live16 = None
             live17 = None
             live18 = None
             live19 = None
             live20 = None
-            live21 = None
             live22 = None
             live23 = None
             live24 = None
-            live15 = None
             try:
                 page.goto(base, wait_until="load", timeout=30000)
                 page.wait_for_timeout(400)
@@ -1063,17 +1070,13 @@ def run(live=False):
                 links = page.evaluate(JS_LINKS)
                 live06 = page.evaluate(JS_LIVE06)
                 live10 = page.evaluate(JS_LIVE10)
-                live11 = page.evaluate(JS_LIVE11)
+                hidden_links = page.evaluate(JS_HIDDEN_CARDS)
                 live12 = page.evaluate(JS_LIVE12)
-                live13 = page.evaluate(JS_LIVE13)
-                live14 = page.evaluate(JS_LIVE14)
-                live15 = page.evaluate(JS_LIVE15)
                 live16 = page.evaluate(JS_LIVE16)
                 live17 = page.evaluate(JS_LIVE17)
                 live18 = page.evaluate(JS_LIVE18)
                 live19 = page.evaluate(JS_LIVE19)
                 live20 = page.evaluate(JS_LIVE20)
-                live21 = page.evaluate(JS_LIVE21)
                 live22 = page.evaluate(JS_LIVE22)
                 live23 = page.evaluate(JS_LIVE23)
                 live24 = page.evaluate(JS_LIVE24)
@@ -1094,16 +1097,10 @@ def run(live=False):
                 failures.append("PORTAL: no queued card and no live 06-exam-maker card")
             if not live10:
                 failures.append("PORTAL: no live 10-severance-leave card (main link + guide pill)")
-            if not live11:
-                failures.append("PORTAL: no live 11-life-leak-quiz card (main link + guide pill)")
+            if hidden_links:
+                failures.append("PORTAL: hidden service link(s) still on the portal - %s" % ", ".join(hidden_links[:4]))
             if not live12:
                 failures.append("PORTAL: no live 12-before-too-late card (main link + guide pill)")
-            if not live13:
-                failures.append("PORTAL: no live 13-card-video-maker card (main link + guide pill)")
-            if not live14:
-                failures.append("PORTAL: no live 14-demo-recorder card (main link + guide pill)")
-            if not live15:
-                failures.append("PORTAL: no live 15-ai-tool-router card (main link + guide pill)")
             if not live16:
                 failures.append("PORTAL: no live invisible-work card (main link + guide pill)")
             if not live17:
@@ -1114,8 +1111,6 @@ def run(live=False):
                 failures.append("PORTAL: no live gift-money card (main link + guide pill)")
             if not live20:
                 failures.append("PORTAL: no live 16-post-precheck card (main link + guide pill)")
-            if not live21:
-                failures.append("PORTAL: no live 17-mind-tests card (main link + guide pill)")
             if not live22:
                 failures.append("PORTAL: no live 18-yearend-docs card (main link + guide pill)")
             if not live23:
@@ -1137,8 +1132,8 @@ def run(live=False):
                     broken.append("%s -> %s" % (href, code))
             if broken:
                 failures.append("PORTAL: internal link(s) not 200 - %s" % ", ".join(broken[:4]))
-            detail["portal"] = {"ok": not portal_errs and not broken and (bool(soon.get("present")) or bool(live06)) and bool(live10) and bool(live11),
-                                "soon": soon, "live_06": live06, "live_10": live10, "live_11": live11, "internal_links": sorted(set(internal)), "broken": broken,
+            detail["portal"] = {"ok": not portal_errs and not broken and not hidden_links and (bool(soon.get("present")) or bool(live06)) and bool(live10),
+                                "soon": soon, "live_06": live06, "live_10": live10, "hidden_links": hidden_links, "internal_links": sorted(set(internal)), "broken": broken,
                                 "errors": [short_err(e) for e in portal_errs]}
             page.close()
             ctx.close()
@@ -1604,7 +1599,7 @@ def run(live=False):
             res = leak.get("result") or {}
             share_text = leak.get("share") or ""
             leak_ok = (
-                (leak.get("heads") or {}).get("gtag") and (leak.get("heads") or {}).get("adsense")
+                (leak.get("heads") or {}).get("gtag") and not (leak.get("heads") or {}).get("adsense")
                 and leak.get("options") == 4
                 and res.get("hidden") is False and res.get("quizHidden") is True
                 and res.get("type") == LEAK_EXPECT["type"]
@@ -1858,7 +1853,7 @@ def run(live=False):
             res = cv.get("res") or {}
             mtx = cv.get("matrix") or []
             cv_checks = {
-                "heads": init.get("gtag") is True and init.get("adsense") is True,
+                "heads": init.get("gtag") is True and init.get("adsense") is False,
                 "start": init.get("cards") == 5 and init.get("trust") is True and init.get("rec") is True
                          and init.get("ratio") == "9:16" and init.get("sec") == 3 and init.get("watermark") is True
                          and (init.get("w"), init.get("h")) == CVM_DIMS["9:16"],
@@ -1866,7 +1861,7 @@ def run(live=False):
                           and 0 < (res.get("ms") or 0) <= (15 + 3) * 1000
                           and bool(re.match(r"^(MP4|WEBM) · 15초 · ", res.get("meta") or "")),
                 "file": bool(re.match(r"^monomint-card-video-\d{8}\.(mp4|webm)$", cv.get("download") or "")),
-                "cross": res.get("tools") == ["../../apps/11-life-leak-quiz/", "../../apps/05-prompt-builder/"],
+                "cross": res.get("tools") == ["../../apps/05-prompt-builder/"],
                 "empty": (cv.get("empty") or {}).get("shown") is True and "2번 카드가 비어 있어요" in ((cv.get("empty") or {}).get("msg") or "")
                          and (cv.get("empty") or {}).get("bad") == 1 and (cv.get("empty") or {}).get("recording") is False,
                 "limit": cv.get("long") == {"len": 80, "count": "80/80"},
@@ -2705,7 +2700,7 @@ def run(live=False):
             dr_dims = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
             two = dr.get("two") or []
             dr_checks = {
-                "heads": dinit.get("gtag") is True and dinit.get("adsense") is True,
+                "heads": dinit.get("gtag") is True and dinit.get("adsense") is False,
                 "start": dinit.get("trust") is True and dinit.get("note") is False and dinit.get("rec") is True
                          and dinit.get("capture") is True and dinit.get("make") is True and dinit.get("edit") is False
                          and (dinit.get("state") or {}).get("ratio") == "16:9" and (dinit.get("state") or {}).get("watermark") is True,
@@ -2721,7 +2716,7 @@ def run(live=False):
                           and 0 < (dres.get("ms") or 0) <= (dur + 5) * 1000 and dr.get("zooms") == 1
                           and bool(re.match(r"^(MP4|WEBM) · ", dres.get("meta") or "")),
                 "file": bool(re.match(r"^monomint-demo-\d{8}\.(mp4|webm)$", dr.get("download") or "")),
-                "cross": dres.get("tools") == ["../../apps/13-card-video-maker/", "../../apps/05-prompt-builder/"],
+                "cross": dres.get("tools") == ["../../apps/05-prompt-builder/"],
                 "matrix": len(dmtx) == 9 and all((m.get("size") or 0) > 5000 and (m.get("w"), m.get("h")) == dr_dims[m["ratio"]]
                                                 and 0 < (m.get("ms") or 0) <= ((m.get("total") or dur) + 5) * 1000 for m in dmtx),
                 "mobile": dmob.get("note") is True and "PC 크롬·엣지" in (dmob.get("noteText") or "") and dmob.get("rec") is False
@@ -2941,8 +2936,8 @@ def run(live=False):
                     page.close()
                     ctx.close()
                     continue
-                if rec.get("count", 0) < 17:
-                    failures.append("CARDS %dpx: found %s cards, expected 17" % (width, rec.get("count")))
+                if rec.get("count", 0) < 13:
+                    failures.append("CARDS %dpx: found %s cards, expected 13" % (width, rec.get("count")))
                     card_detail["ok"] = False
                 if not rec.get("equal"):
                     failures.append("CARDS %dpx: card widths in one row differ by %spx %s"
