@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="WCAG 2.1 대비 비율(AA·AAA) 읽는 법, 통과하는 가장 가까운 추천색이 만들어지는 방식, 그라디언트·박스 그림자 CSS 사용법, 이 도구가 하지 않는 것, 자주 묻는 질문.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="색·대비 공방 가이드 · MonoMint">
+<meta property="og:description" content="WCAG 2.1 대비 비율(AA·AAA) 읽는 법, 통과하는 가장 가까운 추천색이 만들어지는 방식, 그라디언트·박스 그림자 CSS 사용법, 자주 묻는 질문.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/color-contrast/guide.html">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<title>색·대비 공방 가이드 — WCAG 대비 기준과 추천색·CSS 사용법 | MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/color-contrast/guide.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "색·대비 공방 가이드",
+      "inLanguage": "ko",
+      "datePublished": "2027-01-02",
+      "author": { "@type": "Organization", "name": "MonoMint" },
+      "publisher": { "@type": "Organization", "name": "MonoMint" },
+      "mainEntityOfPage": "https://monomint-lab.github.io/Monomint.Services/apps/color-contrast/guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/Monomint.Services/" },
+        { "@type": "ListItem", "position": 2, "name": "색·대비 공방", "item": "https://monomint-lab.github.io/Monomint.Services/apps/color-contrast/" },
+        { "@type": "ListItem", "position": 3, "name": "가이드", "item": "https://monomint-lab.github.io/Monomint.Services/apps/color-contrast/guide.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "대비 비율은 어떤 공식으로 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "WCAG 2.1의 상대 휘도 공식을 씁니다. sRGB 채널을 선형 값으로 바꾼 뒤 0.2126·R + 0.7152·G + 0.0722·B로 휘도를 구하고, 밝은 쪽과 어두운 쪽의 (휘도 + 0.05) 비를 냅니다. 이 공식은 2008년 이후 바뀌지 않았습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 색이 서버로 올라가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 색 계산과 CSS 만들기는 이 브라우저 안에서만 하며 서버로 보내거나 저장하지 않습니다. 접속 통계에는 페이지뷰와 버튼 이벤트 이름만 담깁니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "추천색은 어떻게 고르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "색상(H)과 채도(S)는 그대로 두고 밝기(L)만 0.25%씩 한 방향으로 옮겨 가며, 기준 대비를 처음 넘는 색을 고릅니다. 기준 색에서 멀어지는 방향(밝은 글자는 더 밝게, 어두운 글자는 더 어둡게)으로 찾으므로 색 느낌을 가장 덜 바꿉니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "AAA 7:1을 통과하는 색이 없다고 나오는 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "어떤 배경색은 검은색과 흰색으로도 7:1에 닿지 못합니다. 예를 들어 #808080 배경은 검은색이 최대 5.32:1입니다. 이때는 배경색을 바꾸거나 큰 글자 AA(3:1) 같은 낮은 기준을 골라야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "투명도(rgba)가 있는 색도 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "투명도가 1이 아닌 rgba 색은 받지 않습니다. 실제 배경 위에 겹친 결과는 그 배경색에 따라 달라지기 때문에, 겹친 뒤의 불투명한 색을 HEX나 rgb()로 넣어 주세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=1.9.1">
+<link rel="stylesheet" href="../../assets/brand.css?v=1.9.1">
+<style>
+  /* color-contrast · guide — v1.0.0 (layout only; brand.css owns the shell) */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--mm-bg); color: var(--mm-ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.75;
+    word-break: keep-all; overflow-wrap: break-word; overflow-x: hidden;
+  }
+  .glow {
+    position: fixed; inset: -20% -30% auto -30%; height: 46vh;
+    background: radial-gradient(46% 54% at 50% 16%, rgba(56, 242, 199, .09), transparent 74%);
+    filter: blur(34px); pointer-events: none; z-index: 0;
+  }
+  a { color: var(--mm-mint); }
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 40;
+    display: inline-flex; align-items: center; min-height: var(--mm-tap);
+    padding: 0 12px; border-radius: 0 0 8px 0;
+    background: var(--mm-mint); color: var(--mm-mint-ink); font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  .lang-slot { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  @media (max-width: 400px) { .mm-brand-txt i { display: none; } }
+  .wrap {
+    position: relative; z-index: 1; max-width: 720px; margin: 0 auto;
+    padding: 24px calc(var(--mm-shell-pad) + env(safe-area-inset-right)) 40px calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+  }
+  .eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--mm-mint); }
+  .mm-h1 span { color: var(--mm-mint); }
+  .lede { margin: 12px 0 0; color: var(--mm-soft); }
+  .en-note {
+    margin: 18px 0 0; padding: 12px 14px;
+    border: 1px solid rgba(56, 242, 199, .35); border-radius: 14px; background: rgba(56, 242, 199, .07);
+    font-size: 13px; line-height: 1.65; color: #dfe7e4;
+  }
+  .guide-sec { margin-top: 34px; }
+  .guide-sec .no { display: inline-block; margin-right: 8px; color: var(--mm-mint); font-variant-numeric: tabular-nums; }
+  .guide-sec p, .guide-sec li { color: #d3dbd8; font-size: 15px; }
+  .guide-sec ul, .guide-sec ol { padding-left: 20px; }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--mm-line); text-align: left; vertical-align: top; }
+  th { color: #a9b4b1; font-weight: 800; font-size: 12.5px; }
+  .faq details { margin: 10px 0 0; border: 1px solid var(--mm-line); border-radius: 14px; background: rgba(255, 255, 255, .025); }
+  .faq summary { min-height: var(--mm-tap); display: flex; align-items: center; padding: 10px 14px; font-weight: 800; cursor: pointer; }
+  .faq details p { margin: 0; padding: 0 14px 14px; }
+  .cta-box { margin: 34px 0 0; padding: 18px; border: 1px solid rgba(56, 242, 199, .35); border-radius: 18px; background: rgba(56, 242, 199, .06); }
+  .cta-box p { margin: 0 0 12px; color: #dfe7e4; }
+  footer.mm-foot { margin-top: 30px; }
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 입력한 색은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="../../" aria-label="MonoMint 도구함 포털로" data-i18n-aria-label="brand.aria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>NO.27 · GUIDE</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink mm-navlink--mint" href="index.html" data-i18n="guide.nav.app">색·대비 공방</a>
+      <span class="lang-slot" data-lang-slot></span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<main id="main">
+  <p class="eyebrow">GUIDE · COLOR CONTRAST</p>
+  <h1 class="mm-h1">색·대비 공방 — <span>WCAG 대비 기준과 추천색·CSS</span></h1>
+  <p class="lede mm-body">글자색과 배경색이 읽기 편한지 숫자로 재는 법, 기준을 통과하는 가장 가까운 색을 찾는 원리, 그라디언트·그림자 CSS를 복사하는 방법입니다.</p>
+  <p class="en-note" id="enNote" hidden>This guide is in Korean for now. The tool runs in English — <a href="index.html?lang=en">open it in English</a>.</p>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">01</span>쓰는 순서</h2>
+    <ol>
+      <li>「글자색 (전경)」과 「배경색」을 컬러 피커로 고르거나, HEX(<code>#38f2c7</code>)·<code>rgb(56, 242, 199)</code> 형식으로 적습니다. 결과는 바로 바뀝니다.</li>
+      <li>큰 숫자가 <b>대비 비율</b>(예: <code>14.04:1</code>)이고, 아래 다섯 줄이 WCAG 2.1 AA·AAA 통과 여부입니다.</li>
+      <li>미달이면 「통과하는 가장 가까운 추천색」에서 기준(일반 AA 4.5:1 · 큰 글자 AA 3:1 · AAA 7:1)을 고르고, 글자색이나 배경색 옆의 <b>적용</b>을 누르면 그 색으로 바뀝니다.</li>
+      <li>「그라디언트 CSS」·「박스 그림자 CSS」에서 색·각도·거리·흐림을 조절하고 <b>CSS 복사</b>를 누르면 <code>background: …;</code>·<code>box-shadow: …;</code> 한 줄이 클립보드에 복사됩니다.</li>
+    </ol>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">02</span>WCAG 2.1 대비 기준</h2>
+    <p>대비 비율은 밝은 쪽과 어두운 쪽의 상대 휘도에 각각 0.05를 더해 나눈 값입니다. 최대는 <code>21:1</code>(검은색과 흰색), 최소는 <code>1:1</code>(같은 색)입니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>쓰임</th><th>AA</th><th>AAA</th></tr></thead>
+        <tbody>
+          <tr><td><b>일반 글자</b> (18pt 미만, 또는 14pt 미만 굵게)</td><td>4.5:1 이상</td><td>7:1 이상</td></tr>
+          <tr><td><b>큰 글자</b> (18pt 이상, 또는 14pt 이상 굵게 — 약 24px / 18.66px 굵게)</td><td>3:1 이상</td><td>4.5:1 이상</td></tr>
+          <tr><td><b>UI 구성요소·그래픽</b> (버튼 테두리, 아이콘, 차트)</td><td>3:1 이상</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>상대 휘도는 sRGB 채널을 선형 값으로 바꾼 뒤 <code>0.2126·R + 0.7152·G + 0.0722·B</code>로 계산합니다. 이 공식은 2008년 이후 바뀌지 않았습니다.</li>
+      <li>비율은 소수 둘째 자리까지 보여 주지만, 통과 판정은 반올림 전 값으로 합니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">03</span>추천색은 어떻게 찾나</h2>
+    <ul>
+      <li><b>색상과 채도는 그대로 두고 밝기만</b> 0.25%씩 옮겨 가며 기준을 처음 넘는 색을 찾습니다. 그래서 원래 색 느낌(예: 민트)을 최대한 지킵니다.</li>
+      <li>기준 색에서 멀어지는 방향으로 찾습니다 — 배경보다 밝은 글자는 더 밝게, 어두운 글자는 더 어둡게. 이쪽이 바뀌는 폭이 가장 작습니다.</li>
+      <li><b>AAA 7:1을 만족하는 색이 없을 때도 있습니다.</b> 어떤 배경색은 검은색·흰색으로도 7:1에 닿지 못합니다(예: <code>#808080</code> 배경은 검은색이 최대 5.32:1). 이때는 “이 조합에서는 7:1을 만족하는 색이 없어요”라고 알려 주고, 최대 비율을 함께 보여 줍니다.</li>
+      <li>이미 기준을 통과하고 있으면 색을 바꾸지 않고 “이미 통과해요”라고만 알려 줍니다.</li>
+      <li>밝기를 0이나 100까지 옮기면 결국 검은색·흰색이 되므로, 일반 AA(4.5:1)·큰 글자 AA(3:1)는 어떤 배경에서도 찾을 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">04</span>그라디언트·박스 그림자 CSS</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>만드는 것</th><th>결과 예</th></tr></thead>
+        <tbody>
+          <tr><td><b>선형 그라디언트</b></td><td><code>background: linear-gradient(135deg, #38f2c7 0%, #060809 100%);</code></td></tr>
+          <tr><td><b>원형 그라디언트</b></td><td><code>background: radial-gradient(circle at 50% 50%, #38f2c7 0%, #0d1217 100%);</code></td></tr>
+          <tr><td><b>박스 그림자</b></td><td><code>box-shadow: 0px 0px 18px 0px rgba(56, 242, 199, 0.45);</code></td></tr>
+          <tr><td><b>안쪽(inset) 그림자</b></td><td><code>box-shadow: inset 0px 1px 0px 0px rgba(56, 242, 199, 0.25);</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>프리셋은 MonoMint 브랜드 색(<code>#060809</code> 딥 차콜 · <code>#38f2c7</code> 민트 · <code>#0d1217</code> 잉크 · <code>#1f2a33</code> 라인)으로 만들었습니다.</li>
+      <li>각도는 0~360도, 흐림(blur)은 0~(음수 불가), 퍼짐(spread)은 음수도 됩니다. 불투명도는 0~100%로 1% 범위에서 0~1로 바뀝니다.</li>
+      <li>복사한 CSS는 별도 이름 없이 <code>background:</code>·<code>box-shadow:</code> 선언 한 줄입니다. 원하는 선택자 안에 그대로 붙여넣으면 됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">05</span>이 도구가 하지 않는 것</h2>
+    <ul>
+      <li>색맹(색각 이상) 시뮬레이션이나 팔레트 전체 일괄 검사는 첫 버전에 없습니다.</li>
+      <li>화면을 캡처해서 자동으로 색을 뽑거나 웹페이지를 검사하지 않습니다. 두 색을 직접 넣어 주세요.</li>
+      <li>투명도가 있는 <code>rgba()</code> 색은 받지 않습니다. 겹친 뒤의 불투명한 색을 넣어 주세요.</li>
+      <li>CSS 파일로 저장하거나 프레임워크(Tailwind 등) 코드로 바꿔 주지 않습니다. 평문 CSS 한 줄만 만듭니다.</li>
+      <li>입력한 색·프리셋을 저장하지 않습니다. 새로 고치면 처음 색(MonoMint 민트 · 딥 차콜)으로 돌아갑니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-sec">
+    <h2 class="mm-h2"><span class="no">06</span>안전과 개인정보</h2>
+    <ul>
+      <li>색 계산과 CSS 만들기는 <b>이 브라우저 안에서만</b> 하며, 서버로 보내지 않습니다.</li>
+      <li>입력한 색을 이 기기에도 저장하지 않습니다. 브라우저에 남는 것은 화면 언어(<code>monomint.lang</code>)뿐입니다.</li>
+      <li>접속 통계(GA4)는 페이지뷰와 버튼 이벤트 이름(복사·적용·프리셋)만 셉니다. 입력한 색은 보내지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-sec faq">
+    <h2 class="mm-h2"><span class="no">07</span>자주 묻는 질문</h2>
+    <details><summary>대비 비율은 어떤 공식으로 계산하나요?</summary><p>WCAG 2.1의 상대 휘도 공식을 씁니다. sRGB 채널을 선형 값으로 바꾼 뒤 0.2126·R + 0.7152·G + 0.0722·B로 휘도를 구하고, 밝은 쪽과 어두운 쪽의 (휘도 + 0.05) 비를 냅니다. 이 공식은 2008년 이후 바뀌지 않았습니다.</p></details>
+    <details><summary>입력한 색이 서버로 올라가나요?</summary><p>아니요. 색 계산과 CSS 만들기는 이 브라우저 안에서만 하며 서버로 보내거나 저장하지 않습니다. 접속 통계에는 페이지뷰와 버튼 이벤트 이름만 담깁니다.</p></details>
+    <details><summary>추천색은 어떻게 고르나요?</summary><p>색상(H)과 채도(S)는 그대로 두고 밝기(L)만 0.25%씩 한 방향으로 옮겨 가며, 기준 대비를 처음 넘는 색을 고릅니다. 기준 색에서 멀어지는 방향(밝은 글자는 더 밝게, 어두운 글자는 더 어둡게)으로 찾으므로 색 느낌을 가장 덜 바꿉니다.</p></details>
+    <details><summary>AAA 7:1을 통과하는 색이 없다고 나오는 이유는 무엇인가요?</summary><p>어떤 배경색은 검은색과 흰색으로도 7:1에 닿지 못합니다. 예를 들어 #808080 배경은 검은색이 최대 5.32:1입니다. 이때는 배경색을 바꾸거나 큰 글자 AA(3:1) 같은 낮은 기준을 골라야 합니다.</p></details>
+    <details><summary>투명도(rgba)가 있는 색도 쓸 수 있나요?</summary><p>투명도가 1이 아닌 rgba 색은 받지 않습니다. 실제 배경 위에 겹친 결과는 그 배경색에 따라 달라지기 때문에, 겹친 뒤의 불투명한 색을 HEX나 rgb()로 넣어 주세요.</p></details>
+  </section>
+
+  <div class="cta-box">
+    <p>글자색과 배경색만 넣으면 대비부터 추천색·CSS까지 한 화면에서 끝납니다.</p>
+    <a class="mm-btn" href="index.html">색·대비 공방 열기</a>
+  </div>
+</main>
+<footer class="mm-foot">
+  <p class="mm-foot-line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note">MonoMint by Carpe.diem · 색·대비 공방 가이드 v1.0.0</p>
+  <p class="mm-foot-links">
+    <a href="index.html">색·대비 공방</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../privacy.html">개인정보처리방침</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../terms.html">이용약관</a>
+    <span aria-hidden="true">·</span>
+    <a href="../../">포털</a>
+  </p>
+</footer>
+</div>
+<script src="i18n.js?v=1.0.0"></script>
+<script>
+  /* 가이드 전용 사전이 문서 제목과 설명을 덮어씁니다. */
+  (function () {
+    var D = window.MM_I18N;
+    if (!D) return;
+    ['ko', 'en'].forEach(function (l) {
+      if (!D[l]) return;
+      D[l]['doc.title'] = D[l]['guide.doc.title'];
+      D[l]['doc.description'] = D[l]['guide.doc.description'];
+    });
+  })();
+</script>
+<script src="../../assets/i18n.js?v=1.9.1"></script>
+<script>
+/* 가이드 본문은 한국어입니다. 영어로 보는 방문자에게는 ?lang=en 도구로 가는 안내를 띄웁니다. */
+(function () {
+  'use strict';
+  function reflect() {
+    var en = window.MonoMintI18n && window.MonoMintI18n.lang === 'en';
+    var note = document.getElementById('enNote');
+    if (note) note.hidden = !en;
+  }
+  document.addEventListener('monomint:langchange', reflect);
+  reflect();
+})();
+</script>
+</body>
+</html>

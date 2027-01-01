@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/color-contrast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="색·대비 공방 · WCAG 대비 검사·추천색·그라디언트·그림자 CSS — MonoMint">
+<meta property="og:description" content="글자색과 배경색을 넣으면 WCAG 2.1 AA/AAA 대비를 바로 계산하고, 통과하는 가장 가까운 추천색을 원클릭으로 적용하며, 그라디언트·박스 그림자 CSS도 만들어 줍니다.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/color-contrast/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<title>색·대비 공방 — WCAG 대비 검사·추천색·그라디언트·그림자 CSS | MonoMint</title>
+<meta name="description" content="글자색과 배경색을 넣으면 WCAG 2.1 AA/AAA 대비 비율을 실시간으로 계산하고, 미달이면 기준을 통과하는 가장 가까운 추천색을 원클릭으로 적용합니다. 그라디언트와 박스 그림자 CSS 생성기, MonoMint 브랜드 프리셋 포함. 입력한 색은 서버로 보내지 않고 브라우저 안에서만 계산합니다.">
+<style>
+:root{--bg:#060809;--panel:#0d1217;--line:#1f2a33;--text:#f4f6f8;--sub:#a9b4bf;--accent:#38f2c7;--ink:#060809;--warn:#fbbf24;--bad:#fca5a5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{min-height:100vh;overflow-x:hidden;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.brand{color:var(--sub);font-size:14px}
+h1{font-size:22px;line-height:1.3;margin:4px 0 6px}
+h2{font-size:16px;line-height:1.35;margin:0 0 8px}
+h3{font-size:14px;line-height:1.35;margin:0 0 6px;color:var(--sub)}
+.lead{color:var(--sub);margin:0 0 14px}
+button,label.btnlike{min-height:44px;min-width:44px;font:inherit;font-size:15px;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 12px}
+button:focus-visible,label.btnlike:focus-within,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.lang{min-width:64px;color:var(--accent)}
+.mm-pill{font-size:12px;color:var(--sub)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}
+.lbl{display:block;font-size:14px;font-weight:700;margin:0 0 6px;color:var(--sub)}
+.colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.color-row{display:flex;gap:6px;align-items:center;min-width:0}
+input[type=color]{width:44px;height:44px;min-width:44px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer}
+input[type=text],input[type=number]{min-height:44px;font:inherit;font-size:15px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;width:100%}
+.color-row input[type=text]{flex:1 1 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+input[aria-invalid="true"]{border-color:var(--bad)}
+.hint{font-size:13px;color:var(--sub);margin:8px 0 0;overflow-wrap:anywhere}
+.err{font-size:14px;font-weight:700;color:var(--bad);margin:6px 0 0;overflow-wrap:anywhere}
+.err[hidden]{display:none}
+.swap-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ratio-box{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ratio-num{font-size:30px;font-weight:900;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.ratio-cap{font-size:13px;color:var(--sub)}
+.preview{margin-top:10px;padding:14px;border-radius:10px;border:1px solid var(--line);overflow-wrap:anywhere}
+.pv-normal{margin:0;font-size:16px;line-height:1.6}
+.pv-large{margin:6px 0 0;font-size:24px;font-weight:800;line-height:1.3}
+.crit{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.crit li{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--sub);min-height:32px}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;line-height:1.5;white-space:nowrap}
+.badge[data-ok="true"]{background:#143a32;color:#8ff5dd}
+.badge[data-ok="false"]{background:#471d1d;color:#ffd1d1}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}
+.chip{font-size:14px;padding:8px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.sug-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sug-card{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);min-width:0}
+.sug-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px}
+.swatch{display:inline-block;width:28px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.35);flex:0 0 auto}
+.swatch[hidden]{display:none}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:13px;overflow-wrap:anywhere}
+.sug-ratio{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.sug-msg{margin:4px 0 0;font-size:13.5px;color:var(--warn);overflow-wrap:anywhere}
+.sug-msg[hidden],.sug-row [hidden]{display:none}
+.apply-btn{font-size:13.5px;padding:6px 10px;border-color:rgba(56,242,199,.55);color:var(--accent)}
+.grad-preview{height:84px;border-radius:12px;border:1px solid var(--line);margin-bottom:10px}
+.sh-stage{height:128px;border-radius:12px;border:1px solid var(--line);background:#060809;display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden}
+.sh-box{width:72px;height:72px;border-radius:16px;background:#38f2c7}
+.ctl-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+.field{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);min-height:44px;min-width:0}
+input[type=range]{width:132px;max-width:100%;min-height:44px;accent-color:var(--accent)}
+input[type=range]:disabled{opacity:.45}
+.val{font-variant-numeric:tabular-nums;min-width:38px;font-size:13px;color:var(--text)}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--sub);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}
+.cssout{display:block;margin:0 0 2px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dff7f0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--sub);margin:14px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:#12312b;color:#eafff8;border:1px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:14px;z-index:20;text-align:center}
+.toast[hidden]{display:none}
+@media (max-width:430px){.colors{grid-template-columns:1fr}.sug-grid{grid-template-columns:1fr}}
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 입력한 색은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand" data-i18n="brand">MonoMint 도구함</span>
+    <span class="mm-pill">v1.0.0</span>
+    <button type="button" id="langBtn" class="lang" aria-label="Switch language">EN</button>
+  </header>
+
+  <h1 data-i18n="title">색·대비 공방</h1>
+  <p class="lead" data-i18n="lead">글자색과 배경색으로 WCAG 대비를 바로 재고, 통과하는 가장 가까운 색을 찾으며, 그라디언트·그림자 CSS도 만들어요. 계산은 이 브라우저 안에서만 합니다.</p>
+
+  <section class="panel" id="contrastSec">
+    <h2 data-i18n="secContrast">1. 대비 검사 (WCAG 2.1)</h2>
+    <div class="colors">
+      <div>
+        <label class="lbl" for="fgText" data-i18n="fgLabel">글자색 (전경)</label>
+        <div class="color-row">
+          <input type="color" id="fgPick" value="#38f2c7" aria-label="Foreground color picker">
+          <input type="text" id="fgText" value="#38f2c7" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Foreground color HEX or rgb">
+        </div>
+      </div>
+      <div>
+        <label class="lbl" for="bgText" data-i18n="bgLabel">배경색</label>
+        <div class="color-row">
+          <input type="color" id="bgPick" value="#060809" aria-label="Background color picker">
+          <input type="text" id="bgText" value="#060809" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Background color HEX or rgb">
+        </div>
+      </div>
+    </div>
+    <p class="hint" data-i18n="colorHint">HEX(#38f2c7)나 rgb(56, 242, 199) 형식으로 적어도 돼요. 투명도(rgba)는 대비 계산에 쓰지 않아요.</p>
+    <p class="err" id="colorErr" role="alert" hidden></p>
+    <div class="swap-row">
+      <button type="button" id="swapBtn" data-i18n="swap">⇄ 글자색과 배경색 바꾸기</button>
+    </div>
+
+    <div class="ratio-box">
+      <span class="ratio-num" id="ratioNum">14.04:1</span>
+      <span class="ratio-cap" data-i18n="ratioLabel">대비 비율</span>
+    </div>
+    <div class="preview" id="preview">
+      <p class="pv-normal" id="pvNormal" data-i18n="pvNormal">일반 글자 16px — 이 문장이 읽히나요?</p>
+      <p class="pv-large" id="pvLarge" data-i18n="pvLarge">큰 글자 24px 굵게 — 제목</p>
+    </div>
+
+    <h3 style="margin-top:14px" data-i18n="critTitle">WCAG 2.1 판정</h3>
+    <ul class="crit">
+      <li><span data-i18n="cNormalAA">일반 글자 · AA (4.5:1 이상)</span><span class="badge" id="bNormalAA" data-ok="true">✓ 통과</span></li>
+      <li><span data-i18n="cNormalAAA">일반 글자 · AAA (7:1 이상)</span><span class="badge" id="bNormalAAA" data-ok="true">✓ 통과</span></li>
+      <li><span data-i18n="cLargeAA">큰 글자 · AA (3:1 이상)</span><span class="badge" id="bLargeAA" data-ok="true">✓ 통과</span></li>
+      <li><span data-i18n="cLargeAAA">큰 글자 · AAA (4.5:1 이상)</span><span class="badge" id="bLargeAAA" data-ok="true">✓ 통과</span></li>
+      <li><span data-i18n="cUiAA">UI 구성요소·그래픽 · AA (3:1 이상)</span><span class="badge" id="bUiAA" data-ok="true">✓ 통과</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="sugSec">
+    <h2 data-i18n="suggTitle">2. 통과하는 가장 가까운 추천색</h2>
+    <p class="hint" style="margin:0 0 8px" data-i18n="suggHint">색상은 그대로 두고 밝기만 가장 조금 바꿔 기준을 통과하는 색을 찾아요.</p>
+    <div class="ctl-row" style="margin-top:0">
+      <span class="lbl" style="margin:0" data-i18n="targetLabel">기준</span>
+      <div class="seg" role="group" aria-label="Target ratio" id="targetGrp">
+        <button type="button" class="chip" id="tgt45" data-target="4.5" aria-pressed="true" data-i18n="tgtNormal">일반 AA 4.5:1</button>
+        <button type="button" class="chip" id="tgt3" data-target="3" aria-pressed="false" data-i18n="tgtLarge">큰 글자 AA 3:1</button>
+        <button type="button" class="chip" id="tgt7" data-target="7" aria-pressed="false" data-i18n="tgtAAA">AAA 7:1</button>
+      </div>
+    </div>
+    <div class="sug-grid">
+      <div class="sug-card">
+        <h3 data-i18n="sugFgTitle">글자색 추천</h3>
+        <div class="sug-row">
+          <span class="swatch" id="fgSugSwatch" aria-hidden="true"></span>
+          <code class="code" id="fgSugHex">#38f2c7</code>
+          <span class="sug-ratio" id="fgSugRatio"></span>
+          <button type="button" class="apply-btn" id="fgApply" hidden data-i18n="applyFg">글자색 적용</button>
+        </div>
+        <p class="sug-msg" id="fgSugMsg" hidden></p>
+      </div>
+      <div class="sug-card">
+        <h3 data-i18n="sugBgTitle">배경색 추천</h3>
+        <div class="sug-row">
+          <span class="swatch" id="bgSugSwatch" aria-hidden="true"></span>
+          <code class="code" id="bgSugHex">#060809</code>
+          <span class="sug-ratio" id="bgSugRatio"></span>
+          <button type="button" class="apply-btn" id="bgApply" hidden data-i18n="applyBg">배경색 적용</button>
+        </div>
+        <p class="sug-msg" id="bgSugMsg" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="gradSec">
+    <h2 data-i18n="gradTitle">3. 그라디언트 CSS</h2>
+    <div class="grad-preview" id="gradPreview" aria-hidden="true"></div>
+    <div class="ctl-row">
+      <div class="seg" role="group" aria-label="Gradient type" id="gTypeGrp">
+        <button type="button" class="chip" id="gTypeLinear" data-gtype="linear" aria-pressed="true" data-i18n="gTypeLinear">선형</button>
+        <button type="button" class="chip" id="gTypeRadial" data-gtype="radial" aria-pressed="false" data-i18n="gTypeRadial">원형</button>
+      </div>
+      <label class="field" for="gAngle"><span data-i18n="gAngle">각도</span>
+        <input type="range" id="gAngle" min="0" max="360" step="5" value="135">
+        <output class="val" id="gAngleVal">135°</output>
+      </label>
+      <label class="field" for="gFrom"><span data-i18n="gFrom">시작 색</span>
+        <input type="color" id="gFrom" value="#38f2c7">
+        <code class="code" id="gFromHex">#38f2c7</code>
+      </label>
+      <label class="field" for="gTo"><span data-i18n="gTo">끝 색</span>
+        <input type="color" id="gTo" value="#060809">
+        <code class="code" id="gToHex">#060809</code>
+      </label>
+    </div>
+    <h3 style="margin-top:10px" data-i18n="gPresetTitle">MonoMint 브랜드 프리셋</h3>
+    <div class="chips" id="gradPresets">
+      <button type="button" class="chip" data-grad="mint-deep" data-i18n="gpMintDeep">민트 → 딥 차콜</button>
+      <button type="button" class="chip" data-grad="deep-mint" data-i18n="gpDeepMint">딥 차콜 → 민트</button>
+      <button type="button" class="chip" data-grad="mint-ink" data-i18n="gpMintInk">민트 → 잉크</button>
+      <button type="button" class="chip" data-grad="charcoal-line" data-i18n="gpCharcoal">차콜 → 라인</button>
+    </div>
+    <pre class="cssout" id="gradCss" aria-label="Gradient CSS"></pre>
+    <div class="acts">
+      <button type="button" id="copyGradBtn" class="primary" data-i18n="gradCopy">그라디언트 CSS 복사</button>
+    </div>
+  </section>
+
+  <section class="panel" id="shadowSec">
+    <h2 data-i18n="shadowTitle">4. 박스 그림자 CSS</h2>
+    <div class="sh-stage" aria-hidden="true"><div class="sh-box" id="shBox"></div></div>
+    <div class="ctl-row">
+      <label class="field" for="sX"><span data-i18n="sX">가로(X)</span>
+        <input type="range" id="sX" min="-40" max="40" step="1" value="0">
+        <output class="val" id="sXVal">0</output>
+      </label>
+      <label class="field" for="sY"><span data-i18n="sY">세로(Y)</span>
+        <input type="range" id="sY" min="-40" max="40" step="1" value="0">
+        <output class="val" id="sYVal">0</output>
+      </label>
+      <label class="field" for="sBlur"><span data-i18n="sBlur">흐림(blur)</span>
+        <input type="range" id="sBlur" min="0" max="80" step="1" value="18">
+        <output class="val" id="sBlurVal">18</output>
+      </label>
+      <label class="field" for="sSpread"><span data-i18n="sSpread">퍼짐(spread)</span>
+        <input type="range" id="sSpread" min="-20" max="20" step="1" value="0">
+        <output class="val" id="sSpreadVal">0</output>
+      </label>
+      <label class="field" for="sOpacity"><span data-i18n="sOpacity">불투명도</span>
+        <input type="range" id="sOpacity" min="0" max="100" step="5" value="45">
+        <output class="val" id="sOpacityVal">45%</output>
+      </label>
+      <label class="field" for="sColor"><span data-i18n="sColor">그림자 색</span>
+        <input type="color" id="sColor" value="#38f2c7">
+        <code class="code" id="sColorHex">#38f2c7</code>
+      </label>
+      <label class="chk"><input type="checkbox" id="sInset"><span data-i18n="sInset">안쪽 그림자(inset)</span></label>
+    </div>
+    <h3 style="margin-top:10px" data-i18n="sPresetTitle">프리셋</h3>
+    <div class="chips" id="shadowPresets">
+      <button type="button" class="chip" data-shadow="mint-glow" data-i18n="spMintGlow">민트 글로우</button>
+      <button type="button" class="chip" data-shadow="card" data-i18n="spCard">카드 그림자</button>
+      <button type="button" class="chip" data-shadow="deep" data-i18n="spDeep">딥 섀도</button>
+      <button type="button" class="chip" data-shadow="inset-line" data-i18n="spInset">인셋 라인</button>
+    </div>
+    <pre class="cssout" id="shadowCss" aria-label="Box shadow CSS"></pre>
+    <div class="acts">
+      <button type="button" id="copyShadowBtn" data-i18n="shadowCopy">그림자 CSS 복사</button>
+    </div>
+  </section>
+
+  <p class="note" data-i18n="note">색 계산과 CSS 만들기는 이 브라우저 안에서만 하고 서버로 보내지 않아요. 입력한 색을 이 기기에도 저장하지 않습니다.</p>
+  <nav class="links">
+    <a href="guide.html" data-i18n="guide">사용 가이드</a>
+    <a href="../../privacy.html" data-i18n="privacy">개인정보처리방침</a>
+    <a href="../../terms.html" data-i18n="terms">이용약관</a>
+    <a href="../../" data-i18n="portal">도구함</a>
+  </nav>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="color-contrast.js?v=1.0.0"></script>
+<script>
+(function () {
+  'use strict';
+
+  var C = window.ColorContrast;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---- 한/영 문구 (KO 원문은 마크업에 그대로 두고, EN만 여기서 입힙니다) ----
+  var EN = {
+    brand: 'MonoMint Tools',
+    title: 'Color Contrast Studio',
+    lead: 'Check WCAG contrast from a text color and a background color, find the nearest passing color, and build gradient and shadow CSS. All of it runs inside this browser.',
+    secContrast: '1. Contrast check (WCAG 2.1)',
+    fgLabel: 'Text color (foreground)',
+    bgLabel: 'Background color',
+    colorHint: 'Type HEX (#38f2c7) or rgb(56, 242, 199). Translucent rgba() is not used in contrast math.',
+    swap: '⇄ Swap text and background',
+    ratioLabel: 'contrast ratio',
+    pvNormal: 'Normal text 16px — can you read this sentence?',
+    pvLarge: 'Large bold text 24px — Heading',
+    critTitle: 'WCAG 2.1 results',
+    cNormalAA: 'Normal text · AA (4.5:1 or more)',
+    cNormalAAA: 'Normal text · AAA (7:1 or more)',
+    cLargeAA: 'Large text · AA (3:1 or more)',
+    cLargeAAA: 'Large text · AAA (4.5:1 or more)',
+    cUiAA: 'UI components & graphics · AA (3:1 or more)',
+    suggTitle: '2. Nearest passing color',
+    suggHint: 'We keep the hue and move only the lightness the smallest amount until the color passes.',
+    targetLabel: 'Target',
+    tgtNormal: 'Normal AA 4.5:1',
+    tgtLarge: 'Large AA 3:1',
+    tgtAAA: 'AAA 7:1',
+    sugFgTitle: 'Suggested text color',
+    sugBgTitle: 'Suggested background color',
+    applyFg: 'Apply to text',
+    applyBg: 'Apply to background',
+    gradTitle: '3. Gradient CSS',
+    gTypeLinear: 'Linear',
+    gTypeRadial: 'Radial',
+    gAngle: 'Angle',
+    gFrom: 'From',
+    gTo: 'To',
+    gPresetTitle: 'MonoMint brand presets',
+    gpMintDeep: 'Mint → Deep charcoal',
+    gpDeepMint: 'Deep charcoal → Mint',
+    gpMintInk: 'Mint → Ink',
+    gpCharcoal: 'Charcoal → Line',
+    gradCopy: 'Copy gradient CSS',
+    shadowTitle: '4. Box shadow CSS',
+    sX: 'X',
+    sY: 'Y',
+    sBlur: 'Blur',
+    sSpread: 'Spread',
+    sOpacity: 'Opacity',
+    sColor: 'Shadow color',
+    sInset: 'Inset shadow',
+    sPresetTitle: 'Presets',
+    spMintGlow: 'Mint glow',
+    spCard: 'Card shadow',
+    spDeep: 'Deep shadow',
+    spInset: 'Inset line',
+    shadowCopy: 'Copy shadow CSS',
+    note: 'Color math and CSS building happen only in this browser and are never sent to a server. Your colors are not saved on this device either.',
+    guide: 'Guide (Korean)',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    portal: 'All tools',
+    pass: '✓ Pass',
+    fail: '✗ Fail',
+    stInvalid: 'Could not read that color. Use a form like #38f2c7 or rgb(56, 242, 199).',
+    suggAlready: 'Already passes ({ratio}:1)',
+    suggRatio: 'Results in {ratio}:1',
+    suggUnreachable: 'No color reaches {target}:1 with this pair (best possible {max}:1).',
+    appliedFg: 'Text color set to {hex}',
+    appliedBg: 'Background color set to {hex}',
+    swapped: 'Swapped text and background',
+    copiedCss: 'CSS copied',
+    copyFail: 'Copy was blocked. Long-press the CSS box to select and copy it by hand.'
+  };
+  var KO = {
+    pass: '✓ 통과',
+    fail: '✗ 미달',
+    stInvalid: '색을 읽지 못했어요. #38f2c7 또는 rgb(56, 242, 199) 형식으로 넣어 주세요.',
+    suggAlready: '이미 통과해요 ({ratio}:1)',
+    suggRatio: '결과 {ratio}:1',
+    suggUnreachable: '이 조합에서는 {target}:1을 만족하는 색이 없어요 (최대 {max}:1)',
+    appliedFg: '글자색을 {hex}로 바꿨어요',
+    appliedBg: '배경색을 {hex}로 바꿨어요',
+    swapped: '글자색과 배경색을 바꿨어요',
+    copiedCss: 'CSS를 복사했어요',
+    copyFail: '복사가 막혔어요. CSS 칸을 길게 눌러 전체 선택해 복사해 주세요.'
+  };
+  var KO_TEXT = {};
+  var lang = 'ko';
+  var qs = new URLSearchParams(location.search).get('lang');
+  var saved = null; try { saved = localStorage.getItem('monomint.lang'); } catch (e) {}
+  if (qs === 'en' || qs === 'ko') lang = qs;
+  else if (saved === 'en' || saved === 'ko') lang = saved;
+  else lang = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    KO_TEXT[el.getAttribute('data-i18n')] = el.textContent;
+  });
+
+  function t(key, vars) {
+    var s = lang === 'en' ? EN[key] : (KO_TEXT[key] != null ? KO_TEXT[key] : KO[key]);
+    if (s == null) return '';
+    if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] == null ? m : String(vars[k]); });
+    return s;
+  }
+  function r2(n) { return Number(n).toFixed(2); }
+
+  var state = {
+    fg: '#38f2c7', bg: '#060809', target: 4.5,
+    gType: 'linear', gAngle: 135, gFrom: '#38f2c7', gTo: '#060809',
+    sX: 0, sY: 0, sBlur: 18, sSpread: 0, sOpacity: 45, sColor: '#38f2c7', sInset: false
+  };
+
+  var fgPick = $('fgPick'), fgText = $('fgText'), bgPick = $('bgPick'), bgText = $('bgText');
+  var colorErr = $('colorErr');
+  var ratioNum = $('ratioNum'), preview = $('preview');
+  var fgSugSwatch = $('fgSugSwatch'), fgSugHex = $('fgSugHex'), fgSugRatio = $('fgSugRatio'), fgSugMsg = $('fgSugMsg'), fgApply = $('fgApply');
+  var bgSugSwatch = $('bgSugSwatch'), bgSugHex = $('bgSugHex'), bgSugRatio = $('bgSugRatio'), bgSugMsg = $('bgSugMsg'), bgApply = $('bgApply');
+  var gradPreview = $('gradPreview'), gradCss = $('gradCss'), gAngle = $('gAngle'), gAngleVal = $('gAngleVal');
+  var gFrom = $('gFrom'), gTo = $('gTo'), gFromHex = $('gFromHex'), gToHex = $('gToHex');
+  var gTypeLinear = $('gTypeLinear'), gTypeRadial = $('gTypeRadial');
+  var shBox = $('shBox'), shadowCss = $('shadowCss');
+  var sX = $('sX'), sY = $('sY'), sBlur = $('sBlur'), sSpread = $('sSpread'), sOpacity = $('sOpacity'), sColor = $('sColor'), sInset = $('sInset');
+  var sXVal = $('sXVal'), sYVal = $('sYVal'), sBlurVal = $('sBlurVal'), sSpreadVal = $('sSpreadVal'), sOpacityVal = $('sOpacityVal'), sColorHex = $('sColorHex');
+  var toastEl = $('toast');
+
+  function track(name) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, { app_id: 'color-contrast' }); } catch (e) {}
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2200);
+  }
+
+  function setBadge(el, ok) {
+    el.setAttribute('data-ok', ok ? 'true' : 'false');
+    el.textContent = ok ? t('pass') : t('fail');
+  }
+
+  function renderSuggestion(kind, res) {
+    var swatch = kind === 'fg' ? fgSugSwatch : bgSugSwatch;
+    var hexEl = kind === 'fg' ? fgSugHex : bgSugHex;
+    var ratioEl = kind === 'fg' ? fgSugRatio : bgSugRatio;
+    var msgEl = kind === 'fg' ? fgSugMsg : bgSugMsg;
+    var btn = kind === 'fg' ? fgApply : bgApply;
+    if (res.ok) {
+      swatch.hidden = false;
+      swatch.style.background = res.hex;
+      hexEl.hidden = false;
+      hexEl.textContent = res.hex;
+      ratioEl.hidden = false;
+      msgEl.hidden = true;
+      msgEl.textContent = '';
+      if (res.already) {
+        ratioEl.textContent = t('suggAlready', { ratio: r2(res.ratio) });
+        btn.hidden = true;
+        btn.removeAttribute('data-hex');
+      } else {
+        ratioEl.textContent = t('suggRatio', { ratio: r2(res.ratio) });
+        btn.hidden = false;
+        btn.setAttribute('data-hex', res.hex);
+      }
+    } else if (res.unreachable) {
+      swatch.hidden = true;
+      hexEl.hidden = true;
+      ratioEl.hidden = true;
+      btn.hidden = true;
+      btn.removeAttribute('data-hex');
+      msgEl.hidden = false;
+      msgEl.textContent = t('suggUnreachable', { target: res.target, max: r2(res.max) });
+    }
+  }
+
+  function render() {
+    // 1. contrast
+    var ev = C.evaluate(state.fg, state.bg);
+    ratioNum.textContent = r2(ev.ratio) + ':1';
+    preview.style.background = ev.bgHex;
+    preview.style.color = ev.fgHex;
+    setBadge($('bNormalAA'), ev.normalAA);
+    setBadge($('bNormalAAA'), ev.normalAAA);
+    setBadge($('bLargeAA'), ev.largeAA);
+    setBadge($('bLargeAAA'), ev.largeAAA);
+    setBadge($('bUiAA'), ev.uiAA);
+
+    // 2. suggestions
+    renderSuggestion('fg', C.suggest(state.fg, state.bg, state.target));
+    renderSuggestion('bg', C.suggest(state.bg, state.fg, state.target));
+
+    // 3. gradient
+    var gOpts = { type: state.gType, angle: state.gAngle, from: state.gFrom, to: state.gTo };
+    gradPreview.style.background = C.gradientValue(gOpts) || 'none';
+    gradCss.textContent = C.gradientCss(gOpts) || '';
+    gAngleVal.textContent = state.gAngle + '°';
+    gAngle.disabled = state.gType === 'radial';
+    gFromHex.textContent = state.gFrom;
+    gToHex.textContent = state.gTo;
+    gTypeLinear.setAttribute('aria-pressed', String(state.gType === 'linear'));
+    gTypeRadial.setAttribute('aria-pressed', String(state.gType === 'radial'));
+
+    // 4. shadow
+    var sOpts = { x: state.sX, y: state.sY, blur: state.sBlur, spread: state.sSpread, color: state.sColor, opacity: state.sOpacity / 100, inset: state.sInset };
+    shBox.style.boxShadow = C.shadowValue(sOpts) || 'none';
+    shadowCss.textContent = C.shadowCss(sOpts) || '';
+    sXVal.textContent = String(state.sX);
+    sYVal.textContent = String(state.sY);
+    sBlurVal.textContent = String(state.sBlur);
+    sSpreadVal.textContent = String(state.sSpread);
+    sOpacityVal.textContent = state.sOpacity + '%';
+    sColorHex.textContent = state.sColor;
+  }
+
+  function syncColorInputs() {
+    fgPick.value = state.fg; fgText.value = state.fg;
+    bgPick.value = state.bg; bgText.value = state.bg;
+    fgText.setAttribute('aria-invalid', 'false');
+    bgText.setAttribute('aria-invalid', 'false');
+  }
+
+  function setColor(kind, hex) {
+    if (kind === 'fg') { state.fg = hex; fgPick.value = hex; if (document.activeElement !== fgText) fgText.value = hex; }
+    else { state.bg = hex; bgPick.value = hex; if (document.activeElement !== bgText) bgText.value = hex; }
+    render();
+  }
+
+  function readTextColor(kind) {
+    var el = kind === 'fg' ? fgText : bgText;
+    var parsed = C.parseColor(el.value);
+    if (!parsed) {
+      el.setAttribute('aria-invalid', 'true');
+      colorErr.hidden = false;
+      colorErr.textContent = t('stInvalid');
+      return;
+    }
+    el.setAttribute('aria-invalid', 'false');
+    colorErr.hidden = true;
+    colorErr.textContent = '';
+    var hex = C.toHex(parsed);
+    if (kind === 'fg') { state.fg = hex; fgPick.value = hex; }
+    else { state.bg = hex; bgPick.value = hex; }
+    render();
+  }
+
+  fgPick.addEventListener('input', function () { colorErr.hidden = true; setColor('fg', fgPick.value); });
+  bgPick.addEventListener('input', function () { colorErr.hidden = true; setColor('bg', bgPick.value); });
+  fgText.addEventListener('input', function () { readTextColor('fg'); });
+  bgText.addEventListener('input', function () { readTextColor('bg'); });
+  fgText.addEventListener('blur', function () { if (fgText.getAttribute('aria-invalid') !== 'true') fgText.value = state.fg; });
+  bgText.addEventListener('blur', function () { if (bgText.getAttribute('aria-invalid') !== 'true') bgText.value = state.bg; });
+
+  $('swapBtn').addEventListener('click', function () {
+    var f = state.fg; state.fg = state.bg; state.bg = f;
+    colorErr.hidden = true;
+    syncColorInputs();
+    render();
+    toast(t('swapped'));
+    track('swap_colors');
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#targetGrp .chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      state.target = Number(btn.getAttribute('data-target'));
+      Array.prototype.forEach.call(document.querySelectorAll('#targetGrp .chip'), function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      render();
+    });
+  });
+
+  fgApply.addEventListener('click', function () {
+    var hex = fgApply.getAttribute('data-hex');
+    if (!hex) return;
+    state.fg = hex;
+    syncColorInputs();
+    render();
+    toast(t('appliedFg', { hex: hex }));
+    track('apply_suggestion');
+  });
+  bgApply.addEventListener('click', function () {
+    var hex = bgApply.getAttribute('data-hex');
+    if (!hex) return;
+    state.bg = hex;
+    syncColorInputs();
+    render();
+    toast(t('appliedBg', { hex: hex }));
+    track('apply_suggestion');
+  });
+
+  // ---- gradient ----
+  gTypeLinear.addEventListener('click', function () { state.gType = 'linear'; render(); });
+  gTypeRadial.addEventListener('click', function () { state.gType = 'radial'; render(); });
+  gAngle.addEventListener('input', function () { state.gAngle = Number(gAngle.value); render(); });
+  gFrom.addEventListener('input', function () { state.gFrom = gFrom.value; render(); });
+  gTo.addEventListener('input', function () { state.gTo = gTo.value; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#gradPresets .chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-grad');
+      var p = C.GRADIENT_PRESETS.filter(function (x) { return x.id === id; })[0];
+      if (!p) return;
+      state.gType = p.type; state.gAngle = p.angle; state.gFrom = p.from; state.gTo = p.to;
+      gAngle.value = String(p.angle);
+      gFrom.value = p.from; gTo.value = p.to;
+      render();
+      track('fill_gradient_preset');
+    });
+  });
+
+  // ---- shadow ----
+  function bindShadowRange(el, key) {
+    el.addEventListener('input', function () { state[key] = Number(el.value); render(); });
+  }
+  bindShadowRange(sX, 'sX'); bindShadowRange(sY, 'sY'); bindShadowRange(sBlur, 'sBlur');
+  bindShadowRange(sSpread, 'sSpread'); bindShadowRange(sOpacity, 'sOpacity');
+  sColor.addEventListener('input', function () { state.sColor = sColor.value; render(); });
+  sInset.addEventListener('change', function () { state.sInset = sInset.checked; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#shadowPresets .chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-shadow');
+      var p = C.SHADOW_PRESETS.filter(function (x) { return x.id === id; })[0];
+      if (!p) return;
+      state.sX = p.x; state.sY = p.y; state.sBlur = p.blur; state.sSpread = p.spread;
+      state.sColor = p.color; state.sOpacity = Math.round(p.opacity * 100); state.sInset = !!p.inset;
+      sX.value = String(p.x); sY.value = String(p.y); sBlur.value = String(p.blur); sSpread.value = String(p.spread);
+      sOpacity.value = String(state.sOpacity); sColor.value = p.color; sInset.checked = !!p.inset;
+      render();
+      track('fill_shadow_preset');
+    });
+  });
+
+  // ---- copy ----
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text, eventName) {
+    if (!text) return;
+    var good = function () { toast(t('copiedCss')); track(eventName); };
+    var bad = function () { if (fallbackCopy(text)) good(); else toast(t('copyFail')); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(good, bad);
+      } else { bad(); }
+    } catch (e) { bad(); }
+  }
+  $('copyGradBtn').addEventListener('click', function () {
+    copyText(C.gradientCss({ type: state.gType, angle: state.gAngle, from: state.gFrom, to: state.gTo }), 'copy_css');
+  });
+  $('copyShadowBtn').addEventListener('click', function () {
+    copyText(C.shadowCss({ x: state.sX, y: state.sY, blur: state.sBlur, spread: state.sSpread, color: state.sColor, opacity: state.sOpacity / 100, inset: state.sInset }), 'copy_css');
+  });
+
+  // ---- language ----
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      el.textContent = lang === 'en' ? EN[k] : KO_TEXT[k];
+    });
+    $('langBtn').textContent = lang === 'en' ? '한국어' : 'EN';
+    document.title = lang === 'en'
+      ? 'Color Contrast Studio — WCAG contrast, nearest passing color, gradient & shadow CSS | MonoMint'
+      : '색·대비 공방 — WCAG 대비 검사·추천색·그라디언트·그림자 CSS | MonoMint';
+    gradCss.setAttribute('aria-label', lang === 'en' ? 'Gradient CSS' : '그라디언트 CSS');
+    shadowCss.setAttribute('aria-label', lang === 'en' ? 'Box shadow CSS' : '박스 그림자 CSS');
+    render();
+  }
+  $('langBtn').addEventListener('click', function () {
+    lang = lang === 'en' ? 'ko' : 'en';
+    try { localStorage.setItem('monomint.lang', lang); } catch (e) {}
+    applyLang();
+  });
+
+  // qa·테스트용 읽기 전용 상태
+  function sugObj(res) {
+    return { ok: !!res.ok, already: !!res.already, unreachable: !!res.unreachable, hex: res.hex || null,
+             ratio: res.ratio == null ? null : res.ratio, max: res.max == null ? null : res.max, target: res.target || null };
+  }
+  window.ColorContrastApp = {
+    state: function () {
+      var ev = C.evaluate(state.fg, state.bg);
+      return {
+        fg: state.fg, bg: state.bg, ratio: ev.ratio,
+        normalAA: ev.normalAA, normalAAA: ev.normalAAA, largeAA: ev.largeAA, largeAAA: ev.largeAAA, uiAA: ev.uiAA,
+        target: state.target,
+        fgSug: sugObj(C.suggest(state.fg, state.bg, state.target)),
+        bgSug: sugObj(C.suggest(state.bg, state.fg, state.target)),
+        gradCss: C.gradientCss({ type: state.gType, angle: state.gAngle, from: state.gFrom, to: state.gTo }),
+        shadowCss: C.shadowCss({ x: state.sX, y: state.sY, blur: state.sBlur, spread: state.sSpread, color: state.sColor, opacity: state.sOpacity / 100, inset: state.sInset }),
+        gType: state.gType, gAngle: state.gAngle, sInset: state.sInset, lang: lang
+      };
+    }
+  };
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
