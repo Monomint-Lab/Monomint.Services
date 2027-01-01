@@ -46,8 +46,8 @@ LIB_DIRS = (
 
 PAGES = (
     {"path": "", "label": "/", "pill": "v1.16.1"},
-    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
-    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
+    {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.10"},
+    {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.10"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.6.0"},
     {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.6.0"},
     {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.1"},
@@ -76,8 +76,8 @@ PAGES = (
     {"path": "apps/16-post-precheck/guide.html", "label": "/apps/16-post-precheck/guide.html", "pill": "v1.1.1"},
     {"path": "apps/17-mind-tests/", "label": "/apps/17-mind-tests/", "pill": "v1.0.0"},
     {"path": "apps/17-mind-tests/guide.html", "label": "/apps/17-mind-tests/guide.html", "pill": "v1.0.0"},
-    {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
-    {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.1"},
+    {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.1"},
     {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.6"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
@@ -1164,6 +1164,11 @@ def run(live=False):
                 raw_html = page.request.get(base + CALC_PATH).text()
                 m_static = re.search(r'id="net2027">([^<]*)<', raw_html)
                 got["static_2027"] = m_static.group(1).strip() if m_static else None
+                # v1.1.10 — the guide's 4,500만 example row must carry the same
+                # numbers the calculator shows (it was 290원 off in both years).
+                guide_html = page.request.get(base + CALC_PATH + "guide.html").text()
+                m_guide = re.search(r'<th scope="row">4,500만</th>\s*<td class="num">([^<]+)</td>\s*<td class="num">([^<]+)</td>', guide_html)
+                got["guide_4500"] = [m_guide.group(1).strip(), m_guide.group(2).strip()] if m_guide else None
                 got["first_2027"] = page.locator("#net2027").inner_text().strip()
                 got["hint_first"] = page.locator("#exampleHint").is_visible()
                 got["nontax_inputs"] = page.evaluate(
@@ -1235,6 +1240,9 @@ def run(live=False):
                         or not got.get("hint_first") or got.get("hint_after")):
                 failures.append("CALC: first screen must be the marked example (HTML %r, app %r, 예시 %r → %r after change)"
                                 % (got.get("static_2027"), got.get("first_2027"), got.get("hint_first"), got.get("hint_after")))
+                calc_ok = False
+            if got and got.get("guide_4500") != ["3,240,070", "3,231,840"]:
+                failures.append("CALC: guide 4,500만 row must match the calculator (got %r)" % (got.get("guide_4500"),))
                 calc_ok = False
             if got and got.get("nontax_inputs") != 1:
                 failures.append("CALC: 비과세 input must be one, found %r" % got.get("nontax_inputs"))
@@ -2568,8 +2576,8 @@ def run(live=False):
             yd_checks = {
                 "first": y_("first").get("count") == "0" and y_("first").get("docs") == [] and y_("first").get("empty") is True
                          and y_("first").get("copyOff") is True and y_("first").get("acad") is False,
-                "fixed": "126" in y_("first").get("check", "") and "예년 기준" in y_("first").get("sched", "")
-                         and "126" in y_("first").get("disc", ""),
+                "fixed": "126" in y_("first").get("check", "") and "1월 15일(금)" in y_("first").get("sched", "")
+                         and "2027년" in y_("first").get("sched", "") and "126" in y_("first").get("disc", ""),
                 "no_fields": y_("first").get("fields") == 0,
                 "grade2": y_("g2").get("acad") is True and y_("g2").get("verdicts") == {"arts": "yes", "subject": "no"}
                           and "academy" in y_("g2").get("docs", []),
@@ -2579,7 +2587,7 @@ def run(live=False):
                              and y_("pre").get("docs", [])[:1] == ["academy"] and "glasses" in y_("pre").get("docs", [])
                              and all(n == 3 for n in y_("pre").get("rows", [])) and y_("pre").get("copyOff") is False,
                 "list_text": bool(yd.get("text")) and "환급액" not in (yd.get("text") or "") and not yd_money
-                             and "예년 기준" in (yd.get("text") or ""),
+                             and "1월 15일(금)" in (yd.get("text") or ""),
                 "toast": bool(yd.get("toast")),
                 "no_store": yd.get("stored") == 0,
                 "reset": y_("reset").get("count") == "0" and y_("reset").get("acad") is False,

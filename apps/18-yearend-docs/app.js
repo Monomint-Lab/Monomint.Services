@@ -1,4 +1,4 @@
-/* MonoMint · 연말정산 서류 챙김이 — screen (v1.0.0)
+/* MonoMint · 연말정산 서류 챙김이 — screen (v1.0.1)
    Buttons only: child stage, kinds of academy, situations. Every press
    re-runs docs.js and redraws the verdicts and the document cards. Nothing
    is stored or sent; GA4 sees the page view only (no custom events). */
