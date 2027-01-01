@@ -138,7 +138,7 @@ window.MM_I18N = {
     'card.24.short': '회의 비용부터',
     'card.25.kicker': 'NO.25 · PHOTO',
     'card.25.title': '사진 용량 줄이기',
-    'card.25.desc': '100KB·200KB·500KB 등 목표 용량에 맞춰 사진을 JPG로 줄여요. 사진은 서버로 보내지 않고 이 기기에서만 처리해요.',
+    'card.25.desc': '목표 KB를 고르면 사진을 그 용량에 맞춰 JPG로 줄여요. 사진은 보내지 않고 이 기기에서만 처리해요.',
     'card.25.tag1': '목표 KB',
     'card.25.tag2': '서버 전송 없음',
     'card.25.tag3': 'JPG 저장',
