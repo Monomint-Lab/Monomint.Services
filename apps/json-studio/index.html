@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/json-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="JSON 정리소 · 포매터·검증기·키 정렬 — MonoMint">
+<meta property="og:description" content="깨진 JSON은 몇 번째 줄·몇 번째 칸이 틀렸는지 알려 주고, 예쁘게 정리·한 줄 압축·키 알파벳순 정렬을 브라우저 안에서 해 줍니다.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/json-studio/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<title>JSON 정리소 — JSON 포매터·검증기·키 정렬 | MonoMint</title>
+<meta name="description" content="깨진 JSON을 붙여넣으면 몇 번째 줄·몇 번째 칸이 틀렸는지 알려 주고, 예쁘게 정리(2칸·4칸·탭)·한 줄 압축·키 알파벳순 정렬까지 해 주는 무료 도구. 입력한 JSON은 서버로 보내지 않고 브라우저 안에서만 처리합니다.">
+<style>
+:root{--bg:#060809;--panel:#0d1217;--line:#1f2a33;--text:#f4f6f8;--sub:#a9b4bf;--accent:#38f2c7;--ink:#060809;--warn:#fbbf24;--bad:#fca5a5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{min-height:100vh;overflow-x:hidden;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.brand{color:var(--sub);font-size:14px}
+h1{font-size:22px;line-height:1.3;margin:4px 0 6px}
+.lead{color:var(--sub);margin:0 0 14px}
+button,label.btnlike{min-height:44px;min-width:44px;font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px}
+button:focus-visible,label.btnlike:focus-within,select:focus-visible,textarea:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.lang{min-width:64px;color:var(--accent)}
+.mm-pill{font-size:12px;color:var(--sub)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}
+.lbl{display:block;font-size:14px;font-weight:700;margin:0 0 6px;color:var(--sub)}
+textarea.code{display:block;width:100%;max-width:100%;min-width:0;min-height:168px;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;white-space:pre;overflow:auto;tab-size:2}
+textarea.code[readonly]{color:#dff7f0}
+textarea.code::placeholder{color:#6b7681}
+.status{min-height:24px;margin:8px 0 0;font-size:14px;font-weight:700;color:var(--sub);overflow-wrap:anywhere}
+.status[data-kind="ok"]{color:var(--accent)}
+.status[data-kind="err"]{color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}
+.field{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);min-height:44px}
+select{min-height:44px;font:inherit;font-size:15px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+select:disabled{opacity:.45}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--sub);cursor:pointer;min-width:0}
+.chk input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}
+label.btnlike{display:inline-flex;align-items:center;justify-content:center}
+label.btnlike input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#errBox{border-color:rgba(252,165,165,.45);background:rgba(127,29,29,.16)}
+#errBox[hidden],#outBox[hidden]{display:none}
+#errBox h2{font-size:16px;margin:0 0 4px;color:var(--bad);overflow-wrap:anywhere}
+#errMsg{margin:0;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+#errHint{margin:6px 0 0;font-size:14px;color:var(--warn);overflow-wrap:anywhere}
+#errHint[hidden]{display:none}
+.snip{display:block;margin:10px 0 0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e7edf2;white-space:pre;overflow-x:auto;max-width:100%}
+.snip[hidden]{display:none}
+.out-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.out-head h2{font-size:16px;margin:0}
+.stats{margin:6px 0 8px;font-size:13px;color:var(--sub);min-height:20px}
+.note{font-size:14px;color:var(--sub);margin:14px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:#12312b;color:#eafff8;border:1px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:14px;z-index:20;text-align:center}
+.toast[hidden]{display:none}
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 붙여넣은 JSON·파일 이름은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand" data-i18n="brand">MonoMint 도구함</span>
+    <span class="mm-pill">v1.0.0</span>
+    <button type="button" id="langBtn" class="lang" aria-label="Switch language">EN</button>
+  </header>
+
+  <h1 data-i18n="title">JSON 정리소</h1>
+  <p class="lead" data-i18n="lead">붙여넣으면 그 자리에서 검사하고 정리해요. JSON은 이 브라우저 밖으로 나가지 않습니다.</p>
+
+  <section class="panel">
+    <label class="lbl" for="in" data-i18n="inLabel">붙여넣을 JSON</label>
+    <textarea id="in" class="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" placeholder='{"hello": "world"}' aria-describedby="status"></textarea>
+    <p id="status" class="status" role="status" aria-live="polite" data-kind="idle" data-i18n="stEmpty">JSON을 붙여넣으면 바로 정리돼요</p>
+
+    <div class="opts">
+      <div class="seg" role="group" aria-label="mode" id="modeGrp">
+        <button type="button" class="chip" id="modePretty" data-mode="pretty" aria-pressed="true" data-i18n="modePretty">예쁘게 정리</button>
+        <button type="button" class="chip" id="modeMinify" data-mode="minify" aria-pressed="false" data-i18n="modeMinify">한 줄 압축</button>
+      </div>
+      <label class="field" for="indentSel"><span data-i18n="indentLabel">들여쓰기</span>
+        <select id="indentSel">
+          <option value="2" data-i18n="indent2">2칸</option>
+          <option value="4" data-i18n="indent4">4칸</option>
+          <option value="tab" data-i18n="indentTab">탭</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="sortChk"><span data-i18n="sortLabel">키 알파벳순 정렬 (안쪽 객체까지)</span></label>
+    </div>
+
+    <div class="acts">
+      <button type="button" id="copyBtn" class="primary" data-i18n="copy" disabled>결과 복사</button>
+      <button type="button" id="sampleBtn" data-i18n="sample">샘플 채우기</button>
+      <button type="button" id="clearBtn" data-i18n="clear">지우기</button>
+      <label class="btnlike" for="fileIn"><span data-i18n="openFile">파일 열기</span></label>
+      <input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain" hidden>
+      <button type="button" id="dlBtn" data-i18n="download" disabled>.json 저장</button>
+    </div>
+  </section>
+
+  <section class="panel" id="errBox" role="alert" hidden>
+    <h2 id="errHead"></h2>
+    <p id="errMsg"></p>
+    <p id="errHint" hidden></p>
+    <pre id="errSnip" class="snip" aria-hidden="true"></pre>
+  </section>
+
+  <section class="panel" id="outBox">
+    <div class="out-head">
+      <h2 data-i18n="outTitle">결과</h2>
+    </div>
+    <textarea id="out" class="code" readonly spellcheck="false" wrap="off" aria-label="정리한 JSON 결과" data-i18n-aria-label="outAria"></textarea>
+    <p id="stats" class="stats"></p>
+  </section>
+
+  <p class="note" data-i18n="note">입력한 JSON은 이 기기 안에서만 처리되고 서버로 보내지 않아요. 큰 정수(12345678901234567890)와 1.50 같은 표기는 적은 그대로 둡니다.</p>
+  <nav class="links">
+    <a href="guide.html" data-i18n="guide">사용 가이드</a>
+    <a href="../../privacy.html" data-i18n="privacy">개인정보처리방침</a>
+    <a href="../../terms.html" data-i18n="terms">이용약관</a>
+    <a href="../../" data-i18n="portal">도구함</a>
+  </nav>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="json-studio.js?v=1.0.0"></script>
+<script>
+(function () {
+  'use strict';
+
+  var J = window.JsonStudio;
+
+  // ---- 한/영 문구 (KO 원문은 마크업에 그대로 두고, EN만 여기서 입힙니다) ----
+  var EN = {
+    brand: 'MonoMint Tools',
+    title: 'JSON Studio',
+    lead: 'Paste JSON and it is checked and formatted on the spot. Nothing leaves this browser.',
+    inLabel: 'JSON to clean',
+    stEmpty: 'Paste JSON and it is formatted right away',
+    stOk: 'Valid JSON',
+    stErr: 'Error at line {line}, column {col}',
+    modePretty: 'Pretty print',
+    modeMinify: 'Minify',
+    indentLabel: 'Indent',
+    indent2: '2 spaces',
+    indent4: '4 spaces',
+    indentTab: 'Tab',
+    sortLabel: 'Sort keys A→Z (nested too)',
+    copy: 'Copy result',
+    sample: 'Fill a sample',
+    clear: 'Clear',
+    openFile: 'Open a file',
+    download: 'Save .json',
+    outTitle: 'Result',
+    outAria: 'Formatted JSON result',
+    errHead: 'Line {line}, column {col}',
+    stats: '{lines} lines · {bytes} bytes',
+    note: 'Your JSON is processed only on this device and never sent to a server. Big integers (12345678901234567890) and forms like 1.50 are kept exactly as written.',
+    guide: 'Guide (Korean)',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    portal: 'All tools',
+    copied: 'Copied',
+    copyFail: 'Copy was blocked. Select the result box and copy it by hand.',
+    tooBig: 'Files over 2 MB are not opened. Paste the content in parts instead.',
+    fileErr: 'Could not read the file.',
+    loaded: 'Loaded {name}'
+  };
+  // 마크업에 자리가 없는 문구(상태줄·오류 머리·통계·토스트)의 한국어 원문
+  var KO = {
+    stOk: '유효한 JSON',
+    stErr: '오류 · {line}번째 줄 {col}번째 칸',
+    errHead: '{line}번째 줄, {col}번째 칸',
+    stats: '{lines}줄 · {bytes}바이트',
+    copied: '복사했어요',
+    copyFail: '복사가 막혔어요. 결과 칸을 길게 눌러 전체 선택해 복사해 주세요.',
+    tooBig: '2MB가 넘는 파일은 열 수 없어요. 나눠서 붙여넣어 주세요.',
+    fileErr: '파일을 읽지 못했어요.',
+    loaded: '{name} 불러왔어요'
+  };
+  var KO_TEXT = {}, KO_KEYS = Object.keys(EN);
+  var lang = 'ko';
+  var qs = new URLSearchParams(location.search).get('lang');
+  var saved = null; try { saved = localStorage.getItem('monomint.lang'); } catch (e) {}
+  if (qs === 'en' || qs === 'ko') lang = qs;
+  else if (saved === 'en' || saved === 'ko') lang = saved;
+  else lang = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    KO_TEXT[el.getAttribute('data-i18n')] = el.textContent;
+  });
+
+  function t(key, vars) {
+    var s = lang === 'en' ? EN[key] : (KO_TEXT[key] != null ? KO_TEXT[key] : KO[key]);
+    if (s == null) return '';
+    if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] == null ? m : String(vars[k]); });
+    return s;
+  }
+  function num(n) { try { return Number(n).toLocaleString(lang === 'en' ? 'en-US' : 'ko-KR'); } catch (e) { return String(n); } }
+
+  var outputBox = document.getElementById('outBox');
+  var inputEl = document.getElementById('in');
+  var outEl = document.getElementById('out');
+  var statusEl = document.getElementById('status');
+  var errBox = document.getElementById('errBox');
+  var errHead = document.getElementById('errHead');
+  var errMsg = document.getElementById('errMsg');
+  var errHint = document.getElementById('errHint');
+  var errSnip = document.getElementById('errSnip');
+  var statsEl = document.getElementById('stats');
+  var copyBtn = document.getElementById('copyBtn');
+  var dlBtn = document.getElementById('dlBtn');
+  var sampleBtn = document.getElementById('sampleBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var fileIn = document.getElementById('fileIn');
+  var modePretty = document.getElementById('modePretty');
+  var modeMinify = document.getElementById('modeMinify');
+  var indentSel = document.getElementById('indentSel');
+  var sortChk = document.getElementById('sortChk');
+  var toastEl = document.getElementById('toast');
+
+  var SAMPLE = '{"name":"MonoMint JSON 정리소","version":"1.0.0","private":false,"tags":["json","formatter","validator"],"big":12345678901234567890,"apps":{"photo-shrink":{"kb":[100,200,500],"note":"사진은 기기 안에서만"},"meeting-cost":{"version":"2.1.6","hidden":false}}}';
+
+  // mode / indent / sort are UI state; result holds the last computed output.
+  var state = { mode: 'pretty', ok: false, out: '', error: null, src: '', fileBase: '' };
+
+  function track(name) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, { app_id: 'json-studio' }); } catch (e) {}
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2000);
+  }
+
+  function setStatus(kind, text) {
+    statusEl.setAttribute('data-kind', kind);
+    statusEl.textContent = text;
+  }
+
+  function showError(e) {
+    errBox.hidden = false;
+    errHead.textContent = t('errHead', { line: e.line, col: e.column });
+    errMsg.textContent = e.message[lang] || e.message.ko;
+    if (e.hint) { errHint.hidden = false; errHint.textContent = e.hint[lang] || e.hint.ko; }
+    else { errHint.hidden = true; errHint.textContent = ''; }
+    errSnip.textContent = snippet(e);
+    errSnip.hidden = !errSnip.textContent;
+  }
+
+  // 고장 난 줄을 보여 주고 그 아래 ^ 로 칸을 가리킵니다. 탭은 공백 2칸으로 펼쳐 계산합니다.
+  function snippet(e) {
+    var lines = state.src.split(/\r\n|\r|\n/);
+    var raw = lines[e.line - 1] || '';
+    var shown = '', col = e.column, i;
+    for (i = 0; i < raw.length; i++) {
+      var ch = raw.charAt(i);
+      if (ch === '\t') { shown += '  '; if (i < col - 1) col += 1; }
+      else if (ch.charCodeAt(0) < 0x20) { shown += ' '; }
+      else shown += ch;
+    }
+    if (!shown) return '';
+    var caret = col;
+    if (caret > 120) {
+      var cut = caret - 100;
+      shown = '…' + shown.slice(cut);
+      caret = caret - cut + 1;
+    }
+    if (shown.length > 240) shown = shown.slice(0, 240) + '…';
+    return shown + '\n' + new Array(Math.max(1, Math.min(caret, 260))).join(' ') + '^';
+  }
+
+  function run() {
+    var src = inputEl.value;
+    state.src = src;
+    if (!src.trim()) {
+      state.ok = false; state.out = ''; state.error = null;
+      errBox.hidden = true;
+      outputBox.hidden = true;
+      outEl.value = '';
+      statsEl.textContent = '';
+      copyBtn.disabled = true; dlBtn.disabled = true;
+      setStatus('idle', t('stEmpty'));
+      return;
+    }
+    var res = J.format(src, { mode: state.mode, indent: indentSel.value, sort: sortChk.checked });
+    if (!res.ok) {
+      state.ok = false; state.out = ''; state.error = res.error;
+      outputBox.hidden = true;
+      outEl.value = '';
+      statsEl.textContent = '';
+      copyBtn.disabled = true; dlBtn.disabled = true;
+      setStatus('err', t('stErr', { line: res.error.line, col: res.error.column }));
+      showError(res.error);
+      return;
+    }
+    state.ok = true; state.out = res.out; state.error = null;
+    errBox.hidden = true;
+    outputBox.hidden = false;
+    outEl.value = res.out;
+    statsEl.textContent = t('stats', { lines: res.stats.lines, bytes: num(res.stats.bytes) });
+    copyBtn.disabled = false; dlBtn.disabled = false;
+    setStatus('ok', t('stOk'));
+  }
+
+  // 타이핑 중에는 살짝 늦춰 한 번만 계산합니다(붙여넣기·긴 파일에서도 끊기지 않게).
+  var timer = null;
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(run, 90);
+  }
+
+  // ---- 언어 ----
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      el.textContent = lang === 'en' ? EN[k] : KO_TEXT[k];
+    });
+    document.querySelector('#out').setAttribute('aria-label', lang === 'en' ? EN.outAria : '정리한 JSON 결과');
+    document.getElementById('langBtn').textContent = lang === 'en' ? '한국어' : 'EN';
+    document.title = lang === 'en' ? 'JSON Studio — JSON formatter, validator and key sorter | MonoMint' : 'JSON 정리소 — JSON 포매터·검증기·키 정렬 | MonoMint';
+    run();
+  }
+  document.getElementById('langBtn').addEventListener('click', function () {
+    lang = lang === 'en' ? 'ko' : 'en';
+    try { localStorage.setItem('monomint.lang', lang); } catch (e) {}
+    applyLang();
+  });
+
+  // ---- 모드·옵션 ----
+  function setMode(mode) {
+    state.mode = mode === 'minify' ? 'minify' : 'pretty';
+    modePretty.setAttribute('aria-pressed', String(state.mode === 'pretty'));
+    modeMinify.setAttribute('aria-pressed', String(state.mode === 'minify'));
+    indentSel.disabled = state.mode === 'minify';
+    run();
+  }
+  modePretty.addEventListener('click', function () { setMode('pretty'); });
+  modeMinify.addEventListener('click', function () { setMode('minify'); });
+  indentSel.addEventListener('change', run);
+  sortChk.addEventListener('change', run);
+  inputEl.addEventListener('input', schedule);
+
+  // ---- 복사 ----
+  function legacyCopy(text) {
+    try {
+      outEl.focus(); outEl.select();
+      return document.execCommand('copy');
+    } catch (e) { return false; }
+  }
+  copyBtn.addEventListener('click', function () {
+    if (!state.ok || !state.out) return;
+    var good = function () { toast(t('copied')); track('copy_json'); };
+    var bad = function () { if (legacyCopy(state.out)) good(); else toast(t('copyFail')); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(state.out).then(good, bad);
+      } else { bad(); }
+    } catch (e) { bad(); }
+  });
+
+  // ---- 샘플·지우기·파일 ----
+  sampleBtn.addEventListener('click', function () {
+    inputEl.value = SAMPLE;
+    state.fileBase = '';
+    run();
+    track('fill_sample');
+  });
+  clearBtn.addEventListener('click', function () {
+    inputEl.value = '';
+    state.fileBase = '';
+    run();
+    inputEl.focus();
+    track('clear_input');
+  });
+  fileIn.addEventListener('change', function () {
+    var file = fileIn.files && fileIn.files[0];
+    fileIn.value = '';
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      errBox.hidden = true;
+      setStatus('err', t('tooBig'));
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      inputEl.value = String(reader.result || '');
+      state.fileBase = (file.name || '').replace(/\.(json|txt)$/i, '') || '';
+      run();
+      track('open_file');
+      toast(t('loaded', { name: file.name }));
+    };
+    reader.onerror = function () { setStatus('err', t('fileErr')); };
+    reader.readAsText(file);
+  });
+
+  // ---- 내려받기 ----
+  dlBtn.addEventListener('click', function () {
+    if (!state.ok || !state.out) return;
+    var blob = new Blob([state.out], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = state.fileBase ? (state.fileBase + '.formatted.json') : 'formatted.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    track('download_json');
+  });
+
+  // qa·테스트용 읽기 전용 상태
+  window.JsonStudioApp = {
+    state: function () {
+      return { mode: state.mode, indent: indentSel.value, sort: sortChk.checked, ok: state.ok,
+               out: state.out, error: state.error, lang: lang };
+    }
+  };
+
+  applyLang();
+})();
+</script>
+</body>
+</html>

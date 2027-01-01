@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.16.1)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.18.0)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -136,6 +136,15 @@ window.MM_I18N = {
     'card.24.cta': '타이머 켜기',
     'card.24.guide': '가이드·계산 기준',
     'card.24.short': '회의 비용부터',
+    'card.26.kicker': 'NO.26 · JSON',
+    'card.26.title': 'JSON 정리소',
+    'card.26.desc': '깨진 JSON의 틀린 줄·칸을 알려 주고, 예쁘게 정리·한 줄 압축·키 알파벳순 정렬까지 브라우저 안에서 해 줘요.',
+    'card.26.tag1': '오류 줄·칸',
+    'card.26.tag2': '정리·압축',
+    'card.26.tag3': '키 정렬',
+    'card.26.cta': '바로 정리',
+    'card.26.guide': '가이드·사용법',
+    'card.26.short': 'JSON 붙여넣기',
     'rel.title': '연관 계산 도구',
     'rel.10': '퇴직금·연차 계산기',
     'rel.06': '시험지 생성기',
@@ -284,6 +293,15 @@ window.MM_I18N = {
     'card.24.cta': 'Start timer',
     'card.24.guide': 'Guide · method',
     'card.24.short': 'Meeting cost first',
+    'card.26.kicker': 'NO.26 · JSON',
+    'card.26.title': 'JSON Studio',
+    'card.26.desc': 'Find the line and column of a broken JSON, then pretty-print, minify or sort keys — all inside your browser.',
+    'card.26.tag1': 'Error line',
+    'card.26.tag2': 'Pretty · minify',
+    'card.26.tag3': 'Key sort',
+    'card.26.cta': 'Clean my JSON',
+    'card.26.guide': 'Guide',
+    'card.26.short': 'Paste JSON',
     'rel.title': 'Related calculators',
     'rel.10': 'Severance & leave pay',
     'rel.06': 'Exam maker',

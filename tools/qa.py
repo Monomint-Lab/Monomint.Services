@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.16.1"},
+    {"path": "", "label": "/", "pill": "v1.18.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.6.0"},
@@ -79,6 +79,8 @@ PAGES = (
     {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
     {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.6"},
+    {"path": "apps/json-studio/", "label": "/apps/json-studio/", "pill": "v1.0.0"},
+    {"path": "apps/json-studio/guide.html", "label": "/apps/json-studio/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -109,6 +111,23 @@ PP_LONG = ("%s 처음 스마트스토어를 열 때 몰랐던 것을 정리했�
 PP_EXPECT = {"threads": "66", "instagram": "84", "youtube": "88", "blog": "76"}
 PP_EXPECT_EN = {"threads": "56"}
 MT_PATH = "apps/17-mind-tests/"
+# NO.26: the sample JSON used for the json-studio flow (valid, messy on purpose).
+JS_PATH = "apps/json-studio/"
+JS_SRC = '{"b":1,"a":{"z":[3,2,1],"y":true},"c":"text","big":12345678901234567890,"n":1.50}'
+JS_PRETTY = ('{\n  "b": 1,\n  "a": {\n    "z": [\n      3,\n      2,\n      1\n    ],\n'
+             '    "y": true\n  },\n  "c": "text",\n  "big": 12345678901234567890,\n  "n": 1.50\n}')
+JS_SORTED = ('{\n  "a": {\n    "y": true,\n    "z": [\n      3,\n      2,\n      1\n    ]\n  },\n'
+             '  "b": 1,\n  "big": 12345678901234567890,\n  "c": "text",\n  "n": 1.50\n}')
+JS_MIN = '{"a":{"y":true,"z":[3,2,1]},"b":1,"big":12345678901234567890,"c":"text","n":1.50}'
+# Broken JSON cases: name, text, line, column, words the Korean message must carry.
+JS_BAD = (
+    ("trailing", '{\n  "a": 1,\n}', 2, 9, ("쉼표",)),
+    ("nocomma", '{"a": 1 "b": 2}', 1, 9, ("쉼표",)),
+    ("quote", '{\n  "name": "MonoMint\n}', 2, 20, ("따옴표",)),
+    ("brace", '{\n  "a": [1, 2]\n', 3, 1, ("닫는 중괄호",)),
+    ("comment", '{ // note\n  "a": 1\n}', 1, 3, ("주석",)),
+)
+JS_FILE_BYTES = '{\n  "from": "file",\n  "list": [1, 2]\n}'.encode("utf-8")
 # NO.21: answering A on all 8 talk-style questions is a 2:2:2:2 tie, and the
 # type picked first (the straight shooter) wins.
 MT_EXPECT = {"ko": "돌직구 직진형", "en": "Straight Shooter"}
@@ -173,6 +192,8 @@ EN_TARGETS = (
     (PP_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Check a post"),
     (MT_PATH + "?lang=en", '.test-card[data-test="talk"] b', "My talk style"),
     (MT_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Take a quiz"),
+    (JS_PATH + "?lang=en", "#copyBtn", "Copy result"),
+    (JS_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "JSON Studio"),
 )
 
 JS_TAPS = r"""
@@ -583,6 +604,32 @@ JS_MT_READ = r"""
 }
 """
 
+# NO.26: the JSON 정리소 screen, read straight from the page.
+JS_JSON_READ = r"""
+() => {
+  const txt = id => { const e = document.getElementById(id); return e ? e.textContent.trim() : ''; };
+  const out = document.getElementById('out');
+  const err = document.getElementById('errBox');
+  const st = document.getElementById('status');
+  const app = window.JsonStudioApp ? window.JsonStudioApp.state() : {};
+  return {
+    kind: st ? st.getAttribute('data-kind') : null,
+    status: txt('status'),
+    out: out ? out.value : '',
+    outShown: !!document.getElementById('outBox') && !document.getElementById('outBox').hidden,
+    err: !!err && !err.hidden,
+    errHead: err && !err.hidden ? txt('errHead') : '',
+    errMsg: err && !err.hidden ? txt('errMsg') : '',
+    errHint: err && !err.hidden ? txt('errHint') : '',
+    errSnip: err && !err.hidden ? document.getElementById('errSnip').textContent : '',
+    copyOff: document.getElementById('copyBtn').disabled,
+    dlOff: document.getElementById('dlBtn').disabled,
+    indentOff: document.getElementById('indentSel').disabled,
+    mode: app.mode, indent: app.indent, sort: app.sort, ok: app.ok
+  };
+}
+"""
+
 # NO.20: the post pre-check screen, read straight from the page.
 JS_PP_READ = r"""
 () => ({
@@ -902,7 +949,7 @@ def run(live=False):
     failures = []   # P0
     warnings = []   # P1 / advisory
     rows = []
-    detail = {"pages": [], "http": {}, "calc": {}, "promptbuilder": {}, "exammaker": {}}
+    detail = {"pages": [], "http": {}, "calc": {}, "promptbuilder": {}, "exammaker": {}, "jsonstudio": {}}
 
     mode = "live" if live else "local"
     srv = None
@@ -2820,6 +2867,149 @@ def run(live=False):
             detail["router"] = {"ok": bool(rt) and not rt_bad and not rt_errs, "checks": rt_checks, "got": rt,
                                 "errors": [short_err(e) for e in rt_errs]}
 
+            # 6o. 26 JSON 정리소 (json-studio) — real JSON is cleaned on the spot:
+            #     pretty print (2 / 4 / tab), minify, nested key sort that keeps
+            #     numbers exactly as written (big integer, 1.50); broken JSON
+            #     (trailing comma, missing comma, missing quote, missing brace,
+            #     comment) names the line and column with a ^ marker; sample,
+            #     copy, .json download, clear and file open work; the JSON is
+            #     never stored and no request leaves for a non-Google host.
+            js = {}
+            js_errs = []
+            js_reqs = []
+            js_bad = {}
+            js_en = {}
+            try:
+                ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE, accept_downloads=True)
+                ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+                ctx.add_init_script("try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: function (t) { window.__copied = t; return Promise.resolve(); } }, configurable: true }); } catch (e) {}")
+                page = ctx.new_page()
+                page.on("console", lambda m: js_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: js_errs.append(str(e)))
+                page.on("request", lambda r: js_reqs.append(r.url))
+                page.goto(base + JS_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                js["empty"] = page.evaluate(JS_JSON_READ)
+                page.locator("#in").fill(JS_SRC)
+                page.wait_for_timeout(300)
+                js["pretty2"] = page.evaluate(JS_JSON_READ)
+                page.locator("#indentSel").select_option("4")
+                page.wait_for_timeout(160)
+                js["pretty4"] = page.evaluate(JS_JSON_READ)
+                page.locator("#indentSel").select_option("tab")
+                page.wait_for_timeout(160)
+                js["tab"] = page.evaluate(JS_JSON_READ)
+                page.locator("#indentSel").select_option("2")
+                page.locator("#sortChk").check()
+                page.wait_for_timeout(200)
+                js["sorted"] = page.evaluate(JS_JSON_READ)
+                page.locator("#modeMinify").click()
+                page.wait_for_timeout(200)
+                js["minify"] = page.evaluate(JS_JSON_READ)
+                page.locator("#modePretty").click()
+                page.locator("#sortChk").uncheck()
+                page.wait_for_timeout(200)
+                js["restored"] = page.evaluate(JS_JSON_READ)
+                for name, text, line, col, words in JS_BAD:
+                    page.locator("#in").fill(text)
+                    page.wait_for_timeout(260)
+                    js_bad[name] = page.evaluate(JS_JSON_READ)
+                js["bad"] = js_bad
+                page.locator("#in").fill("[" + ", ".join(str(i) for i in range(80)) + " 0]")
+                page.wait_for_timeout(260)
+                js["long"] = page.evaluate(JS_JSON_READ)
+                js["long_scroll"] = page.evaluate(JS_SCROLL)
+                page.locator("#sampleBtn").click()
+                page.wait_for_timeout(220)
+                js["sample"] = page.evaluate(JS_JSON_READ)
+                page.locator("#copyBtn").click()
+                page.wait_for_timeout(260)
+                js["copied"] = page.evaluate("() => window.__copied || ''")
+                js["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                try:
+                    with page.expect_download(timeout=15000) as dl:
+                        page.locator("#dlBtn").click()
+                    js["download"] = dl.value.suggested_filename
+                    try:
+                        with open(dl.value.path(), encoding="utf-8") as fh:
+                            js["download_text"] = fh.read()
+                    except Exception:
+                        js["download_text"] = None
+                except Exception as e:
+                    js["download"] = "ERR " + short_err(str(e))
+                page.locator("#clearBtn").click()
+                page.wait_for_timeout(180)
+                js["cleared"] = page.evaluate(JS_JSON_READ)
+                page.locator("#fileIn").set_input_files({"name": "board.json", "mimeType": "application/json", "buffer": JS_FILE_BYTES})
+                page.wait_for_timeout(400)
+                js["file"] = page.evaluate(JS_JSON_READ)
+                js["stored"] = page.evaluate("() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k) || ''; } return o; }")
+                page.wait_for_timeout(500)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("JSONSTUDIO: could not observe (%s)" % short_err(str(e)))
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="en-US")
+                page = ctx.new_page()
+                page.goto(base + JS_PATH + "?lang=en", wait_until="load", timeout=30000)
+                page.wait_for_timeout(300)
+                page.locator("#in").fill('{"a": 1,}')
+                page.wait_for_timeout(260)
+                js_en = page.evaluate(JS_JSON_READ)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("JSONSTUDIO EN: could not observe (%s)" % short_err(str(e)))
+            from urllib.parse import urlparse as _js_urlparse
+            j_ = lambda k: js.get(k) or {}
+            js_host = _js_urlparse(base).hostname
+            js_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality|withgoogle)\.[a-z.]+$|\.google$")
+            js_hosts = sorted(set(_js_urlparse(u).hostname or "" for u in js_reqs if u.startswith("http")))
+            js_foreign = [h for h in js_hosts if h != js_host and not js_google.search(h)]
+            bad_ok = {}
+            for name, text, line, col, words in JS_BAD:
+                rec = js_bad.get(name) or {}
+                head = "%d번째 줄, %d번째 칸" % (line, col)
+                bad_ok[name] = (rec.get("err") is True and rec.get("out") == "" and rec.get("outShown") is False
+                                and rec.get("copyOff") is True and rec.get("kind") == "err"
+                                and rec.get("errHead") == head and any(w in (rec.get("errMsg") or "") for w in words))
+            js_checks = {
+                "empty": j_("empty").get("kind") == "idle" and j_("empty").get("outShown") is False and j_("empty").get("copyOff") is True and j_("empty").get("err") is False,
+                "pretty2": j_("pretty2").get("out") == JS_PRETTY and j_("pretty2").get("kind") == "ok" and j_("pretty2").get("copyOff") is False and j_("pretty2").get("dlOff") is False,
+                "pretty4": "\n    \"b\": 1" in j_("pretty4").get("out", "") and "\n        \"z\": [" in j_("pretty4").get("out", "") and j_("pretty4").get("indent") == "4",
+                "tab": j_("tab").get("out", "").startswith("{\n\t\"b\": 1") and "\n\t\t\"z\": [" in j_("tab").get("out", ""),
+                "sorted": j_("sorted").get("out") == JS_SORTED and j_("sorted").get("sort") is True,
+                "minify": j_("minify").get("out") == JS_MIN and j_("minify").get("mode") == "minify" and j_("minify").get("indentOff") is True,
+                "restored": j_("restored").get("out") == JS_PRETTY,
+                "trailing": bad_ok.get("trailing") is True,
+                "nocomma": bad_ok.get("nocomma") is True,
+                "quote": bad_ok.get("quote") is True,
+                "brace": bad_ok.get("brace") is True,
+                "comment": bad_ok.get("comment") is True,
+                "brace_hint": "1번째 줄 1번째 칸" in (js_bad.get("brace") or {}).get("errHint", ""),
+                "snippet": "^" in (js_bad.get("trailing") or {}).get("errSnip", "") and '"a": 1,' in (js_bad.get("trailing") or {}).get("errSnip", ""),
+                "long_scroll": bool(js.get("long_scroll")) and js["long_scroll"][0] <= js["long_scroll"][1] + 1,
+                "sample": j_("sample").get("kind") == "ok" and len(j_("sample").get("out", "")) > 40,
+                "copy": bool(js.get("copied")) and js.get("copied") == j_("sample").get("out") and bool(js.get("toast")),
+                "download": js.get("download") == "formatted.json" and (js.get("download_text") is None or js.get("download_text") == j_("sample").get("out")),
+                "clear": j_("cleared").get("kind") == "idle" and j_("cleared").get("out") == "" and j_("cleared").get("copyOff") is True,
+                "file": j_("file").get("kind") == "ok" and '"from": "file"' in j_("file").get("out", "") and "\n  \"list\": [\n    1,\n    2\n  ]" in j_("file").get("out", ""),
+                "no_store": all(k == "monomint.lang" for k in (js.get("stored") or {})) and "MonoMint" not in "".join((js.get("stored") or {}).values()),
+                "hosts": bool(js_reqs) and not js_foreign,
+                "en_error": js_en.get("errHead") == "Line 1, column 8" and "Trailing comma" in (js_en.get("errMsg") or "") and js_en.get("kind") == "err",
+            }
+            js_bad_keys = [k for k, v in js_checks.items() if not v]
+            if js and js_bad_keys:
+                failures.append("JSONSTUDIO: flow failed %s (pretty2=%r sorted=%r minify=%r bad=%r download=%r file=%r stored=%r foreign=%r en=%r)"
+                                % (js_bad_keys, j_("pretty2").get("out"), j_("sorted").get("out"), j_("minify").get("out"),
+                                   {k: (v.get("errHead"), v.get("errMsg")) for k, v in js_bad.items()},
+                                   js.get("download"), j_("file").get("out"), js.get("stored"), js_foreign, js_en.get("errHead")))
+            if js_errs:
+                failures.append("JSONSTUDIO: %d console/page error(s): %s" % (len(js_errs), short_err(js_errs[0])))
+            detail["jsonstudio"] = {"ok": bool(js) and not js_bad_keys and not js_errs, "checks": js_checks,
+                                    "hosts": js_hosts, "errors": [short_err(e) for e in js_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -3006,6 +3196,7 @@ def run(live=False):
         "postcheck": detail.get("postcheck", {}),
         "mindtests": detail.get("mindtests", {}),
         "yearend": detail.get("yearend", {}),
+        "jsonstudio": detail.get("jsonstudio", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -3049,6 +3240,8 @@ def print_table(rep):
     lines.append("MINDTESTS 21         %s" % ("ok" if mtr.get("ok") else "FAIL"))
     ydr = rep.get("yearend", {})
     lines.append("YEAREND 22           %s" % ("ok" if ydr.get("ok") else "FAIL"))
+    jso = rep.get("jsonstudio", {})
+    lines.append("JSONSTUDIO 26        %s" % ("ok" if jso.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None
