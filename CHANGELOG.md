@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+### 2027-01-01 — 사진 용량 줄이기 공개 준비: 포털 카드·가이드·색인 (포털 v1.17.0 · `photo-shrink` v1.0.0)
+
+#### Added
+- `apps/photo-shrink/guide.html` · `i18n.js` — 사용 가이드(FAQ 구조화 데이터 포함).
+- 포털 NO.25 카드(KO/EN), `sitemap.xml` 2개 주소, `tools/qa.py` 검사 대상 추가.
+
+#### Changed
+- `apps/photo-shrink/index.html` — `noindex` 해제, canonical·OG, 다른 도구와 같은 GA4(`shrink_photo`·`download_result`, 값 없음)·AdSense, 하단 링크.
+- `privacy.html` — 사진은 기기 안에서만 처리한다는 안내 추가.
+
 ### 2027-01-01 — 사진 용량 줄이기 첫 버전 `photo-shrink` v0.1.0 (검색 색인 제외 · 포털 카드 미등록)
 
 사진을 목표 KB(100·200·500·직접 입력)에 맞춰 JPG로 줄이는 도구를 추가했습니다. 브라우저 안에서만 처리하고 사진을 서버로 보내지 않습니다. 화질을 먼저 낮추고 모자라면 크기를 줄이며, 목표를 못 맞추면 그렇다고 알립니다. 첫 조각이라 `noindex`이며, 가이드·포털 카드·sitemap·GA4/AdSense는 다음 조각에서 추가합니다.

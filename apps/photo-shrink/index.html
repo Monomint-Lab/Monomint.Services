@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/photo-shrink/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사진 용량 줄이기 · 목표 KB 맞춤 — MonoMint">
+<meta property="og:description" content="목표 KB에 맞춰 사진을 JPG로 줄입니다. 사진을 서버로 보내지 않습니다.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/photo-shrink/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
 <title>사진 용량 줄이기 · 목표 KB 맞춤 — MonoMint</title>
 <meta name="description" content="사진을 고르면 목표 용량(100KB·200KB·500KB)에 맞춰 JPG로 줄입니다. 브라우저 안에서만 처리하고 사진을 서버로 보내지 않습니다.">
 <style>
@@ -40,12 +50,27 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 a.dl{display:block;text-align:center;min-height:44px;line-height:44px;background:var(--accent);color:var(--ink);font-weight:700;border-radius:8px;text-decoration:none}
 .note{font-size:14px;color:var(--sub);margin-top:16px}
 progress{width:100%;height:10px;accent-color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--accent)}
+.mm-pill{font-size:12px;color:var(--sub)}
 </style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 사진·파일 이름·용량은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
   <header>
     <span data-i18n="brand" style="color:var(--sub);font-size:14px">MonoMint 도구함</span>
+    <span class="mm-pill">v1.0.0</span>
     <button type="button" id="langBtn" class="lang" aria-label="Switch language">EN</button>
   </header>
 
@@ -86,6 +111,12 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
   </section>
 
   <p class="note" data-i18n="note">1KB = 1,024바이트 기준입니다. 화질을 먼저 낮추고, 그래도 모자라면 크기를 줄입니다. 목표를 못 맞추면 그렇다고 알려 드립니다. 사진 속 위치·기기 정보는 제거되지 않을 수 있습니다.</p>
+  <nav class="links">
+    <a href="guide.html" data-i18n="guide">사용 가이드</a>
+    <a href="../../privacy.html" data-i18n="privacy">개인정보처리방침</a>
+    <a href="../../terms.html" data-i18n="terms">이용약관</a>
+    <a href="../../" data-i18n="portal">도구함</a>
+  </nav>
 </main>
 
 <script src="shrink.js"></script>
@@ -107,6 +138,10 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     before: 'Before',
     after: 'After',
     download: 'Download',
+    guide: 'Guide (Korean)',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    portal: 'All tools',
     note: '1 KB = 1,024 bytes. Quality is lowered first; if that is not enough, the size is reduced. If the target cannot be reached, we say so.'
   };
   var KO_TEXT = {};
@@ -135,6 +170,12 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     try { localStorage.setItem('monomint.lang', lang); } catch (e) {}
     applyLang();
   });
+
+  // GA4: 행동 이름만 셉니다(사진·파일 이름·용량은 보내지 않음). 광고 차단기가 막아도 도구는 동작합니다.
+  function track(name) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, { app_id: 'photo-shrink' }); } catch (e) {}
+  }
+  document.getElementById('dl').addEventListener('click', function () { track('download_result'); });
 
   // ---- 목표 용량 ----
   var targetKb = 200;
@@ -245,6 +286,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
       dl.download = lastName + '-' + targetKb + 'kb.jpg';
       document.getElementById('result').hidden = false;
       renderResultText();
+      track('shrink_photo');
       setStatus(lang === 'en' ? 'Finished.' : '끝났습니다.', false);
     } catch (err) {
       setStatus(lang === 'en' ? 'Something went wrong while shrinking. Please try again.' : '줄이는 중 문제가 생겼습니다. 다시 시도해 주세요.', true);
