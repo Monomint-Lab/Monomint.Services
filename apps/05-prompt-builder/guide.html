@@ -33,7 +33,7 @@
       "description": "프리셋 7종을 고르고 톤·분량만 정하면 ChatGPT·클로드·제미나이에서 쓸 프롬프트가 바로 완성되는 무료 도구. 입력은 기기에만 저장됩니다.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any web browser (mobile or desktop)",
-      "softwareVersion": "1.6.0",
+      "softwareVersion": "1.7.0",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -464,7 +464,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.6.0</span>
+      <span class="mm-pill">v1.7.0</span>
       <a class="mm-navlink mm-navlink--mint" href="./">제조기</a>
     </div>
   </div>
@@ -495,6 +495,7 @@
       <li><a href="#how">사용법 3단계</a></li>
       <li><a href="#chips">톤·길이·형식</a></li>
       <li><a href="#presets">프리셋 7종</a></li>
+      <li><a href="#game">게임 제작 규칙</a></li>
       <li><a href="#format">결과 포맷</a></li>
       <li><a href="#cases">실전 3장면</a></li>
       <li><a href="#fix">결과 고치기</a></li>
@@ -630,8 +631,58 @@
   </section>
 
   <!-- ============ 04 ============ -->
+  <section class="card mm-card" id="game">
+    <h2 class="mm-h2"><span class="num">04</span>게임 제작 프롬프트 규칙 — 게임 제작 마스터</h2>
+    <p>
+      게임은 한 번에 만드는 양이 크고, 기준점 없이 “만들어 줘”라고 하면 결과가 밋밋해집니다.
+      <b>게임 제작 마스터</b> 프리셋은 게임을 맡길 때 프롬프트 <b>첫머리에 박아야 할 규칙</b>을
+      역할·할 일·출력 형식·지킬 것에 미리 채워 둔 프롬프트입니다. 제조기에서 <b>게임 제작용 · 게임 제작 마스터</b>를
+      누르고, 장르·레퍼런스·플레이 환경·시간 예산만 ‘내 내용’에 적으면 됩니다.
+    </p>
+    <h3 class="mm-h3">첫머리에 박는 네 가지</h3>
+    <table class="tbl tbl--wide">
+      <tr><th>항목</th><th>프롬프트에 적을 내용</th></tr>
+      <tr>
+        <td><b>폴더 골격</b></td>
+        <td><code>asset-studio</code>(에셋 생성 파이프라인·모델·리깅·애니메이션) · <code>games</code>(실제 게임) · <code>showcase</code>(에셋과 게임을 한눈에) · <code>knowledge</code>(기술·노하우). 폴더는 격리하되 연동합니다.</td>
+      </tr>
+      <tr>
+        <td><b>역할 분담</b></td>
+        <td><b>오케스트레이터</b>(상위 모델)가 설계와 핵심 구현을 맡고, 쉽거나 방대한 자료조사는 <b>경량 모델</b>에 나눠 맡깁니다.</td>
+      </tr>
+      <tr>
+        <td><b>예산</b></td>
+        <td>시간 예산(예: 8시간·24시간)과 토큰 한도를 첫머리에 적습니다. 무료·저비용 모델부터 쓰고, 넘칠 것 같으면 멈춰 보고하게 합니다.</td>
+      </tr>
+      <tr>
+        <td><b>플레이 환경</b></td>
+        <td>어디서 몇 명이 어떻게 즐기는지 적습니다(예: 배포 사이트에 2명이 웹으로 접속).</td>
+      </tr>
+    </table>
+    <h3 class="mm-h3">제작 규칙</h3>
+    <ul class="list">
+      <li><b>자료수집과 계획이 먼저.</b> 어떻게 끌고 갈지 정하고 시작하며, 어설프게 손댄 결과는 갈아엎습니다.</li>
+      <li><b>가장 높은 기준점을 못 박기.</b> 레퍼런스 링크 하나를 품질 기준점으로 정하고, 그 정도의 그래픽과 스토리·유머 코드·재미·타격감·조작감을 구체적으로 적습니다.</li>
+      <li><b>쉬운 게임·낮은 게임은 내지 않기.</b> 간단히 만들 수 있는 게임, 기준에 못 미치는 결과는 폐기합니다.</li>
+      <li><b>애니메이션은 디즈니 12원칙.</b> ① 예비동작(Anticipation) ② 무대 연출(Staging) ③ 스트레이트 어헤드와 포즈 투 포즈 ④ 팔로우 스루와 오버래핑 액션 ⑤ 슬로우 인·슬로우 아웃 ⑥ 아크(곡선) ⑦ 부차적 동작(Secondary action) ⑧ 타이밍 ⑨ 과장(Exaggeration) ⑩ 찌그러짐과 늘어남(Squash &amp; stretch) ⑪ 입체감(Solid drawing) ⑫ 매력(Appeal).</li>
+      <li><b>단계는 통과해야 다음으로.</b> 기획 → 코어 루프 → 아트·이펙트 → 조작·UI → 사운드 → QA 순서로, 앞 단계가 통과하지 못하면 다음으로 넘어가지 않습니다.</li>
+    </ul>
+    <h3 class="mm-h3">MonoMint 규칙에 맞춰 바꾼 것</h3>
+    <p class="note">
+      널리 도는 게임 제작 프롬프트에는 <b>“토큰은 무제한 예산”</b>, <b>“이미지 생성 도구로 에셋 만들기”</b>,
+      <b>“끝나면 바로 배포 사이트에 올리기”</b> 같은 지시가 들어갑니다. 이 도구는 그것을 그대로 옮기지 않고
+      우리 규칙에 맞춰 아래처럼 바꿨습니다.
+    </p>
+    <ul class="list">
+      <li><b>토큰 무제한 → 시간·토큰 한도 안에서.</b> 무료·저비용 모델을 먼저 쓰고, 예산을 넘길 것 같으면 멈춰 남은 일을 보고합니다.</li>
+      <li><b>이미지 생성 파이프라인 → CSS·SVG·WebAudio 먼저.</b> 새 이미지 생성·외부 라이브러리·음원은 쓰지 않고 코드로 그리고 소리를 만듭니다. 내가 승인한 건만 예외입니다.</li>
+      <li><b>바로 배포 → 승인 뒤 배포.</b> 배포와 발행은 내가 승인한 뒤에 하고, 그전에는 플레이 방법과 남은 일을 보고합니다.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 05 ============ -->
   <section class="card mm-card" id="format">
-    <h2 class="mm-h2"><span class="num">04</span>결과 포맷 — 항상 같은 순서</h2>
+    <h2 class="mm-h2"><span class="num">05</span>결과 포맷 — 항상 같은 순서</h2>
     <p>완성된 프롬프트는 아래 순서로 나옵니다. 어느 AI에 붙여넣어도 같은 구조로 읽힙니다.</p>
     <pre>## 역할
 긴 글을 읽고 핵심만 남기는 실무자
@@ -659,9 +710,9 @@
     </p>
   </section>
 
-  <!-- ============ 05 ============ -->
+  <!-- ============ 06 ============ -->
   <section class="card mm-card" id="cases">
-    <h2 class="mm-h2"><span class="num">05</span>실전 3장면 — 전/후</h2>
+    <h2 class="mm-h2"><span class="num">06</span>실전 3장면 — 전/후</h2>
 
     <h3 class="mm-h3">1. 20쪽 기획서를 3줄로</h3>
     <p class="before"><b>전</b> — “이 기획서 요약해줘” <span>→ 결론 없이 목차를 다시 읽어 줍니다.</span></p>
@@ -676,9 +727,9 @@
     <p class="after"><b>후</b> — 프리셋 ‘코드 리뷰’ + 함수 붙여넣기 <span>→ 버그·보안·가독성 순서로 문제 표를 만들고, 고친 코드와 함께 “동작 변경” 표시까지 붙습니다.</span></p>
   </section>
 
-  <!-- ============ 06 ============ -->
+  <!-- ============ 07 ============ -->
   <section class="card mm-card" id="fix">
-    <h2 class="mm-h2"><span class="num">06</span>결과가 밋밋할 때 고치는 5가지</h2>
+    <h2 class="mm-h2"><span class="num">07</span>결과가 밋밋할 때 고치는 5가지</h2>
     <ol class="steps">
       <li><b>자료를 넣으세요.</b> <code>[ ]</code> 자리가 남아 있으면 AI가 일반론으로 채웁니다. 실제 문장·숫자를 넣는 것이 가장 큰 차이를 만듭니다.</li>
       <li><b>길이를 낮추세요.</b> ‘자세히’는 설명을 늘리고, ‘아주 짧게’는 핵심만 남깁니다. 메신저에 붙일 글이면 ‘아주 짧게’가 낫습니다.</li>
@@ -688,9 +739,9 @@
     </ol>
   </section>
 
-  <!-- ============ 07 ============ -->
+  <!-- ============ 08 ============ -->
   <section class="card mm-card" id="korean">
-    <h2 class="mm-h2"><span class="num">07</span>한국어 프롬프트에서 자주 틀리는 것</h2>
+    <h2 class="mm-h2"><span class="num">08</span>한국어 프롬프트에서 자주 틀리는 것</h2>
     <ul class="list">
       <li><b>“잘 써줘”는 지시가 아닙니다.</b> 잘 쓴 것의 기준(길이·형식·톤)을 숫자로 주세요.</li>
       <li><b>한 문장에 두 가지 일을 넣지 마세요.</b> “요약하고 번역해줘”는 결과가 섞입니다. 한 번에 하나씩.</li>
@@ -700,9 +751,9 @@
     </ul>
   </section>
 
-  <!-- ============ 08 ============ -->
+  <!-- ============ 09 ============ -->
   <section class="card mm-card" id="share">
-    <h2 class="mm-h2"><span class="num">08</span>내 템플릿·공유 링크·세부 조정</h2>
+    <h2 class="mm-h2"><span class="num">09</span>내 템플릿·공유 링크·세부 조정</h2>
     <p>
       자주 쓰는 조합은 <b>내 템플릿 저장</b>으로 이 기기에 남겨 두세요. 프리셋·칩·내용이 함께
       저장되고, 다음에 ‘불러오기’ 한 번이면 그대로 돌아옵니다. JSON으로 내보내 다른 기기로
@@ -719,9 +770,9 @@
     </p>
   </section>
 
-  <!-- ============ 09 ============ -->
+  <!-- ============ 10 ============ -->
   <section class="card mm-card" id="faq">
-    <h2 class="mm-h2"><span class="num">09</span>자주 묻는 질문</h2>
+    <h2 class="mm-h2"><span class="num">10</span>자주 묻는 질문</h2>
 
     <details>
       <summary>프롬프트 제조기는 어떻게 쓰나요?</summary>
