@@ -5,6 +5,17 @@
 
 ## [Unreleased]
 
+### 2027-01-01 — JSON 정리소 첫 버전 `json-studio` v1.0.0 (포털 v1.18.0 · NO.26)
+
+작업 지시 #61976 중 14(꼬망 지시). 팔 도구 후보 1순위 JSON 정리소의 작동하는 첫 버전(MVP)입니다. 깨진 JSON을 붙여넣으면 몇 번째 줄·몇 번째 칸이 틀렸는지 쉬운 한국어/영어로 알려 주고, 예쁘게 정리(2칸·4칸·탭)·한 줄 압축·키 알파벳순 정렬을 브라우저 안에서 해 줍니다. 서버 없음·외부 라이브러리 없음·입력한 JSON은 어디로도 보내지 않으며 이 기기에도 저장하지 않습니다.
+
+#### Added
+- `apps/json-studio/index.html` — 한/영 화면(붙여넣는 즉시 검사·정리), 모드(예쁘게 정리·한 줄 압축), 들여쓰기(2칸·4칸·탭), 키 알파벳순 정렬(안쪽 객체까지), 결과 복사·샘플 채우기·지우기·`.json` 파일 열기/저장, 오류 줄·칸과 `^` 표시, 안내문·GA4·AdSense.
+- `apps/json-studio/json-studio.js` — 직접 만든 JSON 검사기·정리기(RFC 8259 규칙). 오류마다 코드·줄·칸·한/영 설명·힌트를 돌려주고, 숫자(큰 정수·`1.50`·`1e3`)와 문자열 이스케이프는 적은 그대로 보존합니다.
+- `apps/json-studio/guide.html` · `i18n.js` — 사용 가이드(오류 메시지 표·하지 않는 것·FAQ 구조화 데이터 포함).
+- `apps/json-studio/tests/json-studio.test.js` — `node --test apps/json-studio/tests/` 단위 테스트 20건.
+- 포털 NO.26 카드(KO/EN), `sitemap.xml` 2개 주소, `privacy.html` JSON 정리소 안내 한 단락, `tools/qa.py` `json-studio` 검사(6o)와 pill 기대값.
+
 ### 2027-01-01 — 사진 용량 줄이기 공개 준비: 포털 카드·가이드·색인 (포털 v1.17.0 · `photo-shrink` v1.0.0)
 
 #### Added

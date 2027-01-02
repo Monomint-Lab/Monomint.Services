@@ -124,6 +124,7 @@ apps/cheongyak-score/         청약 가점 계산기 (index·guide·style·i18n
 apps/gift-money/              경조사비·명절 용돈 가이드 (index·guide·style·i18n·calc·app·tests)
 apps/meeting-cost/            이 회의 얼마짜리? · 내 진짜 시급 (index 한 파일)
 apps/photo-shrink/             사진 용량 줄이기 (index·guide·i18n·shrink·tests)
+apps/json-studio/             JSON 정리소 — JSON 포매터·검증기·키 정렬 (index·guide·i18n·json-studio·tests)
 assets/                        brand.css · portal.css · legal.css · i18n.js · 아이콘
 tools/qa.py                    배포 전 검증 (Playwright)
 privacy.html · terms.html      개인정보처리방침·이용약관
