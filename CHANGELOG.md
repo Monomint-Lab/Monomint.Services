@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 2027-01-02 — 시험지 생성기 선생님용 소개 페이지 (`06-exam-maker` v1.1.2)
+
+#### Added
+- `apps/06-exam-maker/about.html` — 학원·과외용 소개(가격·결제 없음), 도구 하단 링크와 `sitemap.xml` 추가.
+
 ### 2027-01-01 — 사진 용량 줄이기 공개 준비: 포털 카드·가이드·색인 (포털 v1.17.0 · `photo-shrink` v1.0.0)
 
 #### Added
