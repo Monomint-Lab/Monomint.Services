@@ -79,8 +79,8 @@ PAGES = (
     {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
     {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.6"},
-    {"path": "apps/photo-shrink/", "label": "/apps/photo-shrink/", "pill": "v1.0.0"},
-    {"path": "apps/photo-shrink/guide.html", "label": "/apps/photo-shrink/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/photo-shrink/", "label": "/apps/photo-shrink/", "pill": "v1.0.1"},
+    {"path": "apps/photo-shrink/guide.html", "label": "/apps/photo-shrink/guide.html", "pill": "v1.0.1"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -90,6 +90,7 @@ MOBILE = (390, 320)  # where tap targets are measured (1280 is layout + console 
 CALC_PATH = "apps/02-salary-2027/"
 CALC_EXPECT = {"2026": "2,616,660", "2027": "2,609,710"}
 PB_PATH = "apps/05-prompt-builder/"
+PS_PATH = "apps/photo-shrink/"
 EM_PATH = "apps/06-exam-maker/"
 SEV_PATH = "apps/10-severance-leave/"
 LEAK_PATH = "apps/11-life-leak-quiz/"
@@ -901,6 +902,27 @@ def short_err(msg):
     return msg[:160]
 
 
+def ps_noise_png(width=900, height=700, seed=7):
+    """A deterministic noisy PNG for the photo-shrink check (stdlib only, no PIL).
+    Noisy on purpose: a smooth test image is already under every target."""
+    import random
+    import struct
+    import zlib
+    rnd = random.Random(seed)
+    rows = bytearray()
+    for _ in range(height):
+        rows.append(0)
+        rows.extend(rnd.randbytes(width * 3))
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(bytes(rows), 6))
+            + chunk(b"IEND", b""))
+
+
 def run(live=False):
     started = time.time()
     failures = []   # P0
@@ -1343,6 +1365,59 @@ def run(live=False):
                 failures.append("PROMPTBUILDER: %d console/page error(s): %s" % (len(pb_errs), short_err(pb_errs[0])))
                 pb_ok = False
             detail["promptbuilder"] = {"ok": pb_ok, **pb, "errors": [short_err(e) for e in pb_errs]}
+            page.close()
+            ctx.close()
+
+            # 6a3. photo-shrink v1.0.1 — changing the target (100KB chip, custom KB
+            #      with Enter) re-compresses the photo already chosen, and a failed
+            #      pick hides the old result so it cannot be downloaded by mistake.
+            psh = {}
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+            ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+            page = ctx.new_page()
+            psh_errs = []
+            page.on("console", lambda m: psh_errs.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: psh_errs.append(str(e)))
+            try:
+                page.goto(base + PS_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(300)
+                page.locator("#fileIn").set_input_files({"name": "qa-noise.png", "mimeType": "image/png", "buffer": ps_noise_png()})
+                page.wait_for_function("() => { const r = document.getElementById('result'); const dl = document.getElementById('dl'); return !r.hidden && (dl.getAttribute('download')||'').endsWith('-200kb.jpg') && (document.getElementById('status').textContent||'').indexOf('줄이는 중') < 0; }", timeout=20000)
+                psh["first"] = page.evaluate("() => ({verdict: document.getElementById('verdict').textContent, dl: document.getElementById('dl').getAttribute('download')})")
+                page.locator('.chip[data-kb="100"]').click()
+                page.wait_for_function("() => { const dl = document.getElementById('dl'); return (dl.getAttribute('download')||'').endsWith('-100kb.jpg') && (document.getElementById('status').textContent||'').indexOf('줄이는 중') < 0; }", timeout=20000)
+                psh["after100"] = page.evaluate("() => ({verdict: document.getElementById('verdict').textContent, dl: document.getElementById('dl').getAttribute('download'), pressed: (document.querySelector('.chip[aria-pressed=\"true\"]')||{}).textContent})")
+                psh["blob100"] = page.evaluate("async () => (await (await fetch(document.getElementById('dl').href)).blob()).size")
+                page.locator("#customKb").fill("50")
+                page.locator("#customKb").press("Enter")
+                page.wait_for_function("() => { const dl = document.getElementById('dl'); return (dl.getAttribute('download')||'').endsWith('-50kb.jpg') && (document.getElementById('status').textContent||'').indexOf('줄이는 중') < 0; }", timeout=20000)
+                psh["after50"] = page.evaluate("() => ({verdict: document.getElementById('verdict').textContent, dl: document.getElementById('dl').getAttribute('download')})")
+                page.locator("#fileIn").set_input_files({"name": "qa.txt", "mimeType": "text/plain", "buffer": b"not an image"})
+                page.wait_for_timeout(300)
+                psh["txt"] = page.evaluate("() => ({status: document.getElementById('status').textContent, cls: document.getElementById('status').className, hidden: document.getElementById('result').hidden})")
+                page.locator('.chip[data-kb="500"]').click()
+                page.wait_for_timeout(500)
+                psh["after_txt_chip"] = page.evaluate("() => ({status: document.getElementById('status').textContent, cls: document.getElementById('status').className, hidden: document.getElementById('result').hidden})")
+            except Exception as e:
+                failures.append("PHOTOSHRINK: could not observe (%s)" % short_err(str(e)))
+            psh_ok = (
+                "200KB" in ((psh.get("first") or {}).get("verdict") or "")
+                and "100KB" in ((psh.get("after100") or {}).get("verdict") or "")
+                and ((psh.get("after100") or {}).get("dl") or "").endswith("-100kb.jpg")
+                and ((psh.get("after100") or {}).get("pressed") or "") == "100KB"
+                and isinstance(psh.get("blob100"), int) and psh.get("blob100") <= 100 * 1024
+                and "50KB" in ((psh.get("after50") or {}).get("verdict") or "")
+                and ((psh.get("after50") or {}).get("dl") or "").endswith("-50kb.jpg")
+                and (psh.get("txt") or {}).get("hidden") is True and (psh.get("txt") or {}).get("cls") == "err"
+                and (psh.get("after_txt_chip") or {}).get("hidden") is True
+                and (psh.get("after_txt_chip") or {}).get("cls") == ""
+            )
+            if psh and not psh_ok:
+                failures.append("PHOTOSHRINK: target change / failed pick regressed (%r)" % (psh,))
+            if psh_errs:
+                failures.append("PHOTOSHRINK: %d console/page error(s): %s" % (len(psh_errs), short_err(psh_errs[0])))
+                psh_ok = False
+            detail["photoshrink"] = {"ok": psh_ok, **psh, "errors": [short_err(e) for e in psh_errs]}
             page.close()
             ctx.close()
 

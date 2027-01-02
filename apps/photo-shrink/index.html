@@ -70,7 +70,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
 <main>
   <header>
     <span data-i18n="brand" style="color:var(--sub);font-size:14px">MonoMint 도구함</span>
-    <span class="mm-pill">v1.0.0</span>
+    <span class="mm-pill">v1.0.1</span>
     <button type="button" id="langBtn" class="lang" aria-label="Switch language">EN</button>
   </header>
 
@@ -79,7 +79,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
 
   <section class="panel">
     <h2 data-i18n="targetTitle">목표 용량</h2>
-    <div class="chips" role="group" aria-label="target">
+    <div class="chips" id="targetChips" role="group" aria-label="목표 용량">
       <button type="button" class="chip" data-kb="100" aria-pressed="false">100KB</button>
       <button type="button" class="chip" data-kb="200" aria-pressed="true">200KB</button>
       <button type="button" class="chip" data-kb="500" aria-pressed="false">500KB</button>
@@ -96,7 +96,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     <input type="file" id="fileIn" accept="image/*">
     <p class="hint" data-i18n="hint">한 번에 한 장입니다. JPG·PNG·WebP를 지원합니다. 투명 PNG는 흰 배경으로 바뀝니다.</p>
     <div id="status" role="status" aria-live="polite"></div>
-    <progress id="bar" max="100" value="0" hidden></progress>
+    <progress id="bar" max="100" value="0" aria-label="처리 진행" hidden></progress>
   </section>
 
   <section id="result" class="panel" hidden>
@@ -142,7 +142,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     privacy: 'Privacy',
     terms: 'Terms',
     portal: 'All tools',
-    note: '1 KB = 1,024 bytes. Quality is lowered first; if that is not enough, the size is reduced. If the target cannot be reached, we say so.'
+    note: '1 KB = 1,024 bytes. Quality is lowered first; if that is not enough, the size is reduced. If the target cannot be reached, we say so. Location and device data in the photo may not be removed.'
   };
   var KO_TEXT = {};
   var lang = 'ko';
@@ -163,6 +163,9 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     });
     document.getElementById('langBtn').textContent = lang === 'en' ? '한국어' : 'EN';
     document.title = lang === 'en' ? 'Shrink Photo Size to a Target KB · MonoMint' : '사진 용량 줄이기 · 목표 KB 맞춤 — MonoMint';
+    document.getElementById('targetChips').setAttribute('aria-label', lang === 'en' ? 'Target size' : '목표 용량');
+    bar.setAttribute('aria-label', lang === 'en' ? 'Progress' : '처리 진행');
+    paintStatus();
     if (!document.getElementById('result').hidden) renderResultText();
   }
   document.getElementById('langBtn').addEventListener('click', function () {
@@ -178,39 +181,74 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
   document.getElementById('dl').addEventListener('click', function () { track('download_result'); });
 
   // ---- 목표 용량 ----
+  // v1.0.1 — 목표(칩·직접 입력)를 바꾸면 마지막으로 고른 사진을 그 자리에서 다시 압축합니다.
   var targetKb = 200;
   var chips = document.querySelectorAll('.chip');
-  function setTarget(kb) {
-    targetKb = kb;
-    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(Number(c.dataset.kb) === kb)); });
+  function paintChips() {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(Number(c.dataset.kb) === targetKb)); });
   }
-  chips.forEach(function (c) { c.addEventListener('click', function () { setTarget(Number(c.dataset.kb)); }); });
-  document.getElementById('applyCustom').addEventListener('click', function () {
+  function chooseTarget(kb) {
+    var sameShown = (targetKb === kb && shownKb === kb && !resultEl.hidden);
+    targetKb = kb;
+    paintChips();
+    if (lastFile) { if (!sameShown) processFile(lastFile); return; }
+    st('목표를 ' + kb + 'KB로 정했습니다.', 'Target set to ' + kb + ' KB.', false);
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { chooseTarget(Number(c.dataset.kb)); }); });
+  function applyCustom() {
     var v = Math.round(Number(document.getElementById('customKb').value));
-    if (!(v >= 10 && v <= 20000)) { setStatus(lang === 'en' ? 'Enter a number from 10 to 20,000 KB.' : '10KB부터 20,000KB 사이로 입력해 주세요.', true); return; }
-    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    if (!(v >= 10 && v <= 20000)) { st('10KB부터 20,000KB 사이로 입력해 주세요.', 'Enter a number from 10 to 20,000 KB.', true); return; }
+    var sameShown = (targetKb === v && shownKb === v && !resultEl.hidden);
     targetKb = v;
-    setStatus(lang === 'en' ? 'Target set to ' + v + ' KB.' : '목표를 ' + v + 'KB로 정했습니다.', false);
+    paintChips();
+    if (lastFile) { if (!sameShown) processFile(lastFile); return; }
+    st('목표를 ' + v + 'KB로 정했습니다.', 'Target set to ' + v + ' KB.', false);
+  }
+  document.getElementById('applyCustom').addEventListener('click', applyCustom);
+  document.getElementById('customKb').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); applyCustom(); }
   });
 
   // ---- 처리 ----
   var statusEl = document.getElementById('status');
   var bar = document.getElementById('bar');
+  var previewEl = document.getElementById('preview');
+  var dlEl = document.getElementById('dl');
+  var resultEl = document.getElementById('result');
   var canvas = document.createElement('canvas');
   var ctx = canvas.getContext('2d');
   var currentUrl = null;
   var lastResult = null;
   var lastName = 'photo';
+  var lastFile = null;      /* 마지막으로 고른 사진: 목표를 바꿈하면 이 사진으로 다시 압축 */
+  var shownKb = null;       /* 지금 결과가 어떤 목표(KB)로 만든 것인지 */
+  var runSeq = 0;           /* 뒤에 시작한 압축이 이김 */
 
-  function setStatus(msg, isErr) {
-    statusEl.textContent = msg;
-    statusEl.className = isErr ? 'err' : '';
+  var lastStatus = null;
+  function st(ko, en, isErr) {
+    lastStatus = { ko: ko, en: en, err: !!isErr };
+    paintStatus();
+  }
+  function paintStatus() {
+    if (!lastStatus) { statusEl.textContent = ''; statusEl.className = ''; return; }
+    statusEl.textContent = lang === 'en' ? lastStatus.en : lastStatus.ko;
+    statusEl.className = lastStatus.err ? 'err' : '';
   }
   function kb(bytes) { return (bytes / 1024).toFixed(1) + ' KB'; }
+
+  function resetResult() {
+    lastResult = null;
+    shownKb = null;
+    resultEl.hidden = true;
+    if (currentUrl) { URL.revokeObjectURL(currentUrl); currentUrl = null; }
+    previewEl.removeAttribute('src');
+    dlEl.setAttribute('href', '#');
+  }
 
   function renderResultText() {
     if (!lastResult) return;
     var r = lastResult;
+    previewEl.alt = lang === 'en' ? 'Shrunk photo preview' : '줄인 사진 미리보기';
     document.getElementById('beforeKb').textContent = kb(r.originalBytes);
     document.getElementById('afterKb').textContent = kb(r.bytes);
     document.getElementById('beforeDim').textContent = r.originalW + ' × ' + r.originalH;
@@ -246,15 +284,13 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     };
   }
 
-  document.getElementById('fileIn').addEventListener('change', async function (e) {
-    var file = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
-    if (file.type && file.type.indexOf('image/') !== 0) {
-      setStatus(lang === 'en' ? 'This file is not an image.' : '사진 파일이 아닙니다.', true); return;
-    }
+  async function processFile(file) {
+    var myRun = ++runSeq;
+    var target = targetKb;
     lastName = (file.name || 'photo').replace(/\.[^.]+$/, '');
-    setStatus(lang === 'en' ? 'Working on this device…' : '이 기기에서 줄이는 중…', false);
+    lastFile = file;
+    shownKb = null;
+    st('이 기기에서 줄이는 중…', 'Working on this device…', false);
     bar.hidden = false; bar.value = 10;
 
     var url = URL.createObjectURL(file);
@@ -264,36 +300,58 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
       await img.decode();
     } catch (err) {
       URL.revokeObjectURL(url);
+      if (myRun !== runSeq) return;
       bar.hidden = true;
-      setStatus(lang === 'en'
-        ? 'This photo format cannot be opened in this browser. Try JPG or PNG (HEIC may need a change in the phone camera settings).'
-        : '이 브라우저에서 열 수 없는 형식입니다. JPG나 PNG로 바꿔 다시 골라 주세요(아이폰 HEIC는 카메라 설정에서 "가장 호환성 높은 형식"으로 찍으면 됩니다).', true);
+      lastFile = null;
+      resetResult();
+      st('이 브라우저에서 열 수 없는 형식입니다. JPG나 PNG로 바꿔 다시 골라 주세요(아이폰 HEIC는 카메라 설정에서 "가장 호환성 높은 형식"으로 찍으면 됩니다).',
+         'This photo format cannot be opened in this browser. Try JPG or PNG (HEIC may need a change in the phone camera settings).', true);
       return;
     }
 
     try {
-      var targetBytes = window.PhotoShrink.kbToBytes(targetKb);
+      if (myRun !== runSeq) return;
+      var targetBytes = window.PhotoShrink.kbToBytes(target);
       var r = await window.PhotoShrink.fitToTarget(img.naturalWidth, img.naturalHeight, targetBytes, encodeWith(img));
+      if (myRun !== runSeq) return;
       r.originalBytes = file.size;
       lastResult = r;
+      shownKb = target;
       bar.value = 100;
 
       if (currentUrl) URL.revokeObjectURL(currentUrl);
       currentUrl = URL.createObjectURL(r.blob);
-      document.getElementById('preview').src = currentUrl;
-      var dl = document.getElementById('dl');
-      dl.href = currentUrl;
-      dl.download = lastName + '-' + targetKb + 'kb.jpg';
-      document.getElementById('result').hidden = false;
+      previewEl.src = currentUrl;
+      dlEl.href = currentUrl;
+      dlEl.download = lastName + '-' + target + 'kb.jpg';
+      resultEl.hidden = false;
       renderResultText();
       track('shrink_photo');
-      setStatus(lang === 'en' ? 'Finished.' : '끝났습니다.', false);
+      st('끝났습니다.', 'Finished.', false);
     } catch (err) {
-      setStatus(lang === 'en' ? 'Something went wrong while shrinking. Please try again.' : '줄이는 중 문제가 생겼습니다. 다시 시도해 주세요.', true);
+      if (myRun !== runSeq) return;
+      lastFile = null;
+      resetResult();
+      st('줄이는 중 문제가 생겼습니다. 다시 시도해 주세요.', 'Something went wrong while shrinking. Please try again.', true);
     } finally {
       URL.revokeObjectURL(url);
-      setTimeout(function () { bar.hidden = true; }, 600);
+      if (myRun === runSeq) setTimeout(function () { if (myRun === runSeq) bar.hidden = true; }, 600);
     }
+  }
+
+  document.getElementById('fileIn').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0) {
+      runSeq++;                 /* 앞서 돌던 압축 결과가 뒤늦게 덮어쓰지 않게 */
+      lastFile = null;
+      bar.hidden = true;
+      resetResult();
+      st('사진 파일이 아닙니다.', 'This file is not an image.', true);
+      return;
+    }
+    processFile(file);
   });
 
   applyLang();
