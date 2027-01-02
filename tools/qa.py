@@ -45,11 +45,11 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.17.0"},
+    {"path": "", "label": "/", "pill": "v1.17.1"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
-    {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.6.0"},
-    {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.6.0"},
+    {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.6.1"},
+    {"path": "apps/05-prompt-builder/guide.html", "label": "/apps/05-prompt-builder/guide.html", "pill": "v1.6.1"},
     {"path": "apps/06-exam-maker/", "label": "/apps/06-exam-maker/", "pill": "v1.1.1"},
     {"path": "apps/06-exam-maker/guide.html", "label": "/apps/06-exam-maker/guide.html", "pill": "v1.1.1"},
     {"path": "apps/10-severance-leave/", "label": "/apps/10-severance-leave/", "pill": "v1.0.2"},
@@ -1343,6 +1343,75 @@ def run(live=False):
                 failures.append("PROMPTBUILDER: %d console/page error(s): %s" % (len(pb_errs), short_err(pb_errs[0])))
                 pb_ok = False
             detail["promptbuilder"] = {"ok": pb_ok, **pb, "errors": [short_err(e) for e in pb_errs]}
+            page.close()
+            ctx.close()
+
+            # 6a2. 05-prompt-builder v1.6.1 — the copy has to match the preview even
+            #      when the content box is empty (the ## 상황·자료 slot used to be
+            #      dropped), a preset switch must keep what the visitor already
+            #      pasted, a template deletes only on the second tap, and an
+            #      imported template brings its tone/length/format chips back.
+            pbf = {}
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale=KO_LOCALE)
+            ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+            ctx.add_init_script("try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: function (t) { window.__copied = t; return Promise.resolve(); } }, configurable: true }); } catch (e) {}")
+            page = ctx.new_page()
+            pbf_errs = []
+            page.on("console", lambda m: pbf_errs.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: pbf_errs.append(str(e)))
+            try:
+                page.goto(base + PB_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(300)
+                pbf["preview"] = page.locator("#preview").inner_text().strip()
+                page.locator("#copyBtn").click()
+                page.wait_for_timeout(250)
+                pbf["copied"] = page.evaluate("() => window.__copied || ''")
+                pbf["copied_same"] = pbf["copied"].strip() == pbf["preview"]
+                pbf["copied_context"] = ("## 상황·자료" in pbf["copied"]) and ("[요약할 글을 여기에 붙여넣으세요]" in pbf["copied"])
+                page.locator("#f-context").fill("QA가 붙여넣은 내용")
+                page.locator('[data-preset="code"]').click()
+                page.wait_for_timeout(150)
+                pbf["kept_context"] = page.locator("#f-context").input_value() == "QA가 붙여넣은 내용"
+                page.locator('[data-tone="fun"]').click()
+                page.locator("#saveTplBtn").click()
+                page.wait_for_timeout(150)
+                pbf["tpl_saved"] = "불러오기" in (page.locator("#tplList").inner_text() or "")
+                page.locator("#tplList .tpl-btn--del").first.click()
+                page.wait_for_timeout(100)
+                pbf["del_armed"] = page.locator("#tplList .tpl-btn--del").first.inner_text().strip()
+                page.locator("#tplList .tpl-btn--del").first.click()
+                page.wait_for_timeout(200)
+                pbf["del_done"] = (page.locator("#tplList").inner_text() or "").strip() == ""
+                payload = {"templates": [{"name": "QA 가져온 템플릿",
+                                         "fields": {"role": "역할", "context": "", "task": "할 일", "format": "", "rules": ""},
+                                         "chips": {"tone": "fun", "length": "long", "format": "step"}}]}
+                page.locator("#importFile").set_input_files({
+                    "name": "qa-templates.json", "mimeType": "application/json",
+                    "buffer": json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                })
+                page.wait_for_timeout(300)
+                page.locator("#tplList .tpl-btn").first.click()
+                page.wait_for_timeout(150)
+                pbf["chips_after_import"] = page.evaluate("""() => ({
+                  tone: (document.querySelector('.chip--on[data-tone]')||{dataset:{}}).dataset.tone || '',
+                  length: (document.querySelector('.chip--on[data-length]')||{dataset:{}}).dataset.length || '',
+                  format: (document.querySelector('.chip--on[data-format]')||{dataset:{}}).dataset.format || ''
+                })""")
+            except Exception as e:
+                failures.append("PROMPTBUILDER v1.6.1: could not observe (%s)" % short_err(str(e)))
+            pbf_ok = (
+                pbf.get("copied_same") and pbf.get("copied_context") and pbf.get("kept_context")
+                and pbf.get("tpl_saved") and pbf.get("del_armed") == "정말 삭제?" and pbf.get("del_done")
+                and (pbf.get("chips_after_import") or {}) == {"tone": "fun", "length": "long", "format": "step"}
+            )
+            if pbf and not pbf_ok:
+                failures.append("PROMPTBUILDER v1.6.1: copy/preset/template regressed (same=%r context=%r kept=%r saved=%r armed=%r done=%r chips=%r)"
+                                % (pbf.get("copied_same"), pbf.get("copied_context"), pbf.get("kept_context"),
+                                   pbf.get("tpl_saved"), pbf.get("del_armed"), pbf.get("del_done"), pbf.get("chips_after_import")))
+            if pbf_errs:
+                failures.append("PROMPTBUILDER v1.6.1: %d console/page error(s): %s" % (len(pbf_errs), short_err(pbf_errs[0])))
+                pbf_ok = False
+            detail["promptbuilder_fix"] = {"ok": pbf_ok, **pbf, "errors": [short_err(e) for e in pbf_errs]}
             page.close()
             ctx.close()
 

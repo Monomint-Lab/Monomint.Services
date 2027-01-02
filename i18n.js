@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.17.0)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.17.1)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -27,8 +27,8 @@ window.MM_I18N = {
 
     'card.05.kicker': 'NO.05 · TOOL',
     'card.05.title': 'AI 프롬프트 제조기',
-    'card.05.desc': '긴 글 요약부터 코드 리뷰까지 프리셋 7종을 고르고 톤·분량만 정하면 붙여넣을 프롬프트가 바로 완성됩니다.',
-    'card.05.tag1': '프리셋 7종',
+    'card.05.desc': '긴 글 요약부터 코드 리뷰까지 프리셋 19종을 고르고 톤·분량만 정하면 붙여넣을 프롬프트가 바로 완성됩니다.',
+    'card.05.tag1': '프리셋 19종',
     'card.05.tag2': '톤·분량',
     'card.05.tag3': '1탭 복사',
     'card.05.cta': '바로 쓰기',
@@ -184,8 +184,8 @@ window.MM_I18N = {
 
     'card.05.kicker': 'NO.05 · TOOL',
     'card.05.title': 'AI prompt maker',
-    'card.05.desc': 'Pick one of seven presets, set the tone and length, and the prompt is ready to paste into ChatGPT or Claude.',
-    'card.05.tag1': '7 presets',
+    'card.05.desc': 'Pick from 19 presets, set the tone and length, and the prompt is ready to paste into ChatGPT or Claude.',
+    'card.05.tag1': '19 presets',
     'card.05.tag2': 'Tone',
     'card.05.tag3': '1-tap copy',
     'card.05.cta': 'Open the builder',

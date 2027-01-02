@@ -1,4 +1,4 @@
-/* MonoMint · NO.05 AI 프롬프트 제조기 — KO/EN dictionary (v1.6.0)
+/* MonoMint · NO.05 AI 프롬프트 제조기 — KO/EN dictionary (v1.6.1)
    Loaded before ../../assets/i18n.js.
 
    MM_I18N     flat strings for the page (data-i18n hooks) and for the app script
@@ -7,21 +7,21 @@
                Korean page this app shipped before. */
 window.MM_I18N = {
   ko: {
-    'doc.title': 'AI 프롬프트 제조기 — 프리셋 7종·1탭 복사 (무료) | MonoMint',
-    'doc.description': '긴 글 요약·정중한 메일·코드 리뷰·블로그·영문 번역·기획 아이디어·업무 지시서 프리셋 7종을 고르고 톤·분량만 정하면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 바로 완성됩니다. 로그인 없이 무료, 입력은 기기에만 저장됩니다.',
+    'doc.title': 'AI 프롬프트 제조기 — 프리셋 19종·1탭 복사 (무료) | MonoMint',
+    'doc.description': '긴 글 요약·메일·코드 리뷰·블로그·영문 번역·기획 아이디어·업무 지시서 기본 7종과 클로드 전문가 11종, 가게 사장님용 1종까지 프리셋 19종을 고르고 톤·분량만 정하면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 바로 완성됩니다. 로그인 없이 무료, 입력은 기기에만 저장됩니다.',
     'og.locale': 'ko_KR',
     'meta.inLanguage': 'ko',
 
     'skip': '본문으로',
     'nav.guide': '가이드',
-    'eyebrow': 'AI PROMPT BUILDER · 프리셋 7종',
+    'eyebrow': 'AI PROMPT BUILDER · 프리셋 19종',
     'h1': '고르고, <span>한 칸 쓰고,</span><br>복사하면 끝',
-    'lede': '<b>AI 프롬프트 제조기</b>는 어려운 칸 채우기 대신 <b>쓰고 싶은 일</b>을 고르는 데서 시작합니다. 프리셋 7종 중 하나를 누르고 톤·분량만 정하면 <b>ChatGPT·클로드·제미나이</b>에 그대로 붙여넣을 프롬프트가 아래에 바로 완성됩니다. 로그인도 서버도 없이 30초.',
+    'lede': '<b>AI 프롬프트 제조기</b>는 어려운 칸 채우기 대신 <b>쓰고 싶은 일</b>을 고르는 데서 시작합니다. 프리셋 19종 중 하나를 누르고 톤·분량만 정하면 <b>ChatGPT·클로드·제미나이</b>에 그대로 붙여넣을 프롬프트가 아래에 바로 완성됩니다. 로그인도 서버도 없이 30초.',
     'warn.privacy': '<b>회사 기밀·개인정보는 붙여넣지 마세요.</b> 입력은 이 기기에만 저장되고 서버로 보내지 않습니다.',
 
-    'presets.aria': '프리셋 7종',
+    'presets.aria': '프리셋 19종',
     'presets.title': '무엇을 할까요?',
-    'presets.desc': '자주 쓰는 일 7가지입니다. 하나를 누르면 아래 프롬프트가 바로 그 일에 맞게 바뀝니다.',
+    'presets.desc': '자주 쓰는 일 7가지, 클로드 전문가 11가지, 가게 사장님용 1가지로 모두 19가지입니다. 하나를 누르면 아래 프롬프트가 바로 그 일에 맞게 바뀝니다.',
     'preset.summary': '긴 글 요약',
     'preset.summary.sub': '회의록·기사·논문 3줄 요약',
     'preset.mail': '정중한 거절·요청 메일',
@@ -147,6 +147,7 @@ window.MM_I18N = {
     'tpl.imported': '가져온 템플릿 {n}',
     'tpl.load': '불러오기',
     'tpl.delete': '삭제',
+    'tpl.deleteConfirm': '정말 삭제?',
     'btn.export': 'JSON 내보내기',
     'btn.import': 'JSON 가져오기',
 
@@ -157,10 +158,10 @@ window.MM_I18N = {
     'tools.arcade': 'MonoMint 미니 아케이드',
     'tools.arcadeDesc': '설치 없이 바로 하는 합성 퍼즐·5초 챌린지·1초 결정기. 게임과 결정 도구는 아케이드에 있습니다.',
     'tools.guide': '프롬프트 제조기 가이드',
-    'tools.guideDesc': '프리셋 7종 사용법과 톤·분량 고르는 요령, 실전 3장면, 자주 묻는 질문을 모았습니다.',
+    'tools.guideDesc': '프리셋 19종 사용법과 톤·분량 고르는 요령, 실전 3장면, 자주 묻는 질문을 모았습니다.',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · 프롬프트 제조기 v1.6.0 · 입력은 이 기기에만 저장됩니다.',
+    'foot.note': 'MonoMint by Carpe.diem · 프롬프트 제조기 v1.6.1 · 입력은 이 기기에만 저장됩니다.',
     'foot.guide': '가이드·활용 예시',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -187,21 +188,21 @@ window.MM_I18N = {
   },
 
   en: {
-    'doc.title': 'AI prompt maker — seven presets, one-tap copy (free) | MonoMint',
-    'doc.description': 'Pick one of seven presets — summarise a long text, write a polite email, review code, draft a blog post, translate into English, brainstorm, write a work order — set the tone and length, and the prompt is ready to paste into ChatGPT, Claude or Gemini. Free, no login, everything stays in your browser.',
+    'doc.title': 'AI prompt maker — 19 presets, one-tap copy (free) | MonoMint',
+    'doc.description': 'Pick from 19 presets — seven everyday jobs (summaries, polite emails, code review, blog drafts, translation, brainstorming, work orders), 11 Claude expert prompts and a shop owner\'s AI search check — set the tone and length, and the prompt is ready to paste into ChatGPT, Claude or Gemini. Free, no login, everything stays in your browser.',
     'og.locale': 'en_US',
     'meta.inLanguage': 'en',
 
     'skip': 'Skip to content',
     'nav.guide': 'Guide',
-    'eyebrow': 'AI PROMPT MAKER · SEVEN PRESETS',
+    'eyebrow': 'AI PROMPT MAKER · 19 PRESETS',
     'h1': 'Pick one, <span>add your text,</span><br>copy it',
     'lede': 'The <b>AI prompt maker</b> starts from <b>the job you want done</b>, not from five empty boxes. Choose a preset, set the tone and length, and the prompt is ready below to paste into <b>ChatGPT, Claude or Gemini</b>. No login, no server, 30 seconds.',
     'warn.privacy': '<b>Do not paste company secrets or personal data.</b> What you type stays in this browser and is never sent to a server.',
 
-    'presets.aria': 'Seven presets',
+    'presets.aria': '19 presets',
     'presets.title': 'What do you need?',
-    'presets.desc': 'The seven jobs people do most. Press one and the prompt below changes to fit it.',
+    'presets.desc': 'Seven everyday jobs, 11 Claude expert prompts and one shop-owner prompt — 19 in all. Press one and the prompt below changes to fit it.',
     'preset.summary': 'Summarise a long text',
     'preset.summary.sub': 'notes, articles, papers',
     'preset.mail': 'Polite email',
@@ -327,6 +328,7 @@ window.MM_I18N = {
     'tpl.imported': 'Imported template {n}',
     'tpl.load': 'Load',
     'tpl.delete': 'Delete',
+    'tpl.deleteConfirm': 'Really delete?',
     'btn.export': 'Export JSON',
     'btn.import': 'Import JSON',
 
@@ -337,10 +339,10 @@ window.MM_I18N = {
     'tools.arcade': 'MonoMint mini arcade',
     'tools.arcadeDesc': 'A merge puzzle, a five-second challenge and a one-second decision tool. Games live in the arcade.',
     'tools.guide': 'Prompt maker guide',
-    'tools.guideDesc': 'How to use the seven presets, how to choose tone and length, three real scenarios and the FAQ.',
+    'tools.guideDesc': 'How to use the 19 presets, how to choose tone and length, three real scenarios and the FAQ.',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
-    'foot.note': 'MonoMint by Carpe.diem · prompt maker v1.6.0 · what you type stays on this device.',
+    'foot.note': 'MonoMint by Carpe.diem · prompt maker v1.6.1 · what you type stays on this device.',
     'foot.guide': 'Guide & examples',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
