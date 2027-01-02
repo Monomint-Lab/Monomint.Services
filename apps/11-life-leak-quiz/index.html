@@ -618,6 +618,10 @@ var LeakData = (function () {
     renderResult();
     track('quiz_result', { type: state.lastType });
     try { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    /* The answer button that had focus is gone (the quiz hides), so hand focus
+       to the result card (tabindex="-1") or keyboard and screen-reader users
+       would be dropped back to the top of the page. */
+    try { $('result').focus({ preventScroll: true }); } catch (e) {}
   }
 
   /* ---------- result ---------- */
@@ -716,6 +720,7 @@ var LeakData = (function () {
     save();
     renderQuestion();
     try { $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    try { $('qTitle').focus({ preventScroll: true }); } catch (e) {}
     track('quiz_retake');
   }
 
