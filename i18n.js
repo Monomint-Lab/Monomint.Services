@@ -173,8 +173,8 @@ window.MM_I18N = {
     'grid.aria': 'List of tools',
 
     'card.02.kicker': 'NO.02 · TOOL',
-    'card.02.title': '2026 vs 2027 pay',
-    'card.02.desc': 'Enter a salary and dependants to see 2027 monthly take-home beside 2026, item by item and for the year.',
+    'card.02.title': '2026 vs 2027 pay (Korean)',
+    'card.02.desc': 'Enter a salary to see 2027 monthly take-home beside 2026, item by item and for the year. Korean only.',
     'card.02.tag1': 'Take-home',
     'card.02.tag2': 'Insurance',
     'card.02.tag3': 'Yearly',
