@@ -18,6 +18,7 @@
 - `apps/photo-shrink/index.html` — 목표 칩 묶음의 `aria-label`이 영어 `target` 고정이던 것과 미리보기 `alt`·진행 막대 라벨이 비어 있던 것 → 목표 용량(EN Target size)·줄인 사진 미리보기·처리 진행, 언어에 맞춰 바뀜.
 - `tools/qa.py` — `photo-shrink` v1.0.1 검사 추가(200KB 결과 → 100KB 칩 재압축·100KB 이하·파일 이름 → 직접 입력 50KB Enter 재압축 → 잘못된 파일 후 예전 결과 숨김·칩 눌러도 안 되살아남), pill 기대값 v1.0.1.
 
+
 ### 2027-01-01 — 사진 용량 줄이기 공개 준비: 포털 카드·가이드·색인 (포털 v1.17.0 · `photo-shrink` v1.0.0)
 
 #### Added
@@ -45,6 +46,17 @@
 - `index.html` — 하단 배지 `<img>`에 `alt`가 두 번 있던 것 하나로 정리.
 - `apps/meeting-cost/index.html` — 공유 미리보기 `og:image`가 없던 것 → 다른 도구와 같은 `assets/icon-512.png`.
 - 포털 pill·`i18n.js?v=` v1.16.1, `portal.css?v=2.0.2`, 회의 비용 pill v2.1.6, `tools/qa.py` 기대값 함께.
+
+### 2026-12-21 — 프롬프트 조립기 「클로드 전문가 프롬프트」에 실전 4종 추가 (`05-prompt-builder` v1.6.0)
+
+작업 기록 1221-45(햄찌, 꼬망 지시). 요청된 8종 중 4종(목표 역산·미리 망해보기·3단계 설명·30% 줄이기 편집자)은 v1.4.0의 역산 로드맵·사전 부검·3단계 눈높이 설명·전문 에디터로 이미 있어 그대로 두고, 없던 4종만 더했습니다. 기존 15개 프리셋·톤·분량·복사·GA4 동작은 그대로입니다.
+
+#### Added
+- `apps/05-prompt-builder/index.html` — 전문가 묶음(`#expertGrid`)에 카드 4장(`rival` 경쟁사 시점 뜯어보기 · `panel` 전문가 3명 토론 · `unknowns` 모르는 것 찾기 · `interview` 컨설턴트 인터뷰)과 `PRESETS_KO` 4개. 마지막 줄 전체 카드는 계속 80/20.
+- `apps/05-prompt-builder/i18n.js` — KO/EN `preset.*` 8줄, EN `presets` 4개, 묶음 설명 7 → 11가지.
+- `apps/05-prompt-builder/guide.html` — 03절에 새 4종 안내 1문단.
+- `tools/qa.py` — 프리셋 개수 15 → 19, 전문가 7 → 11.
+- pill·`softwareVersion`(화면·가이드)·`foot.note`(KO HTML·KO/EN 사전)·`i18n.js?v=`·`tools/qa.py` 기대값을 v1.6.0으로.
 
 ### 2026-12-21 — 프롬프트 조립기에 「가게 사장님용 · AI 검색 노출 점검」 프리셋 추가 (`05-prompt-builder` v1.5.0)
 
