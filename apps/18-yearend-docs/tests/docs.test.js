@@ -85,10 +85,11 @@ t('금액 계산을 하지 않음: 결과와 복사 글에 원 단위 금액이 
   assert.ok(!/환급액|돌려받|예상 환급/.test(text));
 });
 
-t('고정 문구: 국세청 확인, 참고용, 중복 주의, 2027년 날짜는 예년 기준', function () {
+t('고정 문구: 국세청 확인, 참고용, 중복 주의, 2027년 일정은 국세청 발표 날짜', function () {
   assert.ok(/국세청\(홈택스 또는 국번 없이 126\)/.test(D.CHECK_LINE));
   assert.ok(/참고용 안내/.test(D.DISCLAIMER));
-  assert.ok(/예년 기준/.test(D.SCHEDULE) && /2027년/.test(D.SCHEDULE));
+  assert.ok(/2027년/.test(D.SCHEDULE) && /1월 15일\(금\)/.test(D.SCHEDULE) && /1월 19일\(화\)/.test(D.SCHEDULE) && /1월 20일\(수\)/.test(D.SCHEDULE));
+  assert.ok(!/발표 전|예년 기준/.test(D.SCHEDULE));
   var txt = D.listText(D.check({ situations: ['glasses'] }));
   [D.CHECK_LINE, D.DISCLAIMER, D.DUP_LINE, D.SCHEDULE].forEach(function (l) { assert.ok(txt.indexOf(l) >= 0, l); });
   assert.ok(/1\. 안경·콘택트렌즈 구입비\n   발급처: 구입한 안경원\n   서류: /.test(txt));
