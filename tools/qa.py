@@ -45,7 +45,7 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v1.17.0"},
+    {"path": "", "label": "/", "pill": "v1.19.0"},
     {"path": "apps/02-salary-2027/", "label": "/apps/02-salary-2027/", "pill": "v1.1.9"},
     {"path": "apps/02-salary-2027/guide.html", "label": "/apps/02-salary-2027/guide.html", "pill": "v1.1.9"},
     {"path": "apps/05-prompt-builder/", "label": "/apps/05-prompt-builder/", "pill": "v1.6.0"},
@@ -81,6 +81,10 @@ PAGES = (
     {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.6"},
     {"path": "apps/photo-shrink/", "label": "/apps/photo-shrink/", "pill": "v1.0.0"},
     {"path": "apps/photo-shrink/guide.html", "label": "/apps/photo-shrink/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/color-contrast/", "label": "/apps/color-contrast/", "pill": "v1.0.0"},
+    {"path": "apps/color-contrast/guide.html", "label": "/apps/color-contrast/guide.html", "pill": "v1.0.0"},
+    {"path": "apps/regex-studio/", "label": "/apps/regex-studio/", "pill": "v1.0.0"},
+    {"path": "apps/regex-studio/guide.html", "label": "/apps/regex-studio/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
     {"path": "terms.html", "label": "/terms.html", "pill": "v1.0.0"},
 )
@@ -115,6 +119,18 @@ MT_PATH = "apps/17-mind-tests/"
 # type picked first (the straight shooter) wins.
 MT_EXPECT = {"ko": "돌직구 직진형", "en": "Straight Shooter"}
 YD_PATH = "apps/18-yearend-docs/"
+# NO.27: MonoMint mint (#38f2c7) on deep charcoal (#060809) is 14.04:1;
+# #777777 on white is 4.48:1 (large AA only) and the nearest passing text color
+# is #767676; a mid-gray background (#808080) cannot reach AAA 7:1 (best 5.32:1).
+CC_PATH = "apps/color-contrast/"
+CC_DEFAULT_CSS = "background: linear-gradient(135deg, #38f2c7 0%, #060809 100%);"
+CC_SHADOW_CSS = "box-shadow: 0px 0px 18px 0px rgba(56, 242, 199, 0.45);"
+CC_SHADOW_CARD = "box-shadow: 0px 8px 24px 0px rgba(0, 0, 0, 0.45);"
+# NO.28: the email preset (2 matches), the nested-repetition guard (blocked over 4,000 chars)
+RX_PATH = "apps/regex-studio/"
+RX_EMAIL_PATTERN = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+RX_PHONE_PATTERN = "01[016789]-?\\d{3,4}-?\\d{4}"
+RX_RISKY = "(a+)+$"
 # NO.16 regression (P0). This device presses every stage of all 36 tasks (93);
 # the other person's code says they notice the six planning tasks only. So:
 # carried 99, unowned 0, overlap 6, and the five to hand over are the first
@@ -177,6 +193,10 @@ EN_TARGETS = (
     (MT_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Take a quiz"),
     ("apps/photo-shrink/?lang=en", "label[for=fileIn]", "Choose a photo"),
     ("apps/photo-shrink/guide.html?lang=en", "a.mm-navlink--mint", "Shrink a photo"),
+    (CC_PATH + "?lang=en", "#copyGradBtn", "Copy gradient CSS"),
+    (CC_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Color Contrast Studio"),
+    (RX_PATH + "?lang=en", "#copyReplaceBtn", "Copy replaced text"),
+    (RX_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Regex Studio"),
 )
 
 JS_TAPS = r"""
@@ -587,6 +607,72 @@ JS_MT_READ = r"""
 }
 """
 
+# NO.27: the 색·대비 공방 screen, read straight from the page.
+JS_CC_READ = r"""
+() => {
+  const txt = id => { const e = document.getElementById(id); return e ? e.textContent.trim() : ''; };
+  const badge = id => { const e = document.getElementById(id); return e ? e.getAttribute('data-ok') : null; };
+  const hidden = id => { const e = document.getElementById(id); return !!e && e.hidden; };
+  const app = window.ColorContrastApp ? window.ColorContrastApp.state() : {};
+  return {
+    ratio: txt('ratioNum'),
+    badges: { na: badge('bNormalAA'), naa: badge('bNormalAAA'), la: badge('bLargeAA'), laa: badge('bLargeAAA'), ui: badge('bUiAA') },
+    passText: txt('bNormalAA'),
+    fgText: document.getElementById('fgText').value,
+    bgText: document.getElementById('bgText').value,
+    fgPick: document.getElementById('fgPick').value,
+    invalidFg: document.getElementById('fgText').getAttribute('aria-invalid'),
+    err: hidden('colorErr') ? '' : txt('colorErr'),
+    fgSugHex: hidden('fgSugHex') ? '' : txt('fgSugHex'),
+    fgSugRatio: hidden('fgSugRatio') ? '' : txt('fgSugRatio'),
+    fgSugMsg: hidden('fgSugMsg') ? '' : txt('fgSugMsg'),
+    fgApply: !hidden('fgApply'),
+    bgSugHex: hidden('bgSugHex') ? '' : txt('bgSugHex'),
+    bgSugMsg: hidden('bgSugMsg') ? '' : txt('bgSugMsg'),
+    bgApply: !hidden('bgApply'),
+    gradCss: txt('gradCss'),
+    gradBg: getComputedStyle(document.getElementById('gradPreview')).backgroundImage,
+    gAngleOff: document.getElementById('gAngle').disabled,
+    shadowCss: txt('shadowCss'),
+    shadowStyle: document.getElementById('shBox').style.boxShadow,
+    toast: (() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); })(),
+    app
+  };
+}
+"""
+
+# NO.28: the 정규식 정리소 screen, read straight from the page.
+JS_RX_READ = r"""
+() => {
+  const txt = id => { const e = document.getElementById(id); return e ? e.textContent.trim() : ''; };
+  const st = document.getElementById('status');
+  const warn = document.getElementById('warnBox');
+  const t = document.getElementById('toast');
+  const marks = [...document.querySelectorAll('#highlight mark')].map(m => m.textContent);
+  const heads = [...document.querySelectorAll('#matchHead th')].map(th => th.textContent.trim());
+  const rows = [...document.querySelectorAll('#matchBody tr')].map(tr => [...tr.querySelectorAll('td')].map(td => td.textContent.trim()));
+  const ex = [...document.querySelectorAll('#explainList li')].map(li => [(li.querySelector('code') || {}).textContent || '', (li.querySelector('span') || {}).textContent || '']);
+  const app = window.RegexStudioApp ? window.RegexStudioApp.state() : {};
+  return {
+    kind: st ? st.getAttribute('data-kind') : null,
+    status: txt('status'),
+    warn: (!warn || warn.hidden) ? '' : warn.textContent.trim(),
+    hlText: txt('highlight'),
+    marks, heads, rows,
+    tableNote: txt('tableNote'),
+    replaceOut: document.getElementById('replaceOut').value,
+    copyOff: document.getElementById('copyReplaceBtn').disabled,
+    explainCount: document.querySelectorAll('#explainList li').length,
+    explainFirst: ex.slice(0, 30),
+    explainEmpty: !document.getElementById('explainEmpty').hidden,
+    pattern: document.getElementById('pattern').value,
+    testLen: document.getElementById('testText').value.length,
+    toast: t.hidden ? '' : t.textContent.trim(),
+    app
+  };
+}
+"""
+
 # NO.20: the post pre-check screen, read straight from the page.
 JS_PP_READ = r"""
 () => ({
@@ -906,7 +992,7 @@ def run(live=False):
     failures = []   # P0
     warnings = []   # P1 / advisory
     rows = []
-    detail = {"pages": [], "http": {}, "calc": {}, "promptbuilder": {}, "exammaker": {}}
+    detail = {"pages": [], "http": {}, "calc": {}, "promptbuilder": {}, "exammaker": {}, "contrast": {}, "regexstudio": {}}
 
     mode = "live" if live else "local"
     srv = None
@@ -2824,6 +2910,239 @@ def run(live=False):
             detail["router"] = {"ok": bool(rt) and not rt_bad and not rt_errs, "checks": rt_checks, "got": rt,
                                 "errors": [short_err(e) for e in rt_errs]}
 
+            # 6p. 27 색·대비 공방 (color-contrast) — the default MonoMint pair is
+            #     14.04:1; #777777 on white is 4.48:1 (large AA only) and the
+            #     nearest passing text color #767676 applies in one click; rgb()
+            #     input works, bad input is refused without changing the result,
+            #     AAA on a mid-gray background says no color reaches it (best
+            #     5.32:1); gradient and shadow CSS build and copy; nothing is
+            #     stored and no request leaves for a non-Google host.
+            cc = {}
+            cc_errs = []
+            cc_reqs = []
+            cc_en = {}
+            try:
+                ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE)
+                ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+                ctx.add_init_script("try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: function (t) { window.__copied = t; return Promise.resolve(); } }, configurable: true }); } catch (e) {}")
+                page = ctx.new_page()
+                page.on("console", lambda m: cc_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: cc_errs.append(str(e)))
+                page.on("request", lambda r: cc_reqs.append(r.url))
+                page.goto(base + CC_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                cc["first"] = page.evaluate(JS_CC_READ)
+                page.locator("#fgText").fill("#777777")
+                page.locator("#bgText").fill("#ffffff")
+                page.wait_for_timeout(220)
+                cc["gray"] = page.evaluate(JS_CC_READ)
+                page.locator("#fgApply").click()
+                page.wait_for_timeout(220)
+                cc["applied"] = page.evaluate(JS_CC_READ)
+                page.locator("#fgText").fill("not-a-color")
+                page.wait_for_timeout(200)
+                cc["invalid"] = page.evaluate(JS_CC_READ)
+                page.locator("#fgText").fill("rgb(255, 255, 255)")
+                page.locator("#bgText").fill("#000000")
+                page.wait_for_timeout(220)
+                cc["rgb"] = page.evaluate(JS_CC_READ)
+                page.locator("#tgt7").click()
+                page.locator("#fgText").fill("#38f2c7")
+                page.locator("#bgText").fill("#808080")
+                page.wait_for_timeout(220)
+                cc["aaa"] = page.evaluate(JS_CC_READ)
+                page.locator("#tgt45").click()
+                page.locator("#bgText").fill("#060809")
+                page.locator("#fgText").fill("#38f2c7")
+                page.wait_for_timeout(200)
+                page.locator("#swapBtn").click()
+                page.wait_for_timeout(200)
+                cc["swapped"] = page.evaluate(JS_CC_READ)
+                page.locator("#gTypeRadial").click()
+                page.wait_for_timeout(160)
+                cc["radial"] = page.evaluate(JS_CC_READ)
+                page.locator("#gTypeLinear").click()
+                page.locator('#gradPresets [data-grad="mint-ink"]').click()
+                page.wait_for_timeout(200)
+                cc["grad_preset"] = page.evaluate(JS_CC_READ)
+                page.locator("#copyGradBtn").click()
+                page.wait_for_timeout(220)
+                cc["copied_grad"] = page.evaluate("() => window.__copied || ''")
+                cc["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                page.locator('#shadowPresets [data-shadow="card"]').click()
+                page.wait_for_timeout(200)
+                cc["shadow_card"] = page.evaluate(JS_CC_READ)
+                page.locator('#shadowPresets [data-shadow="inset-line"]').click()
+                page.wait_for_timeout(200)
+                cc["shadow_inset"] = page.evaluate(JS_CC_READ)
+                page.locator("#copyShadowBtn").click()
+                page.wait_for_timeout(220)
+                cc["copied_shadow"] = page.evaluate("() => window.__copied || ''")
+                cc["stored"] = page.evaluate("() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k) || ''; } return o; }")
+                cc["scroll"] = page.evaluate(JS_SCROLL)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("CONTRAST: could not observe (%s)" % short_err(str(e)))
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="en-US")
+                page = ctx.new_page()
+                page.goto(base + CC_PATH + "?lang=en", wait_until="load", timeout=30000)
+                page.wait_for_timeout(300)
+                cc_en = page.evaluate(JS_CC_READ)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("CONTRAST EN: could not observe (%s)" % short_err(str(e)))
+            from urllib.parse import urlparse as _cc_urlparse
+            c_ = lambda k: cc.get(k) or {}
+            cc_host = _cc_urlparse(base).hostname
+            cc_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality|withgoogle)\.[a-z.]+$|\.google$")
+            cc_hosts = sorted(set(_cc_urlparse(u).hostname or "" for u in cc_reqs if u.startswith("http")))
+            cc_foreign = [h for h in cc_hosts if h != cc_host and not cc_google.search(h)]
+            c_app = lambda k: (c_(k).get("app") or {})
+            cc_badges = lambda k: c_(k).get("badges") or {}
+            cc_checks = {
+                "default": c_("first").get("ratio") == "14.04:1" and cc_badges("first") == {"na": "true", "naa": "true", "la": "true", "laa": "true", "ui": "true"} and "통과" in (c_("first").get("passText") or "") and c_("first").get("gradCss") == CC_DEFAULT_CSS and c_("first").get("shadowCss") == CC_SHADOW_CSS,
+                "gray": c_("gray").get("ratio") == "4.48:1" and cc_badges("gray") == {"na": "false", "naa": "false", "la": "true", "laa": "false", "ui": "true"} and c_("gray").get("fgSugHex") == "#767676" and c_("gray").get("fgApply") is True and "4.54" in (c_("gray").get("fgSugRatio") or ""),
+                "apply": c_app("applied").get("fg") == "#767676" and c_("applied").get("fgText") == "#767676" and c_("applied").get("fgPick") == "#767676" and c_app("applied").get("ratio") == 4.54 and cc_badges("applied").get("na") == "true" and bool(c_("applied").get("toast")),
+                "invalid": c_("invalid").get("invalidFg") == "true" and "색을 읽지 못했어요" in (c_("invalid").get("err") or "") and c_app("invalid").get("fg") == "#767676",
+                "rgb": c_app("rgb").get("fg") == "#ffffff" and c_app("rgb").get("bg") == "#000000" and c_("rgb").get("ratio") == "21.00:1" and cc_badges("rgb").get("naa") == "true" and c_("rgb").get("invalidFg") == "false" and c_("rgb").get("err") == "",
+                "aaa": c_app("aaa").get("fgSug", {}).get("ok") is False and c_app("aaa").get("fgSug", {}).get("unreachable") is True and "7:1" in (c_("aaa").get("fgSugMsg") or "") and "5.32" in (c_("aaa").get("fgSugMsg") or "") and c_("aaa").get("fgApply") is False,
+                "swap": c_("swapped").get("fgText") == "#060809" and c_("swapped").get("bgText") == "#38f2c7" and c_app("swapped").get("ratio") == 14.04,
+                "radial": c_("radial").get("gradCss") == "background: radial-gradient(circle at 50% 50%, #38f2c7 0%, #060809 100%);" and c_("radial").get("gAngleOff") is True,
+                "grad_preset": c_("grad_preset").get("gradCss") == "background: linear-gradient(160deg, #38f2c7 0%, #0d1217 100%);" and c_("grad_preset").get("gAngleOff") is False,
+                "copy_grad": bool(c_("copied_grad")) and c_("copied_grad") == c_("grad_preset").get("gradCss") and bool(cc.get("toast")),
+                "shadow_card": c_("shadow_card").get("shadowCss") == CC_SHADOW_CARD and c_app("shadow_card").get("sInset") is False,
+                "shadow_inset": c_("shadow_inset").get("shadowCss") == "box-shadow: inset 0px 1px 0px 0px rgba(56, 242, 199, 0.25);" and c_app("shadow_inset").get("sInset") is True,
+                "copy_shadow": bool(cc.get("copied_shadow")) and cc.get("copied_shadow") == c_("shadow_inset").get("shadowCss"),
+                "no_store": all(k == "monomint.lang" for k in (cc.get("stored") or {})),
+                "hosts": bool(cc_reqs) and not cc_foreign,
+                "scroll": bool(cc.get("scroll")) and cc["scroll"][0] <= cc["scroll"][1] + 1,
+                "en": (cc_en.get("app") or {}).get("lang") == "en" and "Pass" in (cc_en.get("passText") or "") and cc_en.get("ratio") == "14.04:1" and cc_en.get("gradCss") == CC_DEFAULT_CSS,
+            }
+            cc_bad_keys = [k for k, v in cc_checks.items() if not v]
+            if cc and cc_bad_keys:
+                failures.append("CONTRAST: flow failed %s (first=%r gray=%r applied=%r invalid=%r aaa=%r grad=%r shadow=%r stored=%r foreign=%r en=%r)"
+                                % (cc_bad_keys, c_("first").get("ratio"), c_("gray").get("fgSugHex"), c_("applied").get("fgText"),
+                                   c_("invalid").get("err"), c_("aaa").get("fgSugMsg"), c_("grad_preset").get("gradCss"),
+                                   c_("shadow_inset").get("shadowCss"), cc.get("stored"), cc_foreign, cc_en.get("ratio")))
+            if cc_errs:
+                failures.append("CONTRAST: %d console/page error(s): %s" % (len(cc_errs), short_err(cc_errs[0])))
+            detail["contrast"] = {"ok": bool(cc) and not cc_bad_keys and not cc_errs, "checks": cc_checks,
+                                  "hosts": cc_hosts, "errors": [short_err(e) for e in cc_errs]}
+
+            # 6q. 28 정규식 정리소 (regex-studio) — the email preset finds two
+            #     addresses and highlights them; capture groups fill the table
+            #     and $2:$1 the replace preview; without g only the first match;
+            #     named groups name the columns; an invalid pattern reports a
+            #     syntax error; a nested-repetition pattern warns on short input
+            #     and is blocked over 4,000 chars; a preset fills pattern, flags
+            #     and sample; copy works; nothing is stored; no foreign host.
+            rx = {}
+            rx_errs = []
+            rx_reqs = []
+            rx_en = {}
+            try:
+                ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale=KO_LOCALE)
+                ctx.add_init_script("try { localStorage.clear(); } catch (e) {}")
+                ctx.add_init_script("try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: function (t) { window.__copied = t; return Promise.resolve(); } }, configurable: true }); } catch (e) {}")
+                page = ctx.new_page()
+                page.on("console", lambda m: rx_errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: rx_errs.append(str(e)))
+                page.on("request", lambda r: rx_reqs.append(r.url))
+                page.goto(base + RX_PATH, wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                rx["first"] = page.evaluate(JS_RX_READ)
+                page.locator("#pattern").fill("(\\d+)-(\\d+)")
+                page.locator("#testText").fill("12-34 and 56-789")
+                page.locator("#replaceIn").fill("$2:$1")
+                page.wait_for_timeout(260)
+                rx["groups"] = page.evaluate(JS_RX_READ)
+                page.locator("#flagG").uncheck()
+                page.wait_for_timeout(220)
+                rx["nog"] = page.evaluate(JS_RX_READ)
+                page.locator("#flagG").check()
+                page.locator("#pattern").fill("(?<y>\\d{4})-(?<m>\\d{2})")
+                page.locator("#testText").fill("2027-01 and 2026-12")
+                page.locator("#replaceIn").fill("$<y>/$<m>")
+                page.wait_for_timeout(260)
+                rx["named"] = page.evaluate(JS_RX_READ)
+                page.locator("#pattern").fill("(")
+                page.wait_for_timeout(260)
+                rx["invalid"] = page.evaluate(JS_RX_READ)
+                page.locator("#pattern").fill(RX_RISKY)
+                page.locator("#testText").fill("a" * 5000)
+                page.locator("#replaceIn").fill("")
+                page.wait_for_timeout(320)
+                rx["blocked"] = page.evaluate(JS_RX_READ)
+                page.locator("#testText").fill("aaa")
+                page.wait_for_timeout(260)
+                rx["risky_short"] = page.evaluate(JS_RX_READ)
+                page.locator('#presetChips [data-preset="phone"]').click()
+                page.wait_for_timeout(260)
+                rx["phone"] = page.evaluate(JS_RX_READ)
+                page.locator("#replaceIn").fill("$&")
+                page.wait_for_timeout(220)
+                rx["phone_keep"] = page.evaluate(JS_RX_READ)
+                page.locator("#copyReplaceBtn").click()
+                page.wait_for_timeout(220)
+                rx["copied"] = page.evaluate("() => window.__copied || ''")
+                rx["toast"] = page.evaluate("() => { const t = document.getElementById('toast'); return t.hidden ? '' : t.textContent.trim(); }")
+                rx["stored"] = page.evaluate("() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k) || ''; } return o; }")
+                rx["scroll"] = page.evaluate(JS_SCROLL)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("REGEXSTUDIO: could not observe (%s)" % short_err(str(e)))
+            try:
+                ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="en-US")
+                page = ctx.new_page()
+                page.goto(base + RX_PATH + "?lang=en", wait_until="load", timeout=30000)
+                page.wait_for_timeout(350)
+                rx_en = page.evaluate(JS_RX_READ)
+                page.close()
+                ctx.close()
+            except Exception as e:
+                failures.append("REGEXSTUDIO EN: could not observe (%s)" % short_err(str(e)))
+            from urllib.parse import urlparse as _rx_urlparse
+            r_ = lambda k: rx.get(k) or {}
+            rx_host = _rx_urlparse(base).hostname
+            rx_google = re.compile(r"(^|\.)(google|googleapis|gstatic|googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices|googleusercontent|adtrafficquality|withgoogle)\.[a-z.]+$|\.google$")
+            rx_hosts = sorted(set(_rx_urlparse(u).hostname or "" for u in rx_reqs if u.startswith("http")))
+            rx_foreign = [h for h in rx_hosts if h != rx_host and not rx_google.search(h)]
+            rx_app = lambda k: (r_(k).get("app") or {})
+            rx_en_app = (rx_en.get("app") or {})
+            rx_en_explain = " | ".join(" ".join(x) for x in (rx_en.get("explainFirst") or []))
+            rx_checks = {
+                "first": r_("first").get("pattern") == RX_EMAIL_PATTERN and rx_app("first").get("count") == 2 and r_("first").get("marks") == ["hello@monomint.kr", "support@example.com"] and r_("first").get("kind") == "ok" and "매치 2개" in (r_("first").get("status") or "") and r_("first").get("copyOff") is False and r_("first").get("explainCount", 0) >= 4,
+                "first_table": r_("first").get("heads") == ["#", "전체"] and r_("first").get("rows") == [["1", "hello@monomint.kr"], ["2", "support@example.com"]],
+                "first_replace": bool(r_("first").get("hlText")) and r_("first").get("replaceOut") == r_("first").get("hlText").replace("hello@monomint.kr", "").replace("support@example.com", ""),
+                "groups": r_("groups").get("heads") == ["#", "전체", "그룹 1", "그룹 2"] and r_("groups").get("rows") == [["1", "12-34", "12", "34"], ["2", "56-789", "56", "789"]] and r_("groups").get("replaceOut") == "34:12 and 789:56" and r_("groups").get("marks") == ["12-34", "56-789"],
+                "nog": r_("nog").get("rows") == [["1", "12-34", "12", "34"]] and r_("nog").get("marks") == ["12-34"] and r_("nog").get("replaceOut") == "34:12 and 56-789",
+                "named": r_("named").get("heads") == ["#", "전체", "그룹 1 (y)", "그룹 2 (m)"] and r_("named").get("rows") == [["1", "2027-01", "2027", "01"], ["2", "2026-12", "2026", "12"]] and r_("named").get("replaceOut") == "2027/01 and 2026/12",
+                "invalid": r_("invalid").get("kind") == "err" and "정규식 오류" in (r_("invalid").get("status") or "") and r_("invalid").get("copyOff") is True and r_("invalid").get("replaceOut") == "" and r_("invalid").get("explainEmpty") is True,
+                "blocked": r_("blocked").get("kind") == "warn" and rx_app("blocked").get("blocked") is True and rx_app("blocked").get("count") == 0 and "겹친 반복" in (r_("blocked").get("warn") or "") and r_("blocked").get("marks") == [] and r_("blocked").get("copyOff") is True,
+                "risky_short": rx_app("risky_short").get("blocked") is False and rx_app("risky_short").get("count") == 1 and r_("risky_short").get("marks") == ["aaa"] and "겹친 반복" in (r_("risky_short").get("warn") or ""),
+                "phone": r_("phone").get("pattern") == RX_PHONE_PATTERN and rx_app("phone").get("count") == 2 and r_("phone").get("marks") == ["010-1234-5678", "01198765432"] and rx_app("phone").get("presetId") == "phone",
+                "keep_all": bool(r_("phone").get("hlText")) and r_("phone_keep").get("replaceOut") == r_("phone").get("hlText") and r_("phone_keep").get("copyOff") is False,
+                "copy": bool(rx.get("copied")) and rx.get("copied") == r_("phone_keep").get("replaceOut") and bool(rx.get("toast")),
+                "no_store": all(k == "monomint.lang" for k in (rx.get("stored") or {})),
+                "hosts": bool(rx_reqs) and not rx_foreign,
+                "scroll": bool(rx.get("scroll")) and rx["scroll"][0] <= rx["scroll"][1] + 1,
+                "en": rx_en_app.get("lang") == "en" and "match(es)" in (rx_en.get("status") or "") and "digit" in rx_en_explain.lower() and rx_en_app.get("count") == 2,
+            }
+            rx_bad_keys = [k for k, v in rx_checks.items() if not v]
+            if rx and rx_bad_keys:
+                failures.append("REGEXSTUDIO: flow failed %s (first=%r groups=%r named=%r invalid=%r blocked=%r phone=%r copied=%r stored=%r foreign=%r en=%r)"
+                                % (rx_bad_keys, r_("first").get("status"), r_("groups").get("rows"), r_("named").get("rows"),
+                                   r_("invalid").get("status"), r_("blocked").get("status"), r_("phone").get("marks"),
+                                   rx.get("copied"), rx.get("stored"), rx_foreign, rx_en.get("status")))
+            if rx_errs:
+                failures.append("REGEXSTUDIO: %d console/page error(s): %s" % (len(rx_errs), short_err(rx_errs[0])))
+            detail["regexstudio"] = {"ok": bool(rx) and not rx_bad_keys and not rx_errs, "checks": rx_checks,
+                                     "hosts": rx_hosts, "errors": [short_err(e) for e in rx_errs]}
+
             # 7. English mode (?lang=en): the portal and 05 must really answer in
             #    English — <html lang>, the CTA / the daily-prompt button, and for
             #    05 a preset that builds "## Role" — and the English layout must
@@ -3010,6 +3329,8 @@ def run(live=False):
         "postcheck": detail.get("postcheck", {}),
         "mindtests": detail.get("mindtests", {}),
         "yearend": detail.get("yearend", {}),
+        "contrast": detail.get("contrast", {}),
+        "regexstudio": detail.get("regexstudio", {}),
         "en": detail.get("en", {}),
         "cards": detail.get("cards", {}),
         "http": detail["http"],
@@ -3053,6 +3374,10 @@ def print_table(rep):
     lines.append("MINDTESTS 21         %s" % ("ok" if mtr.get("ok") else "FAIL"))
     ydr = rep.get("yearend", {})
     lines.append("YEAREND 22           %s" % ("ok" if ydr.get("ok") else "FAIL"))
+    ccr = rep.get("contrast", {})
+    lines.append("CONTRAST 27          %s" % ("ok" if ccr.get("ok") else "FAIL"))
+    rxr = rep.get("regexstudio", {})
+    lines.append("REGEXSTUDIO 28       %s" % ("ok" if rxr.get("ok") else "FAIL"))
     en = rep.get("en", {})
     if en.get("pages"):
         bad = [p for p in en["pages"] if p["lang"] != "en" or p["text"] is None

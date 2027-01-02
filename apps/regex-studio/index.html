@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Services/apps/regex-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="정규식 정리소 · 실시간 매칭·캡처 그룹·치환·쉬운 설명 — MonoMint">
+<meta property="og:description" content="정규식을 넣으면 매칭 부위를 색으로 표시하고, 캡처 그룹 표·치환 미리보기·쉬운 한국어/영어 설명·자주 쓰는 패턴 프리셋을 보여 줍니다. 100% 브라우저 안에서만 실행합니다.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Services/apps/regex-studio/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Services/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg?v=1.9.1">
+<title>정규식 정리소 — 정규식 테스터·캡처 그룹·치환·쉬운 설명 | MonoMint</title>
+<meta name="description" content="정규식 패턴과 플래그(g/i/m/s/u), 테스트 문자열을 넣으면 매칭 부위를 실시간으로 표시하고 캡처 그룹 표와 치환(Replace) 미리보기, 패턴의 쉬운 한국어/영어 설명을 보여 주는 무료 도구. 이메일·전화번호·URL·날짜 등 프리셋 포함. 입력은 서버로 보내지 않고 브라우저 안에서만 실행합니다.">
+<style>
+:root{--bg:#060809;--panel:#0d1217;--line:#1f2a33;--text:#f4f6f8;--sub:#a9b4bf;--accent:#38f2c7;--ink:#060809;--warn:#fbbf24;--bad:#fca5a5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{min-height:100vh;overflow-x:hidden;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.brand{color:var(--sub);font-size:14px}
+h1{font-size:22px;line-height:1.3;margin:4px 0 6px}
+h2{font-size:16px;line-height:1.35;margin:0 0 8px}
+h3{font-size:14px;line-height:1.35;margin:12px 0 6px;color:var(--sub)}
+.lead{color:var(--sub);margin:0 0 14px}
+button,label.btnlike{min-height:44px;min-width:44px;font:inherit;font-size:15px;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 12px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.lang{min-width:64px;color:var(--accent)}
+.mm-pill{font-size:12px;color:var(--sub)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}
+.lbl{display:block;font-size:14px;font-weight:700;margin:0 0 6px;color:var(--sub)}
+input[type=text],textarea{display:block;width:100%;max-width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+input[type=text]{min-height:44px}
+input.mono,textarea.code{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+textarea.code{min-height:112px;resize:vertical;white-space:pre;overflow:auto;tab-size:2}
+textarea.code[readonly]{color:#dff7f0}
+input::placeholder,textarea::placeholder{color:#6b7681}
+.flags{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--sub);cursor:pointer;min-width:0}
+.chk input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+.status{min-height:24px;margin:8px 0 0;font-size:14px;font-weight:700;color:var(--sub);overflow-wrap:anywhere}
+.status[data-kind="ok"]{color:var(--accent)}
+.status[data-kind="err"]{color:var(--bad)}
+.status[data-kind="warn"]{color:var(--warn)}
+.warnbox{border:1px solid rgba(251,191,36,.45);background:rgba(120,72,10,.18);border-radius:10px;padding:10px 12px;margin:8px 0 0;color:#fde68a;font-size:14px;overflow-wrap:anywhere}
+.warnbox[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13.5px;padding:8px 11px;min-height:44px}
+.hl{display:block;margin:8px 0 0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;min-height:48px;color:var(--text)}
+mark.hl-mark{padding:0 1px;border-radius:3px;color:#eafff8}
+mark.hl0{background:#14453c}
+mark.hl1{background:#3a2f5c}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:800;font-size:12.5px;white-space:nowrap}
+td.mono-cell{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere;max-width:220px}
+td.dim{color:var(--sub)}
+.hint{font-size:13.5px;color:var(--sub);margin:8px 0 0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}
+.explain{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.explain li{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:6px;min-width:0}
+.explain code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere;word-break:break-all}
+.explain span{color:var(--sub);flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.explain-empty{font-size:14px;color:var(--sub);margin:8px 0 0}
+.explain-empty[hidden]{display:none}
+.note{font-size:14px;color:var(--sub);margin:14px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:#12312b;color:#eafff8;border:1px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:14px;z-index:20;text-align:center}
+.toast[hidden]{display:none}
+</style>
+<!-- GA4 — 페이지뷰와 버튼 이벤트 이름만 셉니다. 정규식·테스트 문자열은 보내지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand" data-i18n="brand">MonoMint 도구함</span>
+    <span class="mm-pill">v1.0.0</span>
+    <button type="button" id="langBtn" class="lang" aria-label="Switch language">EN</button>
+  </header>
+
+  <h1 data-i18n="title">정규식 정리소</h1>
+  <p class="lead" data-i18n="lead">패턴을 넣으면 매칭 부위를 색으로 표시하고, 캡처 그룹·치환 미리보기·쉬운 설명을 바로 보여 줘요. 실행은 이 브라우저 안에서만 합니다.</p>
+
+  <section class="panel">
+    <label class="lbl" for="pattern" data-i18n="patternLabel">정규식 패턴</label>
+    <input type="text" id="pattern" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" placeholder="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" aria-describedby="status">
+    <div class="flags" role="group" aria-label="Flags" id="flagGrp">
+      <label class="chk"><input type="checkbox" id="flagG" checked><span data-i18n="flagG">g 전체 찾기</span></label>
+      <label class="chk"><input type="checkbox" id="flagI"><span data-i18n="flagI">i 대소문자 무시</span></label>
+      <label class="chk"><input type="checkbox" id="flagM"><span data-i18n="flagM">m 여러 줄</span></label>
+      <label class="chk"><input type="checkbox" id="flagS"><span data-i18n="flagS">s 줄바꿈 포함</span></label>
+      <label class="chk"><input type="checkbox" id="flagU"><span data-i18n="flagU">u 유니코드</span></label>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite" data-kind="idle" data-i18n="stEmpty">정규식을 넣으면 바로 찾아요</p>
+    <div id="warnBox" class="warnbox" role="status" hidden></div>
+
+    <h3 data-i18n="presetTitle">자주 쓰는 패턴 프리셋</h3>
+    <div class="chips" id="presetChips">
+      <button type="button" class="chip" data-preset="email">이메일</button>
+      <button type="button" class="chip" data-preset="phone">전화번호</button>
+      <button type="button" class="chip" data-preset="url">URL</button>
+      <button type="button" class="chip" data-preset="date">날짜</button>
+      <button type="button" class="chip" data-preset="korean">한글만</button>
+      <button type="button" class="chip" data-preset="comma">숫자 콤마</button>
+      <button type="button" class="chip" data-preset="html">HTML 태그</button>
+      <button type="button" class="chip" data-preset="hashtag">해시태그</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <label class="lbl" for="testText" data-i18n="testLabel">테스트 문자열</label>
+    <textarea id="testText" class="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="여기에 검사할 글을 붙여넣으세요"></textarea>
+    <h3 data-i18n="hlTitle">매칭 하이라이트</h3>
+    <pre class="hl" id="highlight" aria-label="매칭 하이라이트"></pre>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="tableTitle">캡처 그룹별 표</h2>
+    <div class="tbl-wrap">
+      <table id="matchTable">
+        <thead id="matchHead"></thead>
+        <tbody id="matchBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="tableNote"></p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="replaceTitle">치환(Replace) 미리보기</h2>
+    <label class="lbl" for="replaceIn" data-i18n="replaceLabel">치환 문자열</label>
+    <input type="text" id="replaceIn" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="$1" aria-describedby="replaceHint">
+    <h3 data-i18n="replaceOutTitle">치환 결과</h3>
+    <textarea id="replaceOut" class="code" readonly spellcheck="false" aria-label="치환 결과"></textarea>
+    <p class="hint" id="replaceHint" data-i18n="replaceHint">치환 칸이 비어 있으면 매치를 지운 결과가 보여요. $1·$2로 캡처 그룹을, $&amp;로 매치 전체를 넣을 수 있어요.</p>
+    <div class="acts">
+      <button type="button" id="copyReplaceBtn" class="primary" data-i18n="replaceCopy">치환 결과 복사</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="explainTitle">패턴 쉬운 설명</h2>
+    <ul class="explain" id="explainList"></ul>
+    <p class="explain-empty" id="explainEmpty" hidden data-i18n="explainEmpty">정규식을 고치면 토큰별 설명이 나와요.</p>
+  </section>
+
+  <p class="note" data-i18n="note">정규식과 테스트 문자열은 이 브라우저 안에서만 실행하고 서버로 보내지 않아요. 입력한 내용을 이 기기에도 저장하지 않습니다.</p>
+  <nav class="links">
+    <a href="guide.html" data-i18n="guide">사용 가이드</a>
+    <a href="../../privacy.html" data-i18n="privacy">개인정보처리방침</a>
+    <a href="../../terms.html" data-i18n="terms">이용약관</a>
+    <a href="../../" data-i18n="portal">도구함</a>
+  </nav>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="regex-studio.js?v=1.0.0"></script>
+<script>
+(function () {
+  'use strict';
+
+  var R = window.RegexStudio;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---- 한/영 문구 (KO 원문은 마크업에 그대로 두고, EN만 여기서 입힙니다) ----
+  var EN = {
+    brand: 'MonoMint Tools',
+    title: 'Regex Studio',
+    lead: 'Type a pattern and matches light up instantly, with capture groups, a replace preview and a plain-language explanation. Everything runs inside this browser.',
+    patternLabel: 'Regular expression pattern',
+    flagG: 'g global',
+    flagI: 'i ignore case',
+    flagM: 'm multiline',
+    flagS: 's dotAll',
+    flagU: 'u unicode',
+    stEmpty: 'Enter a pattern and it searches right away',
+    presetTitle: 'Common pattern presets',
+    testLabel: 'Test string',
+    hlTitle: 'Match highlight',
+    tableTitle: 'Capture groups table',
+    replaceTitle: 'Replace preview',
+    replaceLabel: 'Replacement',
+    replaceOutTitle: 'Replaced text',
+    replaceHint: 'An empty replacement deletes the matches. Use $1, $2 for capture groups and $& for the whole match.',
+    replaceCopy: 'Copy replaced text',
+    explainTitle: 'Plain-language explanation',
+    explainEmpty: 'Fix the pattern and the token-by-token explanation appears here.',
+    note: 'Your pattern and test string run only in this browser and are never sent to a server. Nothing you type is saved on this device.',
+    guide: 'Guide (Korean)',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    portal: 'All tools',
+    stMatches: '{n} match(es)',
+    stMatchesMore: '{n} matches (stopped at {max})',
+    stNone: 'No match',
+    stError: 'Regex error: {msg}',
+    stBlocked: 'Stopped: risky pattern with a long input',
+    tableEmpty: 'No match to show',
+    tableNote: '{n} match(es) · showing the first {shown} in the table',
+    tableNoteMore: '{n} match(es) (more exist) · showing the first {shown}',
+    colNo: '#',
+    colMatch: 'Match',
+    colGroup: 'Group {n}',
+    colGroupNamed: 'Group {n} ({name})',
+    emptyMatch: '(empty)',
+    notMatched: '—',
+    explainMore: '…and {n} more token(s)',
+    replaceBlocked: 'Matching was stopped for safety, so there is no replace preview.',
+    replaceShown: '{n} characters after replacing',
+    replaceShort: 'Showing the whole result',
+    copied: 'Copied',
+    copyFail: 'Copy was blocked. Select the result box and copy it by hand.'
+  };
+  var KO = {
+    stMatches: '매치 {n}개',
+    stMatchesMore: '매치 {n}개 (최대 {max}개까지 찾음)',
+    stNone: '매치 없음',
+    stError: '정규식 오류: {msg}',
+    stBlocked: '안전 가드로 멈췄어요 — 위험한 패턴 + 긴 입력',
+    tableEmpty: '표에 보여 줄 매치가 없어요',
+    tableNote: '매치 {n}개 · 표에는 앞 {shown}개만 보여요',
+    tableNoteMore: '매치 {n}개(더 있음) · 앞 {shown}개만 보여요',
+    colNo: '#',
+    colMatch: '전체',
+    colGroup: '그룹 {n}',
+    colGroupNamed: '그룹 {n} ({name})',
+    emptyMatch: '(빈 매치)',
+    notMatched: '—',
+    explainMore: '…토큰 {n}개 더 있음',
+    replaceBlocked: '안전 가드로 실행을 멈춰 치환 미리보기가 없어요.',
+    replaceShown: '치환 결과 {n}자',
+    replaceShort: '',
+    copied: '복사했어요',
+    copyFail: '복사가 막혔어요. 결과 칸을 길게 눌러 전체 선택해 복사해 주세요.'
+  };
+  var KO_TEXT = {};
+  var lang = 'ko';
+  var qs = new URLSearchParams(location.search).get('lang');
+  var saved = null; try { saved = localStorage.getItem('monomint.lang'); } catch (e) {}
+  if (qs === 'en' || qs === 'ko') lang = qs;
+  else if (saved === 'en' || saved === 'ko') lang = saved;
+  else lang = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    KO_TEXT[el.getAttribute('data-i18n')] = el.textContent;
+  });
+
+  function t(key, vars) {
+    var s = lang === 'en' ? EN[key] : (KO_TEXT[key] != null ? KO_TEXT[key] : KO[key]);
+    if (s == null) return '';
+    if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] == null ? m : String(vars[k]); });
+    return s;
+  }
+
+  var patternEl = $('pattern'), testEl = $('testText'), replaceInEl = $('replaceIn'), replaceOutEl = $('replaceOut');
+  var flagEls = { g: $('flagG'), i: $('flagI'), m: $('flagM'), s: $('flagS'), u: $('flagU') };
+  var statusEl = $('status'), warnBox = $('warnBox'), highlightEl = $('highlight');
+  var matchHead = $('matchHead'), matchBody = $('matchBody'), tableNote = $('tableNote');
+  var explainList = $('explainList'), explainEmpty = $('explainEmpty');
+  var copyBtn = $('copyReplaceBtn'), toastEl = $('toast');
+
+  var state = { result: null, presetId: 'email' };
+  var TABLE_ROWS = 100;
+  var MARK_LIMIT = 500;
+  var EXPLAIN_LIMIT = 120;
+
+  function track(name) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, { app_id: 'regex-studio' }); } catch (e) {}
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2200);
+  }
+
+  function readFlags() {
+    var out = '';
+    ['g', 'i', 'm', 's', 'u'].forEach(function (f) { if (flagEls[f].checked) out += f; });
+    return out;
+  }
+  function writeFlags(flags) {
+    ['g', 'i', 'm', 's', 'u'].forEach(function (f) { flagEls[f].checked = flags.indexOf(f) >= 0; });
+  }
+
+  function setStatus(kind, text) {
+    statusEl.setAttribute('data-kind', kind);
+    statusEl.textContent = text;
+  }
+
+  // ---- 하이라이트: 사용자 글자를 textContent로만 넣습니다(HTML로 해석하지 않음) ----
+  function renderHighlight(text, matches) {
+    while (highlightEl.firstChild) highlightEl.removeChild(highlightEl.firstChild);
+    if (!text) return;
+    var pos = 0, marked = 0, i;
+    for (i = 0; i < matches.length; i++) {
+      var m = matches[i];
+      if (!(m.end > m.index)) continue;   // 빈 매치는 칠하지 않습니다
+      if (marked >= MARK_LIMIT) break;
+      if (m.index > pos) highlightEl.appendChild(document.createTextNode(text.slice(pos, m.index)));
+      var mark = document.createElement('mark');
+      mark.className = 'hl-mark ' + (marked % 2 === 0 ? 'hl0' : 'hl1');
+      mark.textContent = text.slice(m.index, m.end);
+      highlightEl.appendChild(mark);
+      pos = m.end;
+      marked++;
+    }
+    if (pos < text.length) highlightEl.appendChild(document.createTextNode(text.slice(pos)));
+  }
+
+  // ---- 캡처 그룹별 표 --------------------------------------------------------
+  function cell(tr, text, cls, dim) {
+    var td = document.createElement('td');
+    td.textContent = text;
+    if (cls) td.className = cls;
+    if (dim) td.classList.add('dim');
+    tr.appendChild(td);
+    return td;
+  }
+
+  function renderTable(res) {
+    while (matchHead.firstChild) matchHead.removeChild(matchHead.firstChild);
+    while (matchBody.firstChild) matchBody.removeChild(matchBody.firstChild);
+    var tr = document.createElement('tr');
+    var th0 = document.createElement('th'); th0.textContent = t('colNo'); tr.appendChild(th0);
+    var th1 = document.createElement('th'); th1.textContent = t('colMatch'); tr.appendChild(th1);
+    var names = res.groupNames || [];
+    for (var g = 0; g < (res.groupCount || 0); g++) {
+      var th = document.createElement('th');
+      th.textContent = names[g] ? t('colGroupNamed', { n: g + 1, name: names[g] }) : t('colGroup', { n: g + 1 });
+      tr.appendChild(th);
+    }
+    matchHead.appendChild(tr);
+
+    var cols = 2 + (res.groupCount || 0);
+    if (!res.matches.length) {
+      var er = document.createElement('tr');
+      var etd = document.createElement('td');
+      etd.colSpan = cols;
+      etd.className = 'dim';
+      etd.textContent = res.blocked ? t('replaceBlocked') : t('tableEmpty');
+      er.appendChild(etd);
+      matchBody.appendChild(er);
+      return;
+    }
+    var shown = Math.min(res.matches.length, TABLE_ROWS);
+    for (var i = 0; i < shown; i++) {
+      var m = res.matches[i];
+      var row = document.createElement('tr');
+      cell(row, String(i + 1), 'dim');
+      cell(row, m.text === '' ? t('emptyMatch') : m.text, 'mono-cell', m.text === '');
+      for (var k = 0; k < (res.groupCount || 0); k++) {
+        var v = m.groups[k];
+        cell(row, v === null || v === undefined ? t('notMatched') : (v === '' ? t('emptyMatch') : v), 'mono-cell', v === null || v === undefined);
+      }
+      matchBody.appendChild(row);
+    }
+  }
+
+  // ---- 쉬운 설명 -------------------------------------------------------------
+  function renderExplain(pattern, flags, valid) {
+    while (explainList.firstChild) explainList.removeChild(explainList.firstChild);
+    if (!valid || !pattern) {
+      explainEmpty.hidden = false;
+      return;
+    }
+    explainEmpty.hidden = true;
+    var tokens = R.explain(pattern, lang, flags);
+    var shown = Math.min(tokens.length, EXPLAIN_LIMIT);
+    for (var i = 0; i < shown; i++) {
+      var li = document.createElement('li');
+      var code = document.createElement('code');
+      code.textContent = tokens[i].text;
+      var span = document.createElement('span');
+      span.textContent = tokens[i].desc;
+      li.appendChild(code);
+      li.appendChild(span);
+      explainList.appendChild(li);
+    }
+    if (tokens.length > shown) {
+      var more = document.createElement('li');
+      var ms = document.createElement('span');
+      ms.textContent = t('explainMore', { n: tokens.length - shown });
+      more.appendChild(ms);
+      explainList.appendChild(more);
+    }
+  }
+
+  function run() {
+    var pattern = patternEl.value;
+    var flags = readFlags();
+    var text = testEl.value;
+    var replacement = replaceInEl.value;
+    var res = R.run(pattern, flags, text, replacement);
+    state.result = res;
+
+    // status & warnings
+    if (!res.ok) {
+      var msg = res.error[lang] || res.error.ko;
+      setStatus('err', t('stError', { msg: res.error.code === 'syntax' ? (lang === 'en' ? res.error.en.replace(/^Regular expression syntax error: /, '') : res.error.ko.replace(/^정규식 문법 오류: /, '')) : msg }));
+    } else if (res.empty) {
+      setStatus('idle', t('stEmpty'));
+    } else if (res.blocked) {
+      setStatus('warn', t('stBlocked'));
+    } else if (res.count === 0) {
+      setStatus('ok', t('stNone'));
+    } else if (res.more) {
+      setStatus('ok', t('stMatchesMore', { n: res.count, max: R.MAX_MATCHES }));
+    } else {
+      setStatus('ok', t('stMatches', { n: res.count }));
+    }
+
+    // warnings box
+    var warns = res.warnings && res.warnings.length ? res.warnings.map(function (w) { return w[lang] || w.ko; }).join(' ') : '';
+    warnBox.hidden = !warns;
+    warnBox.textContent = warns;
+
+    // highlight, table, explain
+    renderHighlight(text, res.ok ? res.matches : []);
+    renderTable(res.ok ? res : { matches: [], groupCount: 0, groupNames: [], blocked: true });
+    renderExplain(pattern, flags, res.ok);
+
+    // table note
+    if (res.ok && !res.blocked && res.count > 0) {
+      var note = res.more ? t('tableNoteMore', { n: res.count, shown: Math.min(res.count, TABLE_ROWS) })
+                          : (res.count > TABLE_ROWS ? t('tableNote', { n: res.count, shown: TABLE_ROWS }) : '');
+      tableNote.textContent = note;
+    } else {
+      tableNote.textContent = '';
+    }
+
+    // replace preview
+    if (!res.ok) {
+      replaceOutEl.value = '';
+      replaceOutEl.placeholder = '';
+    } else if (res.blocked) {
+      replaceOutEl.value = '';
+      replaceOutEl.placeholder = t('replaceBlocked');
+    } else if (res.replaceError) {
+      replaceOutEl.value = '';
+      replaceOutEl.placeholder = res.replaceError[lang] || res.replaceError.ko;
+    } else {
+      replaceOutEl.value = res.replaced == null ? '' : res.replaced;
+      replaceOutEl.placeholder = '';
+    }
+    var canCopy = res.ok && !res.blocked && !res.empty && res.replaced != null && res.replaced.length > 0;
+    copyBtn.disabled = !canCopy;
+  }
+
+  var timer = null;
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(run, 70);
+  }
+
+  function applyPreset(id) {
+    var p = R.presets.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    state.presetId = id;
+    patternEl.value = p.pattern;
+    testEl.value = lang === 'en' ? (p.sampleEn || p.sample) : p.sample;
+    replaceInEl.value = '';
+    writeFlags(p.flags);
+    run();
+    track('fill_preset');
+  }
+
+  // ---- 이벤트 ---------------------------------------------------------------
+  patternEl.addEventListener('input', schedule);
+  testEl.addEventListener('input', schedule);
+  replaceInEl.addEventListener('input', schedule);
+  ['g', 'i', 'm', 's', 'u'].forEach(function (f) {
+    flagEls[f].addEventListener('change', run);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#presetChips .chip'), function (btn) {
+    btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
+  });
+
+  function fallbackCopy(text) {
+    try {
+      replaceOutEl.focus();
+      replaceOutEl.select();
+      return document.execCommand('copy');
+    } catch (e) { return false; }
+  }
+  copyBtn.addEventListener('click', function () {
+    var text = replaceOutEl.value;
+    if (!text) return;
+    var good = function () { toast(t('copied')); track('copy_replace'); };
+    var bad = function () { if (fallbackCopy(text)) good(); else toast(t('copyFail')); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(good, bad);
+      } else { bad(); }
+    } catch (e) { bad(); }
+  });
+
+  // ---- language ----
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      el.textContent = lang === 'en' ? EN[k] : KO_TEXT[k];
+    });
+    document.querySelectorAll('#presetChips .chip').forEach(function (btn) {
+      var id = btn.getAttribute('data-preset');
+      var p = R.presets.filter(function (x) { return x.id === id; })[0];
+      if (p) btn.textContent = lang === 'en' ? p.en : p.ko;
+    });
+    $('langBtn').textContent = lang === 'en' ? '한국어' : 'EN';
+    document.title = lang === 'en'
+      ? 'Regex Studio — regex tester, capture groups, replace preview and plain-language explanation | MonoMint'
+      : '정규식 정리소 — 정규식 테스터·캡처 그룹·치환·쉬운 설명 | MonoMint';
+    highlightEl.setAttribute('aria-label', lang === 'en' ? 'Match highlight' : '매칭 하이라이트');
+    replaceOutEl.setAttribute('aria-label', lang === 'en' ? 'Replaced text' : '치환 결과');
+    run();
+  }
+  $('langBtn').addEventListener('click', function () {
+    lang = lang === 'en' ? 'ko' : 'en';
+    try { localStorage.setItem('monomint.lang', lang); } catch (e) {}
+    applyLang();
+  });
+
+  // qa·테스트용 읽기 전용 상태
+  window.RegexStudioApp = {
+    state: function () {
+      var res = state.result || {};
+      return {
+        pattern: patternEl.value, flags: readFlags(), text: testEl.value, replacement: replaceInEl.value,
+        ok: !!res.ok, empty: !!res.empty, blocked: !!res.blocked, count: res.count || 0, more: !!res.more,
+        truncated: !!res.truncated, groupCount: res.groupCount || 0, groupNames: res.groupNames || [],
+        warningCodes: (res.warnings || []).map(function (w) { return w.code; }),
+        replaceError: !!res.replaceError, lang: lang, presetId: state.presetId
+      };
+    }
+  };
+
+  // 처음 열면 대표 프리셋(이메일)으로 시작합니다 — 빈 화면보다 바로 써 보는 편이 낫습니다.
+  applyLang();
+  applyPreset('email');
+})();
+</script>
+</body>
+</html>

@@ -5,6 +5,24 @@
 
 ## [Unreleased]
 
+### 2027-01-02 — 색·대비 공방 `color-contrast` v1.0.0 · 정규식 정리소 `regex-studio` v1.0.0 (포털 v1.19.0 · NO.27·NO.28)
+
+작업 지시 #62108 중 3번(묶음 3-3). 팔 도구 후보 5개 중 2순위 **색·대비 공방**과 3순위 **정규식 정리소**의 작동하는 첫 버전(MVP)입니다. 서버 없음·외부 라이브러리 없음·100% 브라우저 로컬 처리이며, 입력한 색·정규식·테스트 문자열은 어디로도 보내지 않고 이 기기에도 저장하지 않습니다.
+
+#### Added
+- `apps/color-contrast/index.html` — 글자색·배경색(HEX/RGB/컬러 피커)으로 WCAG 2.1 AA/AAA 대비를 실시간 계산(일반 글자 4.5/7 · 큰 글자 3/4.5 · UI 3), 통과하는 **가장 가까운 추천색**(색상 유지·밝기만 조절)을 글자색·배경색 각각 원클릭 적용, AAA가 불가능한 배경은 최대 비율 안내. 그라디언트(선형/원형·각도)와 박스 그림자(x·y·blur·spread·불투명도·inset) CSS 생성기, MonoMint 브랜드 프리셋, 원클릭 CSS 복사, KO/EN.
+- `apps/color-contrast/color-contrast.js` — 색 파서(#rgb·#rrggbb·rgb()·rgba 알파 1)·WCAG 2.1 상대 휘도·대비 비율·판정·가장 가까운 추천색(HSL 밝기 탐색)·그라디언트/그림자 CSS 조립의 순수 함수 엔진.
+- `apps/color-contrast/guide.html` · `i18n.js` — 사용 가이드(WCAG 기준 표·추천색 원리·하지 않는 것·FAQ 구조화 데이터 포함).
+- `apps/color-contrast/tests/color-contrast.test.js` — `node --test` 단위 테스트 13건.
+- `apps/regex-studio/index.html` — 정규식 패턴 + 플래그(g/i/m/s/u) + 테스트 문자열 실시간 매칭 하이라이트, 캡처 그룹별 표(이름 그룹 포함), 치환(Replace) 미리보기와 복사, 자주 쓰는 프리셋 8종(이메일·전화번호·URL·날짜·한글만·숫자 콤마·HTML 태그·해시태그), 패턴 쉬운 한국어/영어 설명, ReDoS(겹친 반복) 경고와 4,000자 초과 시 자동 정지, KO/EN.
+- `apps/regex-studio/regex-studio.js` — 토큰별 설명 파서(이스케이프·문자 클래스·그룹·룩어라운드·수량자·게으른 반복·앵커), RegExp 매칭·캡처 그룹·치환 미리보기, 겹친 반복 탐지, 매치 2,000개·입력 100,000자 한도의 순수 함수 엔진.
+- `apps/regex-studio/guide.html` · `i18n.js` — 사용 가이드(플래그 표·치환 문법·프리셋 표·안전 가드·하지 않는 것·FAQ 구조화 데이터 포함).
+- `apps/regex-studio/tests/regex-studio.test.js` — `node --test` 단위 테스트 20건.
+- 포털 NO.27·NO.28 카드(CSS 아트, KO/EN), `sitemap.xml` 4개 주소, `privacy.html` 두 도구 안내 문단과 GA4 항목, `tools/qa.py` `color-contrast`(6p)·`regex-studio`(6q) 검사와 pill 기대값, `CLAUDE.md` 도구 지도.
+
+#### Known merge order
+- 열린 PR `#50`(photo-shrink, NO.25·v1.17.0)·`#54`(json-studio, NO.26·v1.18.0)가 먼저 머지된다는 전제로 **NO.27·NO.28 · 포털 v1.19.0**을 씁니다. 순서가 다르면 `index.html` pill·`i18n.js?v=`, `i18n.js` 머리 주석, `tools/qa.py` PAGES의 `/` pill과 카드 번호만 그때 남는 가장 높은 번호·버전으로 맞춥니다.
+
 ### 2027-01-01 — 사진 용량 줄이기 공개 준비: 포털 카드·가이드·색인 (포털 v1.17.0 · `photo-shrink` v1.0.0)
 
 #### Added
