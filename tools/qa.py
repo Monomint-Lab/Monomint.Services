@@ -134,7 +134,7 @@ A4_PX = 1123  # 297mm at 96 dpi: one printed book page must not be taller
 LEAK_ANSWERS = (0, 1, 0, 0, 2)
 LEAK_EXPECT = {"type": "sign", "name": "사인부터 하는 호구",
                "stats": ["2.5시간", "27만 원"],
-               "tools": ["https://monomint-lab.github.io/Monomint.ReviewReply/",
+               "tools": ["https://monomint-lab.github.io/Monomint.Services/apps/meeting-cost/",
                          "../../apps/10-severance-leave/",
                          "../../apps/05-prompt-builder/"]}
 # NO.10 regression (P0). Preset "5년 근속": 2021-12-01 ~ 2026-11-30, 월 350만,
