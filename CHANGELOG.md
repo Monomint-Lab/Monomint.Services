@@ -5,7 +5,7 @@
 
 ## [Unreleased]
 
-### 2027-01-01 — 프롬프트 조립기 실사용 불편 4가지 수리 + 「프리셋 7종」 낡은 문구 정리 (포털 v1.16.2 · `05-prompt-builder` v1.6.1)
+### 2027-01-01 — 프롬프트 조립기 실사용 불편 4가지 수리 + 「프리셋 7종」 낡은 문구 정리 (포털 v1.17.1 · `05-prompt-builder` v1.6.1)
 
 작업 기록 #61853-7(꼬망 지시). 390×844에서 19개 프리셋·톤·분량 칩·복사·템플릿·공유 링크를 직접 써 보고 확인된 것만 고쳤습니다. 프리셋 내용·칩 문구·저장 형식은 그대로입니다.
 
@@ -15,7 +15,25 @@
 - `apps/05-prompt-builder/index.html` — JSON으로 내보낸 템플릿을 다시 가져오면 톤·길이·형식 칩이 따라오지 않던 것 → 가져온 템플릿도 저장된 칩 값을 복원(페이지에 있는 값만 받음).
 - `apps/05-prompt-builder/index.html`·`i18n.js` — 내 템플릿 「삭제」가 한 번에 지워지던 것 → 첫 탭에 「정말 삭제?」(EN 「Really delete?」)로 묻고 3초 안에 다시 눌러야 삭제.
 - `apps/05-prompt-builder/index.html`·`i18n.js`·`guide.html`·루트 `index.html`·`i18n.js` — 프리셋이 19종(기본 7 + 클로드 전문가 11 + 가게 사장님용 1)이 된 뒤에도 제목·설명·eyebrow·aria-label·가이드·포털 카드가 「프리셋 7종 / seven presets」로 남아 있던 것 → 19종으로 정리(KO·EN).
-- `tools/qa.py` — 프롬프트 조립기 v1.6.1 검사 추가(빈 내용 복사 = 미리보기 · 프리셋 전환 시 내용 유지 · 삭제 두 번 탭 · 가져온 템플릿 칩 복원)와 pill 기대값 v1.6.1·포털 v1.16.2.
+- `tools/qa.py` — 프롬프트 조립기 v1.6.1 검사 추가(빈 내용 복사 = 미리보기 · 프리셋 전환 시 내용 유지 · 삭제 두 번 탭 · 가져온 템플릿 칩 복원)와 pill 기대값 v1.6.1·포털 v1.17.1.
+
+### 2027-01-01 — 사진 용량 줄이기 공개 준비: 포털 카드·가이드·색인 (포털 v1.17.0 · `photo-shrink` v1.0.0)
+
+#### Added
+- `apps/photo-shrink/guide.html` · `i18n.js` — 사용 가이드(FAQ 구조화 데이터 포함).
+- 포털 NO.25 카드(KO/EN), `sitemap.xml` 2개 주소, `tools/qa.py` 검사 대상 추가.
+
+#### Changed
+- `apps/photo-shrink/index.html` — `noindex` 해제, canonical·OG, 다른 도구와 같은 GA4(`shrink_photo`·`download_result`, 값 없음)·AdSense, 하단 링크.
+- `privacy.html` — 사진은 기기 안에서만 처리한다는 안내 추가.
+
+### 2027-01-01 — 사진 용량 줄이기 첫 버전 `photo-shrink` v0.1.0 (검색 색인 제외 · 포털 카드 미등록)
+
+사진을 목표 KB(100·200·500·직접 입력)에 맞춰 JPG로 줄이는 도구를 추가했습니다. 브라우저 안에서만 처리하고 사진을 서버로 보내지 않습니다. 화질을 먼저 낮추고 모자라면 크기를 줄이며, 목표를 못 맞추면 그렇다고 알립니다. 첫 조각이라 `noindex`이며, 가이드·포털 카드·sitemap·GA4/AdSense는 다음 조각에서 추가합니다.
+
+#### Added
+- `apps/photo-shrink/index.html` · `shrink.js` — 한/영 화면, 전·후 용량과 크기, 내려받기, 실패 안내(HEIC 등 열 수 없는 형식).
+- `apps/photo-shrink/tests/shrink.test.js` — `node --test apps/photo-shrink/tests/` 단위 테스트 7건.
 
 ### 2026-12-22 — 도구함 전수 점검: 포털 연관 링크 터치 44px·영어 문구, 회의 비용 OG 이미지 (포털 v1.16.1 · `meeting-cost` v2.1.6)
 

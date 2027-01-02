@@ -1,4 +1,4 @@
-/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.16.2)
+/* MonoMint · 도구함(Tools) 포털 — KO/EN dictionary (v1.17.1)
    Loaded before assets/i18n.js. The Korean text also sits in index.html as the
    fallback, so a failed load shows exactly the Korean page. */
 window.MM_I18N = {
@@ -136,6 +136,15 @@ window.MM_I18N = {
     'card.24.cta': '타이머 켜기',
     'card.24.guide': '가이드·계산 기준',
     'card.24.short': '회의 비용부터',
+    'card.25.kicker': 'NO.25 · PHOTO',
+    'card.25.title': '사진 용량 줄이기',
+    'card.25.desc': '목표 KB를 고르면 사진을 그 용량에 맞춰 JPG로 줄여요. 사진은 보내지 않고 이 기기에서만 처리해요.',
+    'card.25.tag1': '목표 KB',
+    'card.25.tag2': '서버 전송 없음',
+    'card.25.tag3': 'JPG 저장',
+    'card.25.cta': '사진 줄이기',
+    'card.25.guide': '가이드·사용법',
+    'card.25.short': '200KB부터',
     'rel.title': '연관 계산 도구',
     'rel.10': '퇴직금·연차 계산기',
     'rel.06': '시험지 생성기',
@@ -284,6 +293,15 @@ window.MM_I18N = {
     'card.24.cta': 'Start timer',
     'card.24.guide': 'Guide · method',
     'card.24.short': 'Meeting cost first',
+    'card.25.kicker': 'NO.25 · PHOTO',
+    'card.25.title': 'Shrink Photo Size',
+    'card.25.desc': 'Shrink a photo to a target such as 100, 200 or 500 KB as a JPG. It is processed on this device and never uploaded.',
+    'card.25.tag1': 'Target KB',
+    'card.25.tag2': 'No upload',
+    'card.25.tag3': 'Save JPG',
+    'card.25.cta': 'Shrink photo',
+    'card.25.guide': 'Guide',
+    'card.25.short': 'Start at 200KB',
     'rel.title': 'Related calculators',
     'rel.10': 'Severance & leave pay',
     'rel.06': 'Exam maker',
