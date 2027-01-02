@@ -67,6 +67,7 @@ window.MM_I18N = {
     'err.ordinary': '월 통상임금을 넣어 주세요. 모르면 기본급을 넣으세요.',
 
     'res.aria': '계산 결과',
+    'res.stale': '입력값이 바뀌었어요. 아래 결과는 바뀌기 전 값이에요 — ‘계산’을 다시 눌러 주세요.',
     'res.sev.title': '퇴직금 결과',
     'res.leave.title': '연차수당 결과',
     'res.gross': '퇴직금 (세전)',
@@ -206,6 +207,7 @@ window.MM_I18N = {
     'err.ordinary': 'Please enter your monthly ordinary wage. Not sure? Use your base pay.',
 
     'res.aria': 'Result',
+    'res.stale': 'Your inputs changed. The result below is from the earlier values — press “Calculate” again.',
     'res.sev.title': 'Severance',
     'res.leave.title': 'Unused leave pay',
     'res.gross': 'Severance (gross)',

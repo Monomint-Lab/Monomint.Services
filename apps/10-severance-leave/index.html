@@ -233,6 +233,7 @@
   }
 
   /* ---------- result ---------- */
+  .res-stale { margin: 0 0 12px; padding: 10px 12px; border: 1px solid rgba(56, 242, 199, .38); border-radius: 12px; background: rgba(56, 242, 199, .07); color: #dfe7e4; font-size: 13.5px; line-height: 1.55; }
   .res-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .res-head h2 { margin: 0; }
   .res-period { margin: 0; font-size: 12.5px; color: #98a3a0; font-variant-numeric: tabular-nums; }
@@ -425,6 +426,7 @@
   </section>
 
   <section class="card" id="result" aria-label="계산 결과" data-i18n-aria-label="res.aria" tabindex="-1" hidden>
+    <p class="res-stale" id="resStale" role="status" data-i18n="res.stale" hidden>입력값이 바뀌었어요. 아래 결과는 바뀌기 전 값이에요 — ‘계산’을 다시 눌러 주세요.</p>
     <div class="res-head">
       <h2 class="mm-h2" id="resTitle">퇴직금 결과</h2>
       <p class="res-period" id="resPeriod"></p>
@@ -649,7 +651,7 @@ var SevCalc = (function () {
   function t(k, v) { return I.t(k, v); }
   function lang() { return I.lang === 'en' ? 'en' : 'ko'; }
 
-  var state = { tab: 'sev', last: null };
+  var state = { tab: 'sev', last: null, stale: false };
 
   function track(name, params) {
     try { if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ app_id: APP_ID }, params || {})); } catch (e) {}
@@ -825,6 +827,7 @@ var SevCalc = (function () {
     $('sum').innerHTML = out.stats.map(function (s) { return stat(s[0], s[1], s[2]); }).join('');
     $('notes').innerHTML = out.notes.map(li).join('');
     $('basis').innerHTML = out.basis.map(li).join('');
+    $('resStale').hidden = !state.stale;
     $('result').hidden = false;
     return out;
   }
@@ -839,10 +842,12 @@ var SevCalc = (function () {
       showError('err.' + run.r.error, ERR_FIELD[run.r.error]);
       $('result').hidden = true;
       state.last = null;
+      state.stale = false;
       return false;
     }
     hideError();
     state.last = run;
+    state.stale = false;
     render(run);
     save();
     if (!opts.silent) {
@@ -885,6 +890,7 @@ var SevCalc = (function () {
         setTab(this.getAttribute('data-tab'));
         $('result').hidden = true;
         state.last = null;
+        state.stale = false;
         save();
       });
     }
@@ -899,6 +905,7 @@ var SevCalc = (function () {
         fillForm(p);
         $('result').hidden = true;   /* 프리셋은 값만 채웁니다 — 결과는 '계산'을 눌러야 나옵니다 */
         state.last = null;
+        state.stale = false;
         save();
         toast(t('preset.toast'));
         track('preset_select', { preset_id: id });
@@ -923,6 +930,9 @@ var SevCalc = (function () {
     }
     $('form').addEventListener('input', function () {
       for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', 'false');
+      /* A result is still on screen from the last ‘계산’ — the numbers above it just
+         changed, so say so instead of leaving the old values looking current. */
+      if (state.last) { state.stale = true; $('resStale').hidden = false; }
       save();
     });
     $('form').addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
@@ -948,6 +958,7 @@ var SevCalc = (function () {
       for (j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', 'false');
       $('result').hidden = true;
       state.last = null;
+      state.stale = false;
       hideError();
       try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) {}
       save();
