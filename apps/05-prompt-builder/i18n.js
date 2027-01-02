@@ -1,4 +1,4 @@
-/* MonoMint · NO.05 AI 프롬프트 제조기 — KO/EN dictionary (v1.6.0)
+/* MonoMint · NO.05 AI 프롬프트 제조기 — KO/EN dictionary (v1.7.0)
    Loaded before ../../assets/i18n.js.
 
    MM_I18N     flat strings for the page (data-i18n hooks) and for the app script
@@ -64,6 +64,10 @@ window.MM_I18N = {
     'preset.geo.sub': '손님 질문 10개 + 소개글 고치기',
     'shop.title': '가게 사장님용',
     'shop.desc': 'ChatGPT·제미나이 같은 AI 검색에 우리 가게가 나오는지 점검하는 프롬프트입니다. 가게 이름·지역·업종만 적으면 됩니다.',
+    'game.title': '게임 제작용',
+    'game.desc': '게임을 처음부터 끝까지 AI에게 통째로 맡기는 프롬프트입니다. 폴더 골격·역할 분담·레퍼런스 기준점·시간과 토큰 예산을 첫머리에 못 박고, 애니메이션에는 디즈니 12원칙을 적용하게 합니다.',
+    'preset.game': '게임 제작 마스터',
+    'preset.game.sub': '폴더 골격·역할 분담·기준점·예산까지',
 
     'content.aria': '내 내용과 분위기',
     'content.title': '내 내용과 분위기',
@@ -160,7 +164,7 @@ window.MM_I18N = {
     'tools.guideDesc': '프리셋 7종 사용법과 톤·분량 고르는 요령, 실전 3장면, 자주 묻는 질문을 모았습니다.',
 
     'foot.line': '<b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음',
-    'foot.note': 'MonoMint by Carpe.diem · 프롬프트 제조기 v1.6.0 · 입력은 이 기기에만 저장됩니다.',
+    'foot.note': 'MonoMint by Carpe.diem · 프롬프트 제조기 v1.7.0 · 입력은 이 기기에만 저장됩니다.',
     'foot.guide': '가이드·활용 예시',
     'foot.privacy': '개인정보처리방침',
     'foot.terms': '이용약관',
@@ -244,6 +248,10 @@ window.MM_I18N = {
     'preset.geo.sub': '10 customer questions + a better intro',
     'shop.title': 'For local shop owners',
     'shop.desc': 'A prompt that checks whether AI search such as ChatGPT or Gemini would name your shop. Just write the shop name, area and type of business.',
+    'game.title': 'For game makers',
+    'game.desc': 'A prompt that hands a whole game to the AI. It pins the folder skeleton, role split, reference bar and the time and token budget at the top, and applies the 12 principles of animation.',
+    'preset.game': 'Game studio master prompt',
+    'preset.game.sub': 'skeleton, roles, reference bar, budget',
 
     'content.aria': 'Your text and tone',
     'content.title': 'Your text and tone',
@@ -340,7 +348,7 @@ window.MM_I18N = {
     'tools.guideDesc': 'How to use the seven presets, how to choose tone and length, three real scenarios and the FAQ.',
 
     'foot.line': '<b>MonoMint</b> — original code · no server · nothing collected',
-    'foot.note': 'MonoMint by Carpe.diem · prompt maker v1.6.0 · what you type stays on this device.',
+    'foot.note': 'MonoMint by Carpe.diem · prompt maker v1.7.0 · what you type stays on this device.',
     'foot.guide': 'Guide & examples',
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
@@ -619,6 +627,18 @@ window.MM_DATA_EN = {
       rules: 'Do not invent menu items, prices, reviews or awards I did not give; write [check] instead. Do not use unverified claims such as "best" or "No. 1". Do not promise that the shop will appear in AI search',
       tone: 'pro', length: 'long', formatChip: 'table',
       sample: 'Shop name: Mint Coffee (example) / Area: Mangwon-dong, Seoul / Business: neighbourhood cafe / Current intro: A cosy cafe. Come and visit us.'
+    },
+    game: {
+      label: 'Game studio master prompt', sub: 'skeleton, roles, reference bar, budget',
+      contentLabel: 'Genre, reference and play environment',
+      ph: 'e.g. 2D bullet-hell shooter · reference link for the visuals · 2 players on the web · 8 hours',
+      role: 'a lead orchestrating a game studio: designs and builds the core directly, and hands easy or broad research to lighter models',
+      context: '[genre · reference (visuals, story, humour, hit feel, controls) · play environment (web/app, players) · time budget]',
+      task: 'Collect references and plan how to carry it through first, set up the game studio folder skeleton, then use that skeleton and its assets to finish the game. Do not ship a game that is easy to make or below the bar',
+      format: '1 four-folder skeleton and roles → 2 model role split → 3 research, plan and reference bar → 4 build stages (planning → core loop → art and effects → controls and UI → sound → QA) → 5 how to play and what is left',
+      rules: 'Rework or scrap anything that was started half-heartedly, and drop games that are easy to make or below the bar.\nFolder skeleton — asset-studio (asset pipeline, models, rigging, animation) · games (the real games) · showcase (assets and games at a glance) · knowledge (techniques and know-how). Keep folders separate but connected.\nRoles — the orchestrator (top model) designs and builds the core; lighter models do easy tasks and broad research.\nPin a reference link as the quality bar and state visuals, story, humour, fun, hit feel and controls concretely.\nAnimate with the Disney 12 principles of animation (anticipation, squash and stretch, follow-through, exaggeration and the rest).\nState the time budget (e.g. 8 or 24 hours) and the token limit up front, and start with free or low-cost models. If you are about to exceed the budget, stop and report what is left.\nDraw with CSS, SVG and WebAudio instead of generating new images or pulling in outside libraries or audio. Only what I approve is the exception.\nDeploy or publish only after I approve, and check the play environment (e.g. two players on the web) first.',
+      tone: 'pro', length: 'long', formatChip: 'step',
+      sample: 'A 2D bullet-hell shooter. Visuals and cinematic lighting at the level of the reference link, with story, humour, fun, hit feel and controls at that bar. Two players join on a website. Wrap up within 8 hours.'
     }
   },
 
