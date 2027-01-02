@@ -37,6 +37,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/about.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/guide.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
