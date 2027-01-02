@@ -202,6 +202,14 @@
   .mc-coin { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
     border: 2px solid var(--mint); background: rgba(56, 242, 199, .1); color: var(--mint);
     font-size: 24px; font-weight: 900; line-height: 1; }
+  /* v1.17.0 — NO.25 photo-shrink artwork: a large photo frame becomes a
+     small one (CSS only). */
+  .card-art--ps { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 24px; }
+  .ps-photo { width: 44px; height: 34px; border-radius: 6px; border: 2px solid var(--mint);
+    background: linear-gradient(160deg, transparent 55%, rgba(56, 242, 199, .35) 55%); }
+  .ps-photo--big { width: 84px; height: 64px; border-color: rgba(255, 255, 255, .22);
+    background: linear-gradient(160deg, transparent 55%, rgba(255, 255, 255, .14) 55%); }
+  .ps-arrow { color: var(--mint); font-size: 22px; font-weight: 900; }
   /* v1.15.0 — NO.23 split-bill artwork (Monomint.Tools): a bill cut into three
      shares (one picked) beside a round divide badge (CSS only). */
   .card-art--sb { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 24px; }
@@ -702,6 +710,37 @@
     </div>
     <!--/MM:CARD:meeting-cost-->
 
+    <!--MM:CARD:photo-shrink-->
+    <div class="card card--live">
+      <a class="card-main" href="apps/photo-shrink/" data-app-id="photo-shrink">
+        <div class="card-art card-art--ps" aria-hidden="true">
+          <span class="ps-photo ps-photo--big"></span>
+          <span class="ps-arrow">→</span>
+          <span class="ps-photo"></span>
+        </div>
+        <div class="card-body">
+          <p class="kicker"><span class="dot"></span><span data-i18n="card.25.kicker">NO.25 · PHOTO</span></p>
+          <h2 data-i18n="card.25.title">사진 용량 줄이기</h2>
+          <p class="desc" data-i18n="card.25.desc">목표 KB를 고르면 사진을 그 용량에 맞춰 JPG로 줄여요. 사진은 보내지 않고 이 기기에서만 처리해요.</p>
+          <div class="tags">
+            <span data-i18n="card.25.tag1">목표 KB</span><span data-i18n="card.25.tag2">서버 전송 없음</span><span data-i18n="card.25.tag3">JPG 저장</span>
+          </div>
+          <span class="cta"><span id="cta25" data-i18n="card.25.cta">사진 줄이기</span> <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div class="card-aux">
+        <a class="card-guide mm-btn mm-btn--ghost mm-btn--chip" href="apps/photo-shrink/guide.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.6-.9 5-.9 7.5.6v13c-2.5-1.5-4.9-1.5-7.5-.6zM19.5 5.2c-2.6-.9-5-.9-7.5.6v13c2.5-1.5 4.9-1.5 7.5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="card.25.guide">가이드·사용법</span>
+        </a>
+        <a class="card-daily" href="apps/photo-shrink/">
+          <span data-i18n="card.25.short">200KB부터</span> <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+    <!--/MM:CARD:photo-shrink-->
     <!--MM:CARD:json-studio-->
     <div class="card card--live">
       <a class="card-main" href="apps/json-studio/" data-app-id="json-studio">

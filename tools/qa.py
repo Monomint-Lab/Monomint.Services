@@ -79,6 +79,8 @@ PAGES = (
     {"path": "apps/18-yearend-docs/", "label": "/apps/18-yearend-docs/", "pill": "v1.0.0"},
     {"path": "apps/18-yearend-docs/guide.html", "label": "/apps/18-yearend-docs/guide.html", "pill": "v1.0.0"},
     {"path": "apps/meeting-cost/", "label": "/apps/meeting-cost/", "pill": "v2.1.6"},
+    {"path": "apps/photo-shrink/", "label": "/apps/photo-shrink/", "pill": "v1.0.0"},
+    {"path": "apps/photo-shrink/guide.html", "label": "/apps/photo-shrink/guide.html", "pill": "v1.0.0"},
     {"path": "apps/json-studio/", "label": "/apps/json-studio/", "pill": "v1.0.0"},
     {"path": "apps/json-studio/guide.html", "label": "/apps/json-studio/guide.html", "pill": "v1.0.0"},
     {"path": "privacy.html", "label": "/privacy.html", "pill": "v1.0.0"},
@@ -192,6 +194,8 @@ EN_TARGETS = (
     (PP_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Check a post"),
     (MT_PATH + "?lang=en", '.test-card[data-test="talk"] b', "My talk style"),
     (MT_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "Take a quiz"),
+    ("apps/photo-shrink/?lang=en", "label[for=fileIn]", "Choose a photo"),
+    ("apps/photo-shrink/guide.html?lang=en", "a.mm-navlink--mint", "Shrink a photo"),
     (JS_PATH + "?lang=en", "#copyBtn", "Copy result"),
     (JS_PATH + "guide.html?lang=en", "a.mm-navlink--mint", "JSON Studio"),
 )

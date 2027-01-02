@@ -16,6 +16,24 @@
 - `apps/json-studio/tests/json-studio.test.js` — `node --test apps/json-studio/tests/` 단위 테스트 20건.
 - 포털 NO.26 카드(KO/EN), `sitemap.xml` 2개 주소, `privacy.html` JSON 정리소 안내 한 단락, `tools/qa.py` `json-studio` 검사(6o)와 pill 기대값.
 
+### 2027-01-01 — 사진 용량 줄이기 공개 준비: 포털 카드·가이드·색인 (포털 v1.17.0 · `photo-shrink` v1.0.0)
+
+#### Added
+- `apps/photo-shrink/guide.html` · `i18n.js` — 사용 가이드(FAQ 구조화 데이터 포함).
+- 포털 NO.25 카드(KO/EN), `sitemap.xml` 2개 주소, `tools/qa.py` 검사 대상 추가.
+
+#### Changed
+- `apps/photo-shrink/index.html` — `noindex` 해제, canonical·OG, 다른 도구와 같은 GA4(`shrink_photo`·`download_result`, 값 없음)·AdSense, 하단 링크.
+- `privacy.html` — 사진은 기기 안에서만 처리한다는 안내 추가.
+
+### 2027-01-01 — 사진 용량 줄이기 첫 버전 `photo-shrink` v0.1.0 (검색 색인 제외 · 포털 카드 미등록)
+
+사진을 목표 KB(100·200·500·직접 입력)에 맞춰 JPG로 줄이는 도구를 추가했습니다. 브라우저 안에서만 처리하고 사진을 서버로 보내지 않습니다. 화질을 먼저 낮추고 모자라면 크기를 줄이며, 목표를 못 맞추면 그렇다고 알립니다. 첫 조각이라 `noindex`이며, 가이드·포털 카드·sitemap·GA4/AdSense는 다음 조각에서 추가합니다.
+
+#### Added
+- `apps/photo-shrink/index.html` · `shrink.js` — 한/영 화면, 전·후 용량과 크기, 내려받기, 실패 안내(HEIC 등 열 수 없는 형식).
+- `apps/photo-shrink/tests/shrink.test.js` — `node --test apps/photo-shrink/tests/` 단위 테스트 7건.
+
 ### 2026-12-22 — 도구함 전수 점검: 포털 연관 링크 터치 44px·영어 문구, 회의 비용 OG 이미지 (포털 v1.16.1 · `meeting-cost` v2.1.6)
 
 작업 기록 1221-74(여왕1). 17개 도구·가이드 34쪽을 `tools/qa.py`(390/320/1280 × KO/EN)와 제목·설명·OG·canonical·sitemap 대조로 전수 점검했습니다. 계산식·요율·회귀값은 건드리지 않았습니다.
